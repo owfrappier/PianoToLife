@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.4.6 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.4.7 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -654,7 +654,9 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     qui joue est coché). Un dossier chargé par LOAD > dossier s'ajoute tout seul ; **Add a folder...**, **Add this
     piece's folder**, **Remove**. **Recherche** (11.2.0) : un clic sur le nom du morceau ouvre la playlist avec un champ
     de recherche — au fil de la frappe, sans casse, accents ni ponctuation, chaque mot dans n'importe quel ordre ;
-    Entrée ou un clic le joue, haut / bas pour se déplacer.
+    Entrée ou un clic le joue, haut / bas pour se déplacer. 11.4.7 : les petits mots sont facultatifs (et, ou, de,
+    la, the, and...) : les morceaux qui ont tous les mots d'abord, puis ceux à qui il ne manque qu'un petit mot
+    (« d'amour et d'amitié » trouve « D'amour ou d'amitié »).
   - **TRANSP.** (11.2.0, à côté de Play at A4) : le morceau joué jusqu'à **6 demi-tons plus haut (+) ou plus bas (−)**,
     son tempo gardé (Signalsmith Stretch, MIT), en direct, après le La ci-dessus. Une prise MIDI reste en place (son
     ~0,1 s de traitement est compensé) ; les stems, un BOUNCE avec le média, CHORDS (accords renommés comme on les
@@ -1020,6 +1022,12 @@ BOTH ; associez les notes 48-59 (les fondamentales des accords) à des scènes o
 **Les boutons du lecteur MEDIA par un pad** (11.4.5) : clic droit sur PLAY, STOP, précédent, suivant, LOOP, NO VOICE,
 NO PIANO, VOICE, PIANO > MIDI PAD : LEARN (le bouton clignote ; frappez le pad) ou forget. Une frappe appuie sur le
 bouton. Marche avec le contrôleur choisi dans PADS, ou un activé dans les réglages MIDI.
+
+**11.4.7 — un pad garde sa source** : le contrôleur choisi dans PADS, ou le canal d'une entrée MIDI ; seule cette
+source est retirée, donc les touches du clavier qui joue le piano le jouent toujours. Préférez un pad du contrôleur
+PADS, ou un pad sur un autre canal MIDI : un LEARN d'une touche du clavier est signalé (« Forget it » / « Keep it »).
+Les menus montrent la source (« note F1 (PADS controller) », « (ch 10) »). Les pads appris en 11.4.5 / 11.4.6 ne
+répondent plus qu'au contrôleur PADS.
 
 ## 13. CPU et performances
 

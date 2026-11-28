@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.4.6 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.4.7 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -605,6 +605,8 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     ticked). A folder loaded with LOAD > folder is added by itself; **Add a folder...**, **Add this piece's folder**,
     **Remove**. **SEARCH** (11.2.0): a click on the piece's name opens the playlist with a search box — as you type,
     without case, accents or punctuation, every word in any order; Enter or a click plays it, up / down move.
+    11.4.7: the small words are optional (et, ou, de, la, the, and...): the pieces with every word first, then those
+    that only miss a small word ("d'amour et d'amitié" finds "D'amour ou d'amitié").
   - **TRANSP.** (11.2.0, beside Play at A4): the piece played up to **6 semitones higher (+) or lower (−)**, its tempo kept
     (Signalsmith Stretch, MIT), live, after the A4 above. A MIDI take stays in time (its ~0.1 s of processing is made up);
     the stems, a BOUNCE with the media, CHORDS (the chords renamed as heard) and MAGIC VIEW follow. Remembered for each
@@ -935,6 +937,11 @@ The piece playing drives a lights program (DMX software such as SoundSwitch) by 
 **The media player's buttons by a pad** (11.4.5): right-click on PLAY, STOP, previous, next, LOOP, NO VOICE, NO PIANO,
 VOICE, PIANO > MIDI PAD: LEARN (the button blinks; hit the pad) or forget. A hit presses the button. Works with the
 controller chosen in PADS, or one enabled in the MIDI settings.
+
+**11.4.7 — a pad keeps its source**: the controller chosen in PADS, or a MIDI input's channel; only that source is
+taken, so the keys of the keyboard that plays the piano always play it. Prefer a pad of the PADS controller, or a pad
+on another MIDI channel: a LEARN of a key of the keyboard is told ("Forget it" / "Keep it"). The menus show the source
+("note F1 (PADS controller)", "(ch 10)"). Pads learned in 11.4.5 / 11.4.6 answer only from the PADS controller.
 
 ## 13. CPU and performance
 

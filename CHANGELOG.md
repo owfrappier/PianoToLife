@@ -2,7 +2,23 @@
 
 Every version, the newest first. The [README](README.md) shows what PianoToLife does today.
 
-## 11.4.6
+## 11.4.7
+
+11.4.7 brings together everything of 11.4.5 and 11.4.6 (withdrawn: a MIDI pad learned could silence keys of the
+piano), with that fixed and a better search.
+
+**11.4.7: every key plays - a MIDI pad never takes a note of the piano.**
+
+- **Fix**: a MIDI pad learned for LIGHTS or a media player's button took its note from every MIDI input: when that note
+  was a key of the keyboard (F1, F#1, G1...), the key no longer played the piano. A pad now keeps its source - the
+  controller chosen in PADS, or a MIDI input's channel - and only that source is taken: the keys of the keyboard that
+  plays the piano always play it. Pads learned in 11.4.5 / 11.4.6 answer only from the PADS controller (learn again for
+  another input). A LEARN of a key of the keyboard is told ("Forget it" / "Keep it"), and the MIDI PAD menus show the
+  source of each pad ("note F1 (PADS controller)", "(ch 10)").
+- **The media player's search**: the small words are optional - "d'amour et d'amitié" finds "D'amour ou d'amitié". The
+  pieces with every word come first, then those that only miss a small word (et, ou, de, la, the, and...).
+
+## 11.4.6 (withdrawn - everything in 11.4.7)
 
 **Your Piano Model now lives in your preset - and the whole piano is one file.**
 
@@ -36,7 +52,7 @@ Every version, the newest first. The [README](README.md) shows what PianoToLife 
 - **Fixes**: wrong characters in the capture's progress lines ("analysing real peaks"); Whisper's filter of fake lyrics
   now recognises its French words with accents ("Sous-titres réalisés par la communauté d'Amara.org"...).
 
-## 11.4.5
+## 11.4.5 (withdrawn - everything in 11.4.7)
 
 **LIGHTS: your show's lights in time with the music - its tempo, its bars and even its chord changes.**
 
