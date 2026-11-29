@@ -2,6 +2,39 @@
 
 Every version, the newest first. The [README](README.md) shows what PianoToLife does today.
 
+## 11.4.8
+
+**11.4.8: the sampler engine and every audio process with the best sample-rate conversion, in 32-bit floating point.**
+
+- **BOUNCE at the rate you choose**: the BOUNCE options get a **Samplerate** - *44.1 kHz (CD)*, the default, or *as played*
+  (the rate PianoToLife plays at, 48 kHz for instance: nothing converted, for a video). From 48 kHz to 44.1 kHz the
+  conversion is clean: on the Mac, **Core Audio**'s own converter at its highest quality (Mastering, the one good Mac audio
+  software relies on); on Windows, **PianoToLife's own windowed-sinc converter** (flat to 20 kHz, aliasing below -120 dB)
+  - nothing to install. Measured on a PC: a bounce at 48 kHz and the same at 44.1 kHz stay within 0.2 dB up to 20.5 kHz,
+  with the same length.
+
+<p align="center">
+  <img src="Screenshot-X.png?v=1148" alt="BOUNCE options (11.4.8): Format, Resolution, Samplerate - as played (48 kHz, no conversion) or 44.1 kHz (CD) - Speed, Normalise, LUFS ceiling" width="340">
+</p>
+
+- **The best sample-rate conversion everywhere**:
+  - **the sampler's voices**: a key played at another pitch than its sample (FIX KEYS, a temperament, A4 other than 440, a
+    sound card at 48 kHz...) is now read through a **32-point windowed sinc** instead of a linear interpolation: the treble
+    stays clear and clean (error below -95 dB up to 15 kHz, where the linear one was at -15 dB at 10 kHz). A key played at
+    its own pitch and rate is copied exactly, at no cost;
+  - **the media player, its stems and the pads**: one real-time sinc converter from the file's rate (and the SPEED) to the
+    sound card's (flat to 20 kHz, aliasing at -112 dB), instead of two linear ones; a file at the card's rate and normal
+    speed plays bit-exact. The BOUNCE with the media's audio uses it too;
+  - **the separation into stems, the reverb's IRs and the lyrics' speech recognition**: their input goes through the same
+    clean converter as the BOUNCE (it was linear).
+  - All of the audio is processed in **32-bit floating point** (the converters add up in 64 bits); the final files are 16
+    or 24 bits with a TPDF dither.
+- **DYN RANGE** (SAMPLER, above the velocity curve): how much louder v127 is than v1 over the whole keyboard, in dB,
+  starting from the reference that AUTO DYN measured ("40.3 dB (ref Grand B)") - less for a gentler piano, more for a wider
+  one, down to 0 dB (flat). A double-click or **DEFAULT** brings back the reference. Kept with the instrument.
+- **CAL hidden in SAMPLER**: AUTO DYN already calibrates the sampler's dynamics, and the CAL curve (Even / Grand D / Grand B
+  / Upright) was adding a second correction on top of it. CAL stays in HOST.
+
 ## 11.4.7
 
 11.4.7 brings together everything of 11.4.5 and 11.4.6 (withdrawn: a MIDI pad learned could silence keys of the

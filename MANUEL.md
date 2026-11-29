@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.4.7 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.4.8 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -407,6 +407,10 @@ d'après le résultat du détecteur de couches. La bande à gauche du graphique 
 atteinte par cette courbe). Depuis la 10.7.0, une couche trouvée dans les vélocités Silent Key (jamais envoyées)
 apparaît en **gris**, n'est plus comptée « not reached », et CAL donne le clavier aux vraies couches seulement.
 
+**SAMPLER (11.4.8)** : CAL est caché - AUTO DYN calibre déjà la dynamique du sampler. **DYN RANGE**, au-dessus de la
+courbe, règle de combien v127 est plus fort que v1 sur tout le clavier (dB), depuis la référence d'AUTO DYN
+(« 40.3 dB (ref Grand B) ») jusqu'à 0 dB (plat) ; un double-clic ou DEFAULT ramène la référence.
+
 **Grande courbe** (10.8.0) : la petite icône à côté de *sent* ouvre la même courbe dans une grande fenêtre
 redimensionnable — plus facile pour les réglages fins. Les deux restent synchronisées ; l'icône (ou la croix de la
 fenêtre) la referme.
@@ -537,7 +541,9 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
   hors temps réel, aussi vite que l'ordinateur le peut (SAMPLER : il attend le disque avant chaque bloc, exact à toute
   vitesse ; HOST : le piano hébergé est prévenu qu'il rend hors ligne — s'il ne suit pas, le bounce est refait en temps
   réel) ; **x4 / x2** tiennent cette vitesse ; **x1** = temps réel. La ligne MIDI affiche la vitesse, puis le résultat.
-  Le métronome n'est jamais dans le fichier.
+  Le métronome n'est jamais dans le fichier. **Samplerate** (11.4.8) : *44.1 kHz (CD)*, par défaut, ou *as played* (la
+  fréquence à laquelle PianoToLife joue - 48 kHz reste 48 kHz, rien n'est converti). La conversion vers 44,1 kHz est
+  propre : le convertisseur de Core Audio sur Mac, le sinc fenêtré de PianoToLife sous Windows (rien à installer).
   **BOUNCE ALL** (11.0.2) : avec une playlist, **Pieces : All N pieces of the playlist** bounce tous les morceaux, un
   fichier chacun, dans le dossier choisi, au nom du morceau (jamais écrasé : *nom (2).wav*). La ligne MIDI affiche
   *Bounce all: i/N* ; STOP arrête la série. L'enregistrement du lecteur média n'est jamais dans un BOUNCE ALL. **Clic droit

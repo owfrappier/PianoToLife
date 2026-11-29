@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.4.7 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.4.8 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -377,6 +377,10 @@ detector's result. The strip on the left of the graph shows the piano's real lay
 curve). Since 10.7.0 a layer found within the Silent Key velocities (never sent) is shown in **grey**, is not counted
 as "not reached", and CAL gives the keyboard to the real layers only.
 
+**SAMPLER (11.4.8)**: CAL is hidden - AUTO DYN already calibrates the sampler's dynamics. **DYN RANGE**, above the curve,
+sets how much louder v127 is than v1 over the whole keyboard (dB), from AUTO DYN's reference ("40.3 dB (ref Grand B)")
+down to 0 dB (flat); a double-click or DEFAULT brings back the reference.
+
 **Large curve** (10.8.0): the small icon next to *sent* opens the same curve in a large, resizable window — easier for
 fine adjustments. Both stay in step; the icon (or the window's close button) closes it.
 
@@ -497,6 +501,9 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
   fast as your computer can (SAMPLER: it waits for the disk before each block, exact at any speed; HOST: the hosted
   piano is told it renders offline — if it cannot follow, the bounce is redone in real time); **x4 / x2** hold that
   speed; **x1** is real time. The MIDI line shows the speed, then how it went. The metronome is never in the file.
+  **Samplerate** (11.4.8): *44.1 kHz (CD)*, the default, or *as played* (the rate PianoToLife plays at - 48 kHz stays 48 kHz,
+  nothing converted). The conversion to 44.1 kHz is clean: Core Audio's own converter on the Mac, PianoToLife's own
+  windowed sinc on Windows (nothing to install).
   **BOUNCE ALL** (11.0.2): with a playlist, **Pieces: All N pieces of the playlist** bounces every piece, one file each,
   in the folder chosen, named after the piece (never written over: *name (2).wav*). The MIDI line shows *Bounce all:
   i/N*; STOP stops the series. The media player's recording is never in a BOUNCE ALL. **Right-click on BOUNCE** (11.1.7):
