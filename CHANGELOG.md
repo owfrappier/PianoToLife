@@ -2,6 +2,99 @@
 
 Every version, the newest first. The [README](README.md) shows what PianoToLife does today.
 
+## 11.5.0
+
+**11.5.0: MAGIC VIEW you can move around in, and a cleaner sung line.**
+
+- **Drag to move**: drag the staff left or right, or the falling notes up or down, to bring any moment under the
+  playhead; let go, and the player goes there (the media player, or the MIDI player - stopped, it plays from there, as
+  GO TO BAR). The hand cursor shows where you can drag.
+- **The playhead in the middle of the staff**: the notes just played on the left, the ones coming on the right.
+- **PLAY / PAUSE in MAGIC VIEW (Media)**: the media player's own button, the same state in both windows - pause, drag to
+  the note you want to check, play again.
+- **The sung line without its slides** (VOICE): a singer slides from one note to the next, attacks a note from a
+  semitone under or over it and lets it fall at the end of a phrase - those were read as short wrong notes (a D# between E
+  and D, an F before an F#). They are no longer shown: a note under 150 ms a semitone from the note it touches.
+- **The sung line read better**: a wide vibrato (a semitone each way) is one held note, no longer
+  A-G#-A-G#; a hoarse voice whose reading jumped to the octave from one moment to the next stays at its octave; the
+  room's echo after a phrase (20 dB under the voice) is no longer read as notes; a hoarse voice's octave, read for a
+  while in place of the voice, is put back; a voice between two semitones takes the one in the key or in the chord
+  sounding (CHORDS) - a note sung in tune never moves.
+- **STAFF > ALL** (Media): click STAFF again for ALL - a song sheet: CHORDS' chords on top (the one sounding in red),
+  the VOICE (written an octave up for a low voice), the PIANO on its grand staff (HANDS) - only when the piece has a
+  piano -, and OTHER on a grand staff (the bass in amber, the other instruments in blue); one key, the bar lines across,
+  the same playhead and the same drag. The keyboard stays and lights every part. Each part is written where it needs the
+  fewest ledger lines (a low voice an octave up, the "8" under the clef, as in a song book), each staff has the room its
+  own notes need, and the chords are spelled as the key (F#m and C#7/E# in A, not Gbm and Db7/F).
+- **CHORDS: a major chord sliding to its minor (D -> Dm), or the reverse, is no longer read as one chord**: the key's
+  prior used to take both to the chord of the scale (Dm for the whole passage in A minor). The change is kept when each
+  part's own third is clearly heard and lasts at least a second. Measured on 40 pieces: one other piece changes - a
+  classic IV -> iv (Bb -> Bbm).
+- **ECHO** (to play Robert Miles or electro): click **ECHO** beside EQ, under REVERB - the echo takes the place
+  of COMP / REVERB, as the EQ does (click again to come back; a dot on ECHO when it is on). TIME in ms, or on the tempo
+  (1/2, 1/4, **1/8 dotted** - the "Children" sound -, 1/8, triplets, 1/16): the host's tempo in a DAW, else the MIDI file
+  playing, the piece playing (CHORDS' BPM, with SPEED) or the metronome's. FEEDBACK (the repeats), LEVEL (the repeats'
+  level - the piano itself stays), TONE (each repeat darker, as a tape echo), LOW CUT (no bass in the repeats),
+  PING-PONG (left, right, left...). After COMP and before REVERB: the repeats in the same room as the piano. Saved with
+  the preset and the session, in BOUNCE too; 32-bit float, no click when TIME or the tempo changes while it plays.
+
+<p align="center">
+  <img src="Screenshot-Y.png?v=1150" alt="ECHO drawer (11.5.0): ECHO, DEFAULT, 1/8 dotted, PING-PONG, 375 ms - 120.0 BPM (MIDI file); TIME, FEEDBACK, LEVEL, TONE, LOW CUT" width="560">
+</p>
+
+- **SAMPLER EDIT: IMPORT...** (top row, beside NEW): choose a folder of samples (or samples, an .sfz, a .dspreset) - the
+  same as dropping it, without dragging files across windows. From a folder only the samples are taken: notes, scripts
+  and other files are left out.
+
+<p align="center">
+  <img src="Screenshot-AA.png?v=1150" alt="SAMPLER EDIT (11.5.0): IMPORT... beside NEW, and DRY / DENOISE / BODY with PIANO PLAYS ORIG. / V1 / V2 / V3" width="760">
+</p>
+
+- **The main window says what the password is for**: "MEDIA password (29 USD/EUR): pianotolife@outlook.com" (it read
+  "Options password"), and "Support PianoToLife" opens PayPal or Buy Me a Coffee - both are fine.
+- **SPEED back to 100 %** at each piece and at each start of PianoToLife (it was remembered for each piece).
+- **The notes read against the recording's own tuning, the one TUNING shows** ("Recorded at A4 = ..."), measured on the
+  whole recording - no longer on the separated voice alone, where a singer sliding and singing a little sharp could
+  tip a note onto the next semitone. MAGIC VIEW, CHORDS and the pitch correction share one reference.
+
+- **VIDEO and KARAOKE by right-click**: a
+  right-click on **VIDEO** in the player turns its full screen on or off (and opens it, in a window or in full screen,
+  when it is closed); a right-click on **KARAOKE** gives all the karaoke display options - LYRICS, FOR LIVE, COVER,
+  SPLIT, BALL, SCROLL, COLOUR, Size, Text, Band, Offset - set on VIDEO at once, wherever it is; remembered when VIDEO
+  is closed.
+
+<p align="center">
+  <img src="Screenshot-Z.png?v=1150" alt="KARAOKE (right-click, 11.5.0): LYRICS, FOR LIVE, COVER, SPLIT, BALL, SCROLL, COLOUR, Size, Text, Band, Offset, Karaoke on its own screen" width="420">
+</p>
+
+- **The karaoke on its own screen**: with two screens or
+  more beside PianoToLife's, KARAOKE's right-click > **Karaoke on its own screen** puts the lyrics in a window of their
+  own, full screen on the screen chosen (on black, or on the cover), and VIDEO shows the picture alone. Remembered:
+  opening VIDEO brings it back on that screen (if that screen is not there, the lyrics are back in VIDEO). "With the
+  video (one window)", or closing the karaoke window, puts the lyrics back in VIDEO.
+- **EDIT LYRICS: WHISPER / LRC / MIX**: the list above the text now offers WHISPER (the
+  words heard, as lines), each LRCLIB result as it is (LRC), and its **MIX**: the LRC checked word by word on what
+  Whisper heard. Where they differ, the word is lit - orange: the LRC's kept, blue: Whisper's - and a click on it takes
+  the other one. Measured on 250 pieces: where the two differ, even with Whisper sure of itself, the LRC is right most
+  of the time ("reboire" / "revoir", "homme" / "nom"), so the LRC's word is the one kept; the words you corrected
+  win. With the voice heard, the window opens on the MIX of the best result (no longer on the LRC alone: SAVE took
+  it).
+- **Correct the words heard in the WHISPER column**: double-click a word to type it again (several words share its
+  time; empty: deleted); right-click: correct, delete, add a word after it. Corrected words turn green and are saved
+  with the piece (a new LYRICS analysis starts again from Whisper); WHISPER and MIX use them at once. Words Whisper
+  was unsure of (under 60 %) are shown in amber.
+- **Whisper's loops taken out**: Whisper
+  sometimes writes a refrain again and again, its words piled up at one instant (122 of 672 analyses). Piled words that
+  repeat what was just heard are taken out; real words whose times collapsed are spread until the next word; a phrase
+  said 3 times or more in a row, squeezed, keeps its first copy; a long phrase said 7 times or more in a row (any
+  phrase 10 times or more) keeps its first copy too. In a piece heard in two languages, a passage that loops no longer
+  wins over the other language's (a loop always looks sure of itself). Done as the words are read: nothing to analyse
+  again. And at the source: Whisper now hears each 30-second window on its own, without reading again what it
+  wrote before (what made it loop) - for the pieces analysed from now on (DELETE LYRICS, then ANALYSE, for one already
+  analysed).
+  Lyrics already saved with lines piled up (3 or more within a quarter of a second) are spread as they load. The BALL
+  now follows only the words heard that are the line's own words (the others between them).
+
 ## 11.4.8
 
 **11.4.8: the sampler engine and every audio process with the best sample-rate conversion, in 32-bit floating point.**

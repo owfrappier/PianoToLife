@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.4.8 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.5.0 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -431,6 +431,7 @@ goes to the **Host**. Differences are highlighted;
 | **Piano Comp**, **Reverb** | Placed after the resonance, so the whole instrument goes through them |
 | **Reverb ALGO \| IR** (10.9.2) | Beside REVERB's DEFAULT. **ALGO**: PianoToLife's Piano Hall. **IR**: a convolution reverb with an **impulse response** of your choice (a real hall, a plate, a vintage reverb unit...). Click **IR**: choose an IR, **LOAD IR...** (a WAV, AIFF or FLAC you downloaded: it is copied into the `Impulse Responses` folder of your sample sets folder, and chosen), or **Open IR folder** (folders inside it, up to three levels, become sub-menus). Mono, stereo and **true stereo** IRs (4 channels, or a pair of files "... L" / "... R": choose either, both are taken) are read, at any sample rate, up to 10 s; B-format (ambisonic) files are not. The level is matched to the Piano Hall. Choosing an IR sets DECAY to the IR's own length and DAMP to 0 (the IR as recorded); then **DECAY** shortens its tail and **DAMP** makes its treble die sooner; MIX, PRE and LEVEL work as usual. No latency. A preset keeps the IR's name: if the file is missing, the Piano Hall plays and the button reads **IR ?**. DEFAULT = ALGO. Free IRs: [Voxengo](https://www.voxengo.com/impulses), [OpenAIR](https://www.openair.hosted.york.ac.uk/?page_id=2) (real halls, use the stereo files), [Airwindows](https://airwindows.com/airwindows-impulses); commercial libraries delivered in WAV work too |
 | **EQ1 / EQ2** (10.4.2) | Click **EQ** under REVERB: the EQs take the place of COMP / REVERB (the same button brings them back). **EQ1 BEFORE FX** works before COMP and REVERB, to shape the tone of the piano; **EQ2 AFTER FX** works at the very end, before the Ceiling, to correct headphones. Each: **draw it on the curve** (double-click = a new point, drag = frequency and gain, mouse wheel on a point = its width Q, right-click = remove), PREAMP, RESET = flat, or **LOAD** a preset — a `ParametricEQ.txt` from AutoEq (oratory1990 measurements, Harman target) or an Equalizer APO file; load headphone presets in EQ2 (switch it off for a bounce or on loudspeakers). Up to 20 points each. Kept in the preset and the session. **EQ1 SHOW** (11.1.5, top right of the curve): each key held (keyboard or MIDI player) is a line at its fundamental's frequency, its 2nd and 3rd harmonics paler, with its name and Hz — at SR A4 Tuning and in the temperament. **EQ1 AUTO** (11.1.5): the Piano Model loaded compared with the default one (Steinway D274) over the 88 keys, by third octave; EQ1 gets one band per region that differs (a bell, or a shelf at an end), between 63 Hz and 6 kHz, -6 dB to +3 dB, with a negative preamp so it never clips. It replaces the EQ1 points; move them by hand afterwards. Nothing is changed in the Piano Model or in the keys' levels |
+| **ECHO** (11.5.0) | Click **ECHO** beside EQ, under REVERB: the echo takes the place of COMP / REVERB (click again to come back; a dot on ECHO when it is on). **TIME** in ms (FREE) or on the tempo - 1/2, 1/4, 1/8 dotted (the "Children" sound), 1/8, 1/4 and 1/8 triplets, 1/16 - the host's tempo in a DAW, else the MIDI file playing, the piece playing (CHORDS' BPM, with SPEED) or the metronome's; the time and tempo are shown. **FEEDBACK** (the repeats, 0-90 %), **LEVEL** (the repeats; the piano itself stays), **TONE** (each repeat darker), **LOW CUT** (no bass in the repeats), **PING-PONG** (left, right, left...), DEFAULT. After COMP, before REVERB; in the preset, the session and BOUNCE |
 | **Output Ceiling** | Transparent true-peak safety limiter, with TRUE PEAK MAX, LUFS and the limiter's meter (LIM). Since 10.8.1 **CEILING, OUTPUT, VOL and the level meter** sit together on the DAMPER MECHANICS title line, in the order of the sound. Since 10.9.1: **click once on CEILING to type a value**, double-click = default |
 | **VOL** (10.7.0) | Listening volume, −40 to +12 dB, just before the Ceiling (which still protects). **Click once to type a value** (10.9.1), double-click = 0 dB. **Since 10.9.2 it is saved with the preset, the instrument and the session**, as the Ceiling (presets saved before open at 0 dB); ALL DEFAULT puts it back to 0 dB. Set the real level of each instrument where it belongs — the microphones and LEVEL in SAMPLER mode, the hosted piano's own volume in HOST mode — and keep VOL for the listening level |
 | **OUTPUT** (10.8.1; SWAP L-R since 10.7.0) | **STEREO** as it is; **SWAP** left and right swapped (the audience's side instead of the pianist's); **MONO** left and right summed (for coincident or mono recordings); **MONO L** / **MONO R** one side only, on both outputs — with spaced microphones the sum sounds hollow (phase holes), one side does not: try both, keep the fuller one. For a single speaker, a stage monitor or a mono PA. It depends on your headphones / speakers, not on the piano: **loading a preset or an instrument never changes it**, it comes back at restart and with the session; ALL DEFAULT puts it back to STEREO |
@@ -608,6 +609,13 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     tuning of the recording is the one CHORDS measured (otherwise it is measured on the track). Its own window, which
     can be open beside MAGIC VIEW (MIDI). Since 11.1.2 it also works before the separation: **OTHER** then reads the
     whole recording (PIANO and VOICE need the separation); **sens.** is a slider; no pedals in this view.
+    **11.5.0**: drag the staff (left / right) or the falling notes (up / down) to bring a moment under the playhead -
+    let go, and the player goes there (in MAGIC VIEW MIDI too); the staff's playhead is in the middle (the notes before
+    and after); **PLAY / PAUSE** here is the media player's own. VOICE: the slides, attacks and falls between sung
+    notes (under 150 ms, a semitone from the note they touch) are not shown. The notes are read against the tuning TUNING shows (the whole recording's A4).
+    **STAFF > ALL** (11.5.0): STAFF clicked again shows all the parts at once, as a song sheet - the chords (CHORDS'),
+    the VOICE, the PIANO (grand staff, only when the piece has a piano) and OTHER (grand staff: the bass and the other
+    instruments), in place of the falling notes; click again: off.
   - **FOLDERS** (11.2.0, left of CHORDS): your folders of pieces as **playlists**, one click to switch (the one playing is
     ticked). A folder loaded with LOAD > folder is added by itself; **Add a folder...**, **Add this piece's folder**,
     **Remove**. **SEARCH** (11.2.0): a click on the piece's name opens the playlist with a search box — as you type,
@@ -765,7 +773,7 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     PLAY: off, 5, 10, 20 or 30 s), shown on PLAY and in big digits in SCREEN; PLAY again starts it at once; never for a
     pad.
   - **11.3.5 — SPEED** (beside the volume): the piece slower or faster, 50 to 150 %, its pitch kept (transparent from
-    about 80 to 115 %); remembered for each piece; double-click 100 %. The lyrics, CHORDS and MAGIC VIEW follow.
+    about 80 to 115 %); 11.5.0: back to 100 % at each piece and at each start; double-click 100 %. The lyrics, CHORDS and MAGIC VIEW follow.
   - **11.3.5 — TUNING and the tempo**: Play at A4 stays a varispeed by default - the cleanest, as an old recording's
     pitch comes from its tape's speed (20 cents = 1.2 % of tempo). Right-click on the A4: **Keep the original tempo**
     (the pitch alone corrected). With TRANSPOSE or SPEED at work, the tuning goes into the same process: the tempo is
@@ -787,6 +795,18 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     second screen and in full screen) with COLOUR, COVER, SPLIT, FILL, STEP / CREDITS and the Text, Band, Size and
     Offset sliders; a click beside it closes it. Full screen on the Mac's own screen hides the menu bar and the Dock
     while it lasts.
+  - **11.5.0 — right-clicks in the player**: on **VIDEO**, full screen on / off (closed: open it, or open it in full
+    screen), then the screen it is on; on **KARAOKE**, all the display options - LYRICS, FOR LIVE, COVER, SPLIT, BALL,
+    SCROLL, COLOUR, Size, Text, Band, Offset: + earlier, - later, to 1000 ms (in steps; SETTINGS in VIDEO for the values between) - set on VIDEO at
+    once, even full screen on a screen too small for its bar; remembered when VIDEO is closed. With two screens or more
+    beside PianoToLife's, **Karaoke on its own screen** puts the lyrics in their own window, full screen on the screen
+    chosen, and VIDEO shows the picture alone (opening VIDEO brings it back there; closing it, or 'With the video',
+    puts the lyrics back in VIDEO).
+  - **11.5.0 — EDIT LYRICS: WHISPER / LRC / MIX**: the list above the text offers WHISPER (the words heard, as lines),
+    each LRCLIB result as it is (LRC) and its MIX - the LRC checked word by word on what Whisper heard: where they
+    differ the word is lit (orange: the LRC's kept, blue: Whisper's), a click takes the other one. In the WHISPER
+    column, double-click a word to correct it (right-click: correct, delete, add a word after it): corrected words
+    turn green, are saved with the piece and used by WHISPER and MIX; words Whisper was unsure of are in amber.
   - **11.3.6 — the words are never cut**: a line too long for the window is drawn smaller (down to half its size), then
     on as many lines as it needs; the lines before and after it move to make room.
   - **11.3.6 — FOR LIVE** (VIDEO's bar; for a screen filmed with a phone): a thick black outline around the letters, the

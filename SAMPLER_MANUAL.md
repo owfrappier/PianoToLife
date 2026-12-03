@@ -1,6 +1,6 @@
 # PianoToLife Sampler — User Manual
 
-*Version 11.4.8 · [Version française](MANUEL_SAMPLER.md) · General manual: [User Manual](USER_MANUAL.md)*
+*Version 11.5.0 · [Version française](MANUEL_SAMPLER.md) · General manual: [User Manual](USER_MANUAL.md)*
 
 PianoToLife's built-in sampler plays **your own piano samples** with all of PianoToLife's engines on top of
 them. This manual explains how to turn a folder of samples into a playable piano, what every button does, and
@@ -49,7 +49,7 @@ disk and play just as well.
 3. Choose the microphone (**MIC 1** for a single-microphone library).
 4. **Drop your samples** anywhere on the window: WAV, AIFF, FLAC or Kontakt `.ncw` files, a whole folder (its
    sub-folders too; releases, noises, pedal-down and una corda samples are left out by their names), an `.sfz` or a
-   Decent Sampler `.dspreset`. PianoToLife listens to each sample, finds its key, and places the velocity layers. A
+   Decent Sampler `.dspreset` - or click **IMPORT...** (11.5.0, top row) and choose the folder. PianoToLife listens to each sample, finds its key, and places the velocity layers. A
    progress bar shows the import; click the status line to stop it.
 5. For other microphone positions, select **MIC 2**, **MIC 3**… and drop their samples the same way.
 6. Click **AUTO DYN1** (a library recorded evenly key to key) or **AUTO DYN2** (an uneven one): PianoToLife listens

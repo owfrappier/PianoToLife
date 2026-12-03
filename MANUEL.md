@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.4.8 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.5.0 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -464,6 +464,7 @@ signaler un clavier qui se comporte à sa façon.
 | **Piano Comp**, **Reverb** | Placés après la résonance : tout l'instrument passe dedans |
 | **Reverb ALGO \| IR** (10.9.2) | À côté du DEFAULT de REVERB. **ALGO** : le Piano Hall de PianoToLife. **IR** : une reverb à convolution avec une **réponse impulsionnelle** de votre choix (une vraie salle, une plaque, une reverb de légende...). Cliquez sur **IR** : choisissez une IR, **LOAD IR...** (un WAV, AIFF ou FLAC téléchargé : il est copié dans le dossier `Impulse Responses` de votre dossier de sets, et choisi) ou **Open IR folder** (les dossiers qu'il contient, jusqu'à trois niveaux, deviennent des sous-menus). Les IR mono, stéréo et **true stereo** (4 canaux, ou une paire de fichiers « ... L » / « ... R » : choisissez l'un ou l'autre, les deux sont pris) sont lues, à toute fréquence, jusqu'à 10 s ; les fichiers B-format (ambisoniques) ne le sont pas. Le niveau est calé sur le Piano Hall. Choisir une IR met DECAY à la longueur propre de l'IR et DAMP à 0 (l'IR telle qu'enregistrée) ; ensuite **DECAY** raccourcit sa queue et **DAMP** éteint plus vite ses aigus ; MIX, PRE et LEVEL comme d'habitude. Aucune latence. Un preset garde le nom de l'IR : si le fichier manque, le Piano Hall joue et le bouton affiche **IR ?**. DEFAULT = ALGO. IR gratuites : [Voxengo](https://www.voxengo.com/impulses), [OpenAIR](https://www.openair.hosted.york.ac.uk/?page_id=2) (de vraies salles, prenez les fichiers stéréo), [Airwindows](https://airwindows.com/airwindows-impulses) ; les bibliothèques commerciales livrées en WAV marchent aussi |
 | **EQ1 / EQ2** (10.4.2) | Cliquez sur **EQ** sous REVERB : les EQ prennent la place de COMP / REVERB (le même bouton les ramène). **EQ1 BEFORE FX** agit avant COMP et REVERB, pour façonner le timbre du piano ; **EQ2 AFTER FX** agit tout à la fin, avant le Ceiling, pour corriger un casque. Pour chacun : **dessinez sur la courbe** (double-clic = un nouveau point, glisser = fréquence et gain, molette sur un point = sa largeur Q, clic droit = le supprimer), PREAMP, RESET = à plat, ou **LOAD** un preset — un `ParametricEQ.txt` d'AutoEq (mesures d'oratory1990, cible Harman) ou un fichier Equalizer APO ; chargez les presets de casque dans EQ2 (désactivez-le pour un bounce ou sur enceintes). Jusqu'à 20 points chacun. Gardé dans le preset et la session. **EQ1 SHOW** (11.1.5, en haut à droite de la courbe) : chaque touche tenue (clavier ou lecteur MIDI) est un trait à la fréquence de sa fondamentale, ses 2e et 3e harmoniques plus pâles, avec son nom et ses Hz — au SR A4 Tuning et dans le tempérament. **EQ1 AUTO** (11.1.5) : le Piano Model chargé comparé au modèle par défaut (Steinway D274) sur les 88 touches, par tiers d'octave ; EQ1 reçoit une bande par zone qui s'écarte (une cloche, ou un shelf à une extrémité), entre 63 Hz et 6 kHz, de -6 dB à +3 dB, avec un préampli négatif pour ne jamais saturer. Il remplace les points de l'EQ1 ; déplacez-les ensuite à la main. Rien ne change dans le Piano Model ni dans les niveaux des touches |
+| **ECHO** (11.5.0) | Cliquez **ECHO** à côté d'EQ, sous REVERB : l'écho prend la place de COMP / REVERB (un clic de plus pour revenir ; un point sur ECHO quand il est allumé). **TIME** en ms (FREE) ou sur le tempo - 1/2, 1/4, croche pointée (le son de « Children »), 1/8, triolets de noire et de croche, 1/16 - le tempo de l'hôte dans un DAW, sinon le fichier MIDI qui joue, le morceau qui joue (BPM de CHORDS, avec SPEED) ou celui du métronome ; le temps et le tempo sont affichés. **FEEDBACK** (les répétitions, 0-90 %), **LEVEL** (les répétitions ; le piano lui-même reste), **TONE** (chaque répétition plus sombre), **LOW CUT** (pas de basses dans les répétitions), **PING-PONG** (gauche, droite, gauche...), DEFAULT. Après COMP, avant REVERB ; dans le preset, la session et le BOUNCE |
 | **Output Ceiling** | Limiteur de sécurité true peak transparent, avec TRUE PEAK MAX, LUFS et l'indicateur du limiteur (LIM). Depuis la 10.8.1, **CEILING, OUTPUT, VOL et le vumètre** sont réunis sur la ligne du titre DAMPER MECHANICS, dans l'ordre du son. Depuis la 10.9.1 : **un clic sur CEILING pour taper une valeur**, double-clic = défaut |
 | **VOL** (10.7.0) | Volume d'écoute, de −40 à +12 dB, juste avant le Ceiling (qui protège toujours). **Un clic pour taper une valeur** (10.9.1), double-clic = 0 dB. **Depuis la 10.9.2, il est sauvegardé avec le preset, l'instrument et la session**, comme le Ceiling (les presets enregistrés avant s'ouvrent à 0 dB) ; ALL DEFAULT le remet à 0 dB. Réglez le vrai niveau de chaque instrument là où il se règle — les micros et LEVEL en mode SAMPLER, le volume du piano hébergé lui-même en mode HOST — et gardez VOL pour le niveau d'écoute |
 | **OUTPUT** (10.8.1 ; SWAP L-R depuis la 10.7.0) | **STEREO** tel quel ; **SWAP** gauche et droite inversés (le côté du public au lieu de celui du pianiste) ; **MONO** gauche et droite additionnés (pour les prises coïncidentes ou mono) ; **MONO L** / **MONO R** un seul côté, sur les deux sorties — avec des micros espacés la somme sonne creux (trous de phase), un seul côté non : essayez les deux, gardez le plus plein. Pour une seule enceinte, un retour de scène ou une sono mono. Cela dépend de votre casque / vos enceintes, pas du piano : **charger un preset ou un instrument ne le change jamais**, il revient au redémarrage et avec la session ; ALL DEFAULT le remet sur STEREO |
@@ -656,6 +657,14 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     orange, droite en bleu. Le diapason de l'enregistrement est celui mesuré par CHORDS (sinon il est mesuré sur la
     piste). Sa propre fenêtre, qui peut être ouverte à côté de MAGIC VIEW (MIDI). Depuis la 11.1.2, elle marche aussi avant la séparation : **OTHER** lit alors
     tout l'enregistrement (PIANO et VOICE demandent la séparation) ; **sens.** est un curseur ; pas de pédales dans cette vue.
+    **11.5.0** : glissez la portée (gauche / droite) ou les notes qui tombent (haut / bas) pour amener un moment sous la
+    barre de lecture - au relâcher, le lecteur va là (aussi dans MAGIC VIEW MIDI) ; la barre de la portée est au milieu
+    (les notes d'avant et d'après) ; **PLAY / PAUSE** ici est celui du lecteur média. VOICE : les glissés, attaques et
+    chutes entre les notes chantées (moins de 150 ms, à un demi-ton de la note qu'ils touchent) ne sont pas montrés. Les notes sont lues d'après le
+    diapason que montre TUNING (le A4 de tout l'enregistrement).
+    **STAFF > ALL** (11.5.0) : STAFF cliqué une deuxième fois montre toutes les parties à la fois, comme une partition
+    chant-piano - les accords (de CHORDS), la VOIX, le PIANO (grande portée, seulement si le morceau en a un) et OTHER
+    (grande portée : la basse et les autres instruments), à la place des notes qui tombent ; un clic de plus : éteint.
   - **FOLDERS** (11.2.0, à gauche de CHORDS) : vos dossiers de morceaux comme **playlists**, un clic pour changer (celui
     qui joue est coché). Un dossier chargé par LOAD > dossier s'ajoute tout seul ; **Add a folder...**, **Add this
     piece's folder**, **Remove**. **Recherche** (11.2.0) : un clic sur le nom du morceau ouvre la playlist avec un champ
@@ -831,7 +840,7 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     PLAY : désactivé, 5, 10, 20 ou 30 s), affiché sur PLAY et en très gros dans SCREEN ; PLAY à nouveau le lance tout
     de suite ; jamais pour un pad.
   - **11.3.5 — SPEED** (à côté du volume) : le morceau plus lent ou plus rapide, de 50 à 150 %, sa hauteur gardée
-    (transparent d'environ 80 à 115 %) ; retenu pour chaque morceau ; double-clic 100 %. Les paroles, CHORDS et MAGIC
+    (transparent d'environ 80 à 115 %) ; 11.5.0 : revient à 100 % à chaque morceau et à chaque démarrage ; double-clic 100 %. Les paroles, CHORDS et MAGIC
     VIEW suivent.
   - **11.3.5 — TUNING et le tempo** : Play at A4 reste un varispeed par défaut - le plus propre, car la hauteur d'un
     vieil enregistrement vient de la vitesse de sa bande (20 cents = 1,2 % de tempo). Clic droit sur le A4 : **Keep the
@@ -854,6 +863,19 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     (aussi sur un deuxième écran et en plein écran) avec COLOUR, COVER, SPLIT, FILL, STEP / CREDITS et les curseurs
     Text, Band, Size et Offset ; un clic à côté le referme. Le plein écran sur l'écran principal du Mac cache la barre
     des menus et le Dock tant qu'il dure.
+  - **11.5.0 — clics droits dans le lecteur** : sur **VIDEO**, plein écran oui / non (fermée : l'ouvrir, ou l'ouvrir
+    en plein écran), puis l'écran où elle est ; sur **KARAOKE**, toutes les options d'affichage - LYRICS, FOR LIVE,
+    COVER, SPLIT, BALL, SCROLL, COLOUR, Size, Text, Band, Offset : + plus tôt, - plus tard, jusqu'à 1000 ms (par paliers ; SETTINGS dans VIDEO pour les valeurs
+    entre deux) - appliquées tout de suite à VIDEO, même en plein écran sur un écran trop petit pour sa barre ;
+    retenues si VIDEO est fermée. Avec deux écrans ou plus à côté de celui de PianoToLife, **Karaoke on its own screen**
+    met les paroles dans leur propre fenêtre, en plein écran sur l'écran choisi, et VIDEO montre l'image seule (ouvrir
+    VIDEO la ramène sur cet écran ; la fermer, ou « With the video », remet les paroles dans VIDEO).
+  - **11.5.0 — EDIT LYRICS : WHISPER / LRC / MIX** : la liste au-dessus du texte propose WHISPER (les mots entendus, en
+    lignes), chaque résultat LRCLIB tel quel (LRC) et son MIX - le LRC vérifié mot à mot sur ce que Whisper a entendu :
+    là où ils diffèrent, le mot est surligné (orange : celui du LRC gardé, bleu : celui de Whisper), un clic prend
+    l'autre. Dans la colonne WHISPER, double-cliquez un mot pour le corriger (clic droit : corriger, supprimer, ajouter
+    un mot après) : les mots corrigés passent en vert, sont enregistrés avec le morceau et servent à WHISPER et au MIX ;
+    les mots dont Whisper n'était pas sûr sont en ambre.
   - **11.3.6 — les mots ne sont jamais coupés** : une ligne trop longue pour la fenêtre est dessinée plus petite (jusqu'à
     la moitié de sa taille), puis sur autant de lignes qu'il faut ; les lignes avant et après s'écartent pour lui faire
     de la place.

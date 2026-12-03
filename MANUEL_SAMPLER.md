@@ -1,6 +1,6 @@
 # Sampler de PianoToLife — Manuel d'utilisation
 
-*Version 11.4.8 · [English version](SAMPLER_MANUAL.md) · Manuel général : [Manuel d'utilisation](MANUEL.md)*
+*Version 11.5.0 · [English version](SAMPLER_MANUAL.md) · Manuel général : [Manuel d'utilisation](MANUEL.md)*
 
 Le sampler intégré de PianoToLife joue **vos propres échantillons de piano**, avec tous les moteurs de PianoToLife
 par-dessus. Ce manuel explique comment transformer un dossier d'échantillons en piano jouable, ce que fait chaque
@@ -50,7 +50,7 @@ gigaoctets) sont lues depuis le disque en streaming et jouent tout aussi bien.
 3. Choisissez le micro (**MIC 1** pour une banque à un seul micro).
 4. **Déposez vos échantillons** n'importe où sur la fenêtre : fichiers WAV, AIFF, FLAC ou `.ncw` de Kontakt, un
    dossier entier (sous-dossiers compris ; les releases, bruits, notes pédale enfoncée et una corda sont écartés
-   d'après leur nom), un `.sfz` ou un `.dspreset` de Decent Sampler. PianoToLife écoute chaque échantillon, trouve sa touche et place les
+   d'après leur nom), un `.sfz` ou un `.dspreset` de Decent Sampler - ou cliquez **IMPORT...** (11.5.0, rangée du haut) et choisissez le dossier. PianoToLife écoute chaque échantillon, trouve sa touche et place les
    couches de vélocité. Une barre de progression suit l'import ; cliquez sur la ligne d'état pour l'arrêter.
 5. Pour les autres positions de micro, choisissez **MIC 2**, **MIC 3**… et déposez leurs échantillons de la même
    façon.
