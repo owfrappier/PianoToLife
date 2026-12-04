@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.5.0 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.5.2 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -411,6 +411,25 @@ Off by default; saved in presets and sessions (older ones open with REP Off); of
 Choose the reference closest to your piano. For a piano that already varies its strikes (a modelled piano, or a
 library with round robins), leave REP Off.
 
+### MIDI CONTROLS (11.5.2)
+
+**MIDI CONTROLS** (beside MIDI Monitor) opens the list of the controls your MIDI controller can move: VELOCITY CURVE,
+DYN RANGE, Resonance Level, VOL, BODY, SYMPATHETIC RESONANCE on / off, PIANO COMP, REVERB and ECHO (on / off and every
+knob), EQ1 / EQ2 on / off, MIC 1-5 on / off. **LEARN**, then move a knob or a fader, or press a button: its CC (and its
+channel) is kept; **FORGET** clears it; while it waits, the window says what it receives. A switch is **TOGGLE** (each press
+switches it - a pad) or **LATCH** (on while pressed or latched, from 64 - a latching button). A switch can also learn a
+pad's note: from the **PADS / CONTROLS input** (a controller of its own, the same input as PADS - untick it among the
+piano's MIDI inputs in Options), or from the piano's input on another channel than the keys (a keyboard with pads: often
+channel 10; channel 1 never). The keys, the pedals (CC 64, 66, 67), Bank Select (CC 0, 32), CC 88 and CC 120-127 always
+go to the piano; what is learned no longer reaches the piano nor the recording. One button, one thing: a button already
+used by the MIDI player (PLAY, REC...), the media player, LIGHTS or PADS is refused (the window says where), and the
+other way round; the bottom of the window lists everything learned elsewhere. The learning is kept
+for your controller, whatever the preset. In a DAW, the controls move while PianoToLife's window is open.
+
+**PROGRAM CHANGE** (off by default: Program Change goes to the hosted piano): on, it changes PianoToLife's preset -
+Bank Select (CC 0) 0 = HOST, 1 = SAMPLER (none sent: the mode shown), program 1 = the first preset of that list, 2 = the
+second... A SAMPLER preset loads its samples first: a few seconds of silence.
+
 ### MIDI Monitor
 
 Three columns on the same line: what your **Keyboard** sends, what PianoToLife's **Engine** reads — the release
@@ -624,8 +643,8 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     that only miss a small word ("d'amour et d'amitié" finds "D'amour ou d'amitié").
   - **TRANSP.** (11.2.0, beside Play at A4): the piece played up to **6 semitones higher (+) or lower (−)**, its tempo kept
     (Signalsmith Stretch, MIT), live, after the A4 above. A MIDI take stays in time (its ~0.1 s of processing is made up);
-    the stems, a BOUNCE with the media, CHORDS (the chords renamed as heard) and MAGIC VIEW follow. Remembered for each
-    piece. Double-click: 0.
+    the stems, a BOUNCE with the media, CHORDS (the chords renamed as heard) and MAGIC VIEW follow. 11.5.2: for the listening only -
+    back to 0 at each piece and at each start. Double-click: 0.
   - **LEVEL** also at **-20 / -21 / -22 LUFS** and **CEIL.** down to **-7 dB** (11.2.0); LEVEL's gain then stays under
     the CEIL. chosen. BOUNCE's **Normalise** has the same three levels, and its true-peak ceiling goes down to -7 dBTP.
   - **LYRICS** (11.2.0): PianoToLife listens to the **separated voice** of the piece (separated first if needed) and
@@ -807,6 +826,9 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     differ the word is lit (orange: the LRC's kept, blue: Whisper's), a click takes the other one. In the WHISPER
     column, double-click a word to correct it (right-click: correct, delete, add a word after it): corrected words
     turn green, are saved with the piece and used by WHISPER and MIX; words Whisper was unsure of are in amber.
+    **11.5.2**: a passage sung that the LRC lacks (an intro, a verse) is added to the MIX as lines of its own (blue),
+    when Whisper was sure of it; each LRCLIB result shows "% heard" (its words that are sung) and "% of the song" (the
+    share of what is sung that it has - a missing intro or verse makes it lower).
   - **11.3.6 — the words are never cut**: a line too long for the window is drawn smaller (down to half its size), then
     on as many lines as it needs; the lines before and after it move to make room.
   - **11.3.6 — FOR LIVE** (VIDEO's bar; for a screen filmed with a phone): a thick black outline around the letters, the

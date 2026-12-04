@@ -139,7 +139,46 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
 
 ---
 
-## What's new in 11.5.0
+## What's new in 11.5.2
+
+**11.5.2: MIDI CONTROLS - your controller's knobs, faders and pads on PianoToLife's settings; lyrics that keep what Whisper heard well.**
+
+- **The MIX keeps a sung passage the LRC lacks**: an intro, a verse, sung but missing from the LRCLIB lyrics (the
+  spoken-sung opening verse of a 1962 version of "Les feuilles mortes", for one) was left out of the MIX - it took only
+  2 to 8 words heard that the LRC did not have. A longer passage is now added as lines of its own, with the times heard,
+  when Whisper was sure of it on the whole (90 %) and it is not one phrase said again and again; lit in blue - a click
+  takes it out.
+- **"% of the song" beside "% heard"**: each LRCLIB result said only the share of its own words the voice sings - 99 %
+  for lyrics without the intro, as every word they have is sung. It now also says the share of what is sung that the
+  result has ("99 % heard, 70 % of the song"): a missing intro or verse shows at once.
+- **SAVE SAMPLES says when the disk is too small** (GitHub #25): before writing anything, PianoToLife now compares the
+  room the save needs (the new .wptl is written beside the old one, plus the work copies to encode) with the free space on
+  that disk, and says it in a window ("about 6.2 GB needed, 2.1 GB free") - nothing is started. A save that fails anyway
+  (a disk filled meanwhile, a read-only folder, a sample missing) is said in a window too, no longer only on the status
+  line where the progress bar had just gone: the old .wptl is untouched, nothing is lost.
+- **TRANSPOSE back to 0 at each piece** and at each start of PianoToLife, as SPEED: it is for the listening, when you
+  need it - no longer remembered for each piece.
+- **MIDI CONTROLS** (GitHub #24): a knob, a fader or a button of your MIDI controller can now move VELOCITY CURVE,
+  DYN RANGE, Resonance Level, VOL, BODY, SYMPATHETIC RESONANCE on / off, PIANO COMP, REVERB and ECHO (on / off and every
+  knob), EQ1 / EQ2 on / off and MIC 1-5 on / off (SAMPLER MIX). Click **MIDI CONTROLS** (KEYBOARD, beside MIDI Monitor),
+  LEARN, then move the control (the window says what it receives). The keys, the pedals (CC 64, 66, 67) and Bank Select
+  always go to the piano; what is learned keeps its channel and no longer reaches the piano nor the recording. A switch
+  can also learn a pad's note: from a controller of its own, chosen as **PADS / CONTROLS input** (the same as PADS - untick
+  it among the piano's inputs), or, on a keyboard with pads, on another channel than the keys (often 10). A switch:
+  TOGGLE (each press switches it - a pad) or LATCH (on while pressed or latched). One button, one thing: a button already
+  used by the MIDI player (PLAY, REC...), the media player, LIGHTS or PADS is refused and the window says where - and the
+  other way round; the window lists everything learned elsewhere. Kept for your controller, whatever the preset. In a DAW
+  the controls move while PianoToLife's window is open.
+
+<p align="center">
+  <img src="Screenshot-AB.png?v=1152" alt="MIDI CONTROLS (11.5.2): PADS / CONTROLS input, PROGRAM CHANGE, LEARN / FORGET / TOGGLE for each control, what LEARN received, the buttons learned elsewhere" width="520">
+</p>
+
+- **Program Change to the presets** (optional, in MIDI CONTROLS - off by default: they still go to the hosted piano): Bank
+  Select (CC 0) 0 = HOST, 1 = SAMPLER, and program n = the n-th preset of that list. A SAMPLER preset loads its samples
+  first: a few seconds.
+
+### Also in 11.5.0
 
 **11.5.0: MAGIC VIEW you can move around in, and a cleaner sung line.**
 

@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.5.0 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.5.2 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -444,6 +444,26 @@ Désactivé par défaut ; enregistré dans les presets et les sessions (les anci
 pendant les captures et les mesures. Choisissez la référence la plus proche de votre piano. Pour un piano qui varie
 déjà ses frappes (un piano modélisé, ou une banque avec round robins), laissez REP sur Off.
 
+### MIDI CONTROLS (11.5.2)
+
+**MIDI CONTROLS** (à côté de MIDI Monitor) ouvre la liste des réglages que votre contrôleur MIDI peut piloter :
+VELOCITY CURVE, DYN RANGE, Resonance Level, VOL, BODY, SYMPATHETIC RESONANCE oui / non, PIANO COMP, REVERB et ECHO
+(oui / non et tous leurs boutons), EQ1 / EQ2 oui / non, MIC 1-5 oui / non. **LEARN**, puis tournez un bouton, poussez un
+fader ou appuyez sur une touche : son CC (et son canal) est retenu ; **FORGET** l'efface ; pendant l'attente, la fenêtre dit
+ce qu'elle reçoit. Un interrupteur est **TOGGLE** (chaque appui le bascule - un pad) ou **LATCH** (allumé tant qu'il est
+appuyé ou verrouillé, à partir de 64). Un interrupteur peut aussi apprendre la note d'un pad : depuis l'entrée **PADS /
+CONTROLS** (un contrôleur à part, la même entrée que PADS - décochez-le dans les entrées MIDI du piano, dans Options), ou
+depuis l'entrée du piano sur un autre canal que les touches (un clavier avec pads : souvent le canal 10 ; jamais le 1).
+Les touches, les pédales (CC 64, 66, 67), le Bank Select (CC 0, 32), le CC 88 et les CC 120-127 vont toujours au piano ;
+ce qui est appris n'arrive plus au piano ni dans l'enregistrement. Un bouton, une seule fonction : un bouton déjà pris
+par le lecteur MIDI (PLAY, REC...), le lecteur média, LIGHTS ou PADS est refusé (la fenêtre dit où), et inversement ;
+le bas de la fenêtre liste tout ce qui est appris ailleurs. L'apprentissage est gardé pour
+votre contrôleur, quel que soit le preset. Dans un DAW, les réglages bougent tant que la fenêtre de PianoToLife est ouverte.
+
+**PROGRAM CHANGE** (éteint par défaut : les Program Change vont au piano hébergé) : allumé, il change le preset de
+PianoToLife - Bank Select (CC 0) 0 = HOST, 1 = SAMPLER (sans Bank Select : le mode affiché), programme 1 = le premier preset
+de cette liste, 2 = le deuxième... Un preset SAMPLER charge d'abord ses samples : quelques secondes de silence.
+
 ### Moniteur MIDI
 
 Trois colonnes sur la même ligne : ce qu'envoie votre **clavier** (Keyboard), ce que lit le **moteur** de PianoToLife
@@ -675,7 +695,8 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
   - **TRANSP.** (11.2.0, à côté de Play at A4) : le morceau joué jusqu'à **6 demi-tons plus haut (+) ou plus bas (−)**,
     son tempo gardé (Signalsmith Stretch, MIT), en direct, après le La ci-dessus. Une prise MIDI reste en place (son
     ~0,1 s de traitement est compensé) ; les stems, un BOUNCE avec le média, CHORDS (accords renommés comme on les
-    entend) et MAGIC VIEW suivent. Retenu pour chaque morceau. Double-clic : 0.
+    entend) et MAGIC VIEW suivent. 11.5.2 : pour l'écoute seulement - revient à 0 à chaque morceau et à chaque
+    démarrage. Double-clic : 0.
   - **LEVEL** aussi à **-20 / -21 / -22 LUFS** et **CEIL.** jusqu'à **-7 dB** (11.2.0) ; le gain de LEVEL reste alors
     sous le CEIL. choisi. Le **Normalise** du BOUNCE a les mêmes trois niveaux, et son plafond true peak descend à -7 dBTP.
   - **LYRICS** (11.2.0) : PianoToLife écoute la **voix séparée** du morceau (séparée d'abord si besoin) et écrit ses
@@ -876,6 +897,9 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     l'autre. Dans la colonne WHISPER, double-cliquez un mot pour le corriger (clic droit : corriger, supprimer, ajouter
     un mot après) : les mots corrigés passent en vert, sont enregistrés avec le morceau et servent à WHISPER et au MIX ;
     les mots dont Whisper n'était pas sûr sont en ambre.
+    **11.5.2** : un passage chanté qui manque au LRC (une intro, un couplet) est ajouté au MIX en lignes à part (en bleu),
+    quand Whisper en était sûr ; chaque résultat LRCLIB montre « % heard » (ses mots qui sont chantés) et « % of the song »
+    (la part de ce qui est chanté qu'il contient - une intro ou un couplet manquant le fait baisser).
   - **11.3.6 — les mots ne sont jamais coupés** : une ligne trop longue pour la fenêtre est dessinée plus petite (jusqu'à
     la moitié de sa taille), puis sur autant de lignes qu'il faut ; les lignes avant et après s'écartent pour lui faire
     de la place.
