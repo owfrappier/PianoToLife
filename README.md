@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="Screenshot-A.png?v=1150" alt="PianoToLife: the main window (SAMPLER mode, a sampled Steinway B; the MIDI player's line with BAR n : b)" width="900">
+  <img src="screenshots/Screenshot-A.png?v=1150" alt="PianoToLife: the main window (SAMPLER mode, a sampled Steinway B; the MIDI player's line with BAR n : b)" width="900">
 </p>
 
 <p align="center">
@@ -62,11 +62,11 @@ release or resonance samples. A 3- to 6-layer pedal-up library is enough: PianoT
 so it plays like a deeply sampled piano, even when the library is badly cut or normalised.
 
 <p align="center">
-  <img src="Screenshot-E.png?v=1150" alt="SAMPLER EDIT (11.4.4): the DRY / DENOISE / BODY panel with PHASE FIX (PIANO PLAYS ORIG. / V1-V3), MERGE MICS, PLAYS above the key panel, and the tools in their order: FILL GAPS > ALIGN ATTACKS > AUTO DYN > FIX STEPS > KEY ATTACK > KEY COLOR > AUTO COLOR > AUTO GAIN > AUTO PAN > AUTO RELEASE > SAME LAYERS" width="900">
+  <img src="screenshots/Screenshot-E.png?v=1150" alt="SAMPLER EDIT (11.4.4): the DRY / DENOISE / BODY panel with PHASE FIX (PIANO PLAYS ORIG. / V1-V3), MERGE MICS, PLAYS above the key panel, and the tools in their order: FILL GAPS > ALIGN ATTACKS > AUTO DYN > FIX STEPS > KEY ATTACK > KEY COLOR > AUTO COLOR > AUTO GAIN > AUTO PAN > AUTO RELEASE > SAME LAYERS" width="900">
 </p>
 
 <p align="center">
-  <img src="Screenshot-J.png?v=1150" alt="SAMPLER EDIT: LISTEN from one velocity to another - ALL 1-127, THIS LAYER, ITS BOUNDARY" width="520">
+  <img src="screenshots/Screenshot-J.png?v=1150" alt="SAMPLER EDIT: LISTEN from one velocity to another - ALL 1-127, THIS LAYER, ITS BOUNDARY" width="520">
 </p>
 
 
@@ -76,7 +76,7 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
 (29 EUR or 29 USD minimum, one payment, no subscription; 3 minutes of demo per session without the password).
 
 <p align="center">
-  <img src="Screenshot-B.png?v=1150" alt="The MEDIA player with FOLDERS (DUPLICATES, STEMS READY) and the pieces (SEARCH, BY TAGS) at its left; VIDEO and KARAOKE, AUTO, SPEED, LEVEL and CEIL., Play at A4 and TRANSP., NO VOICE / NO PIANO / VOICE / PIANO, HE / SHE / BOTH, CLEAN PIANO, KEEP STEMS, STEMS READY, LIVE STEMS, LYRICS, EDIT LYRICS" width="900">
+  <img src="screenshots/Screenshot-B.png?v=1150" alt="The MEDIA player with FOLDERS (DUPLICATES, STEMS READY) and the pieces (SEARCH, BY TAGS) at its left; VIDEO and KARAOKE, AUTO, SPEED, LEVEL and CEIL., Play at A4 and TRANSP., NO VOICE / NO PIANO / VOICE / PIANO, HE / SHE / BOTH, CLEAN PIANO, KEEP STEMS, STEMS READY, LIVE STEMS, LYRICS, EDIT LYRICS" width="900">
 </p>
 
 - **NO VOICE / NO PIANO / CLEAN PIANO**: the piece separated once on your computer (kept in the stems folder: Samples/Stems, or a folder you choose, shared on the network), then played
@@ -87,7 +87,7 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
   network. Then **MASTER** on the one you play on and **FOLLOW** on the other (11.3.4): it separates what you ask.
 
 <p align="center">
-  <img src="Screenshot-I.png?v=1150" alt="Right-click FAST / QUALITY: the stems folder (one shared on the network lets another computer separate for this one), LOCAL / MASTER / FOLLOW" width="520">
+  <img src="screenshots/Screenshot-I.png?v=1150" alt="Right-click FAST / QUALITY: the stems folder (one shared on the network lets another computer separate for this one), LOCAL / MASTER / FOLLOW" width="520">
 </p>
 
 - **In tune and in your key**: *Play at A4* plays the recording at the A4 of your piano (432 to 448 Hz), and **TRANSP.**
@@ -104,7 +104,7 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
   Terminal), then restart PianoToLife - it is found by itself.
 
 <p align="center">
-  <img src="Screenshot-F.png?v=1150" alt="PADS: 4 x 4 pads on 5 pages, a MIDI controller, MEDIA or PAD, TOGGLE or HOLD, MIDI LEARN" width="640">
+  <img src="screenshots/Screenshot-F.png?v=1150" alt="PADS: 4 x 4 pads on 5 pages, a MIDI controller, MEDIA or PAD, TOGGLE or HOLD, MIDI LEARN" width="640">
 </p>
 
 > **Disk space.** A file that macOS or Windows cannot read directly — a video's sound (MP4, MOV...), a format decoded by
@@ -117,7 +117,7 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
 > large disk for it.
 
 <p align="center">
-  <img src="Screenshot-D.png?v=1150" alt="VIDEO with FOR LIVE: the line sung framed, the next one in full colour (the picture blurred here)" width="900">
+  <img src="screenshots/Screenshot-D.png?v=1150" alt="VIDEO with FOR LIVE: the line sung framed, the next one in full colour (the picture blurred here)" width="900">
 </p>
 
 - **CHORDS**: the chords and the key of the piece, scrolling in time with it (and transposed with it).
@@ -128,7 +128,7 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
 ### LYRICS: found, corrected, in time
 
 <p align="center">
-  <img src="Screenshot-C.png?v=1150" alt="LYRICS EDIT: the lyrics proposed by LRCLIB, what Whisper heard, the lines aligned on the voice; the duet menu (HE, SHE, 1, 2, BOTH, CHOIR); FIND / REPLACE, STOP, UNDO / REDO, DELETE LYRICS, TIMES" width="900">
+  <img src="screenshots/Screenshot-C.png?v=1150" alt="LYRICS EDIT: the lyrics proposed by LRCLIB, what Whisper heard, the lines aligned on the voice; the duet menu (HE, SHE, 1, 2, BOTH, CHOIR); FIND / REPLACE, STOP, UNDO / REDO, DELETE LYRICS, TIMES" width="900">
 </p>
 
 - **LYRICS** listens to the separated voice of the piece and writes its lyrics in time (Whisper, on your computer). The
@@ -156,7 +156,7 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
   chords while the media player is not playing. macOS asks once for the microphone, or for "System Audio Recording" (APP).
 
 <p align="center">
-  <img src="Screenshot-AC.png?v=1160" alt="CHORDS LIVE (11.6.0): the sound of an application, the chord now and its degree, the key and its scales, every chord as a chart, a sequence that comes again in its own colour" width="620">
+  <img src="screenshots/Screenshot-AC.png?v=1160" alt="CHORDS LIVE (11.6.0): the sound of an application, the chord now and its degree, the key and its scales, every chord as a chart, a sequence that comes again in its own colour" width="620">
 </p>
 
 - **CHORDS NO VOICE**: when the piece's stems are already there, CHORDS can read the chords **without the voice** (piano +
@@ -164,7 +164,7 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
   started for it; without stems, the mix as before; stems ready later: analysed again.
 
 <p align="center">
-  <img src="Screenshot-AD.png?v=1160" alt="CHORDS (11.6.0): NO VOICE beside AUTO | BEATS | FREE, the chords read without the voice (stems)" width="620">
+  <img src="screenshots/Screenshot-AD.png?v=1160" alt="CHORDS (11.6.0): NO VOICE beside AUTO | BEATS | FREE, the chords read without the voice (stems)" width="620">
 </p>
 
 - **Better chords**: a dominant is read major when its major third is heard (C# before F#m, not C#m), and the V of a
@@ -219,7 +219,7 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
   the controls move while PianoToLife's window is open.
 
 <p align="center">
-  <img src="Screenshot-AB.png?v=1152" alt="MIDI CONTROLS (11.5.2): PADS / CONTROLS input, PROGRAM CHANGE, LEARN / FORGET / TOGGLE for each control, what LEARN received, the buttons learned elsewhere" width="520">
+  <img src="screenshots/Screenshot-AB.png?v=1152" alt="MIDI CONTROLS (11.5.2): PADS / CONTROLS input, PROGRAM CHANGE, LEARN / FORGET / TOGGLE for each control, what LEARN received, the buttons learned elsewhere" width="520">
 </p>
 
 - **Program Change to the presets** (optional, in MIDI CONTROLS - off by default: they still go to the hosted piano): Bank
@@ -263,7 +263,7 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
   the preset and the session, in BOUNCE too; 32-bit float, no click when TIME or the tempo changes while it plays.
 
 <p align="center">
-  <img src="Screenshot-Y.png?v=1150" alt="ECHO drawer (11.5.0): ECHO, DEFAULT, 1/8 dotted, PING-PONG, 375 ms - 120.0 BPM (MIDI file); TIME, FEEDBACK, LEVEL, TONE, LOW CUT" width="560">
+  <img src="screenshots/Screenshot-Y.png?v=1150" alt="ECHO drawer (11.5.0): ECHO, DEFAULT, 1/8 dotted, PING-PONG, 375 ms - 120.0 BPM (MIDI file); TIME, FEEDBACK, LEVEL, TONE, LOW CUT" width="560">
 </p>
 
 - **SAMPLER EDIT: IMPORT...** (top row, beside NEW): choose a folder of samples (or samples, an .sfz, a .dspreset) - the
@@ -271,7 +271,7 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
   and other files are left out.
 
 <p align="center">
-  <img src="Screenshot-AA.png?v=1150" alt="SAMPLER EDIT (11.5.0): IMPORT... beside NEW, and DRY / DENOISE / BODY with PIANO PLAYS ORIG. / V1 / V2 / V3" width="760">
+  <img src="screenshots/Screenshot-AA.png?v=1150" alt="SAMPLER EDIT (11.5.0): IMPORT... beside NEW, and DRY / DENOISE / BODY with PIANO PLAYS ORIG. / V1 / V2 / V3" width="760">
 </p>
 
 - **The main window says what the password is for**: "MEDIA password (29 USD/EUR): pianotolife@outlook.com" (it read
@@ -288,7 +288,7 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
   is closed.
 
 <p align="center">
-  <img src="Screenshot-Z.png?v=1150" alt="KARAOKE (right-click, 11.5.0): LYRICS, FOR LIVE, COVER, SPLIT, BALL, SCROLL, COLOUR, Size, Text, Band, Offset, Karaoke on its own screen" width="420">
+  <img src="screenshots/Screenshot-Z.png?v=1150" alt="KARAOKE (right-click, 11.5.0): LYRICS, FOR LIVE, COVER, SPLIT, BALL, SCROLL, COLOUR, Size, Text, Band, Offset, Karaoke on its own screen" width="420">
 </p>
 
 - **The karaoke on its own screen**: with two screens or
@@ -330,7 +330,7 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
   with the same length.
 
 <p align="center">
-  <img src="Screenshot-X.png?v=1150" alt="BOUNCE options (11.4.8): Format, Resolution, Samplerate - as played (48 kHz, no conversion) or 44.1 kHz (CD) - Speed, Normalise, LUFS ceiling" width="340">
+  <img src="screenshots/Screenshot-X.png?v=1150" alt="BOUNCE options (11.4.8): Format, Resolution, Samplerate - as played (48 kHz, no conversion) or 44.1 kHz (CD) - Speed, Normalise, LUFS ceiling" width="340">
 </p>
 
 - **The best sample-rate conversion everywhere**:
@@ -438,11 +438,11 @@ piano), with that fixed and a better search.
   plays the piece it shows.
 
 <p align="center">
-  <img src="Screenshot-U.png?v=1150" alt="The media player with LIGHTS beside CHORDS" width="900">
+  <img src="screenshots/Screenshot-U.png?v=1150" alt="The media player with LIGHTS beside CHORDS" width="900">
 </p>
 <p align="center">
-  <img src="Screenshot-V.png?v=1150" alt="LIGHTS (right-click): ON, OUT: PianoToLife Lights, SEND: BOTH, DIVIDE: /2, MIDI PAD / CONTROLLER" width="560">
-  <img src="Screenshot-W.png?v=1150" alt="LIGHTS > MIDI PAD / CONTROLLER: a pad for each action" width="560">
+  <img src="screenshots/Screenshot-V.png?v=1150" alt="LIGHTS (right-click): ON, OUT: PianoToLife Lights, SEND: BOTH, DIVIDE: /2, MIDI PAD / CONTROLLER" width="560">
+  <img src="screenshots/Screenshot-W.png?v=1150" alt="LIGHTS > MIDI PAD / CONTROLLER: a pad for each action" width="560">
 </p>
 
 ### Also in 11.4.4
@@ -480,7 +480,7 @@ piano), with that fixed and a better search.
 - **Tooltips** in the DRY, LISTEN, TEMPERAMENT, UNA CORDA, METRONOME and playlist search panels (they never showed one).
 
 <p align="center">
-  <img src="Screenshot-T.png?v=1150" alt="MERGE MICS: the window beside the MIX - each microphone's state, the MIX's shares, the layers that differ (SAME LAYERS...), Into a free microphone or a version V1-V3" width="640">
+  <img src="screenshots/Screenshot-T.png?v=1150" alt="MERGE MICS: the window beside the MIX - each microphone's state, the MIX's shares, the layers that differ (SAME LAYERS...), Into a free microphone or a version V1-V3" width="640">
 </p>
 
 ### Also in 11.4.3
@@ -539,13 +539,13 @@ piano), with that fixed and a better search.
   again.
 
 <p align="center">
-  <img src="Screenshot-Q.png?v=1150" alt="SAMPLER EDIT: SAME LAYERS, the reference microphone chosen" width="760">
+  <img src="screenshots/Screenshot-Q.png?v=1150" alt="SAMPLER EDIT: SAME LAYERS, the reference microphone chosen" width="760">
 </p>
 <p align="center">
-  <img src="Screenshot-R.png?v=1150" alt="SAMPLER EDIT: KEY COLOR, already measured - TURN IT ON / MEASURE AGAIN / TAKE IT OFF" width="640">
+  <img src="screenshots/Screenshot-R.png?v=1150" alt="SAMPLER EDIT: KEY COLOR, already measured - TURN IT ON / MEASURE AGAIN / TAKE IT OFF" width="640">
 </p>
 <p align="center">
-  <img src="Screenshot-S.png?v=1150" alt="SAMPLER EDIT: KEY ATTACK, already measured (reference key, strength) - TURN IT ON / MEASURE AGAIN / TAKE IT OFF" width="640">
+  <img src="screenshots/Screenshot-S.png?v=1150" alt="SAMPLER EDIT: KEY ATTACK, already measured (reference key, strength) - TURN IT ON / MEASURE AGAIN / TAKE IT OFF" width="640">
 </p>
 
 ### Also in 11.4.2
@@ -594,7 +594,7 @@ piano), with that fixed and a better search.
 - **Mac**: the main window's "-" puts it in the Dock.
 
 <p align="center">
-  <img src="Screenshot-L.png?v=1150" alt="MAGIC VIEW (MIDI): PLAY / PAUSE, STOP, BAR 117 : 4, 4/4 117 BPM, GO TO BAR, the time; a line and a number at each bar, the beats fainter; STAFF above" width="900">
+  <img src="screenshots/Screenshot-L.png?v=1150" alt="MAGIC VIEW (MIDI): PLAY / PAUSE, STOP, BAR 117 : 4, 4/4 117 BPM, GO TO BAR, the time; a line and a number at each bar, the beats fainter; STAFF above" width="900">
 </p>
 
 ### Also in 11.4.0
@@ -614,7 +614,7 @@ piano), with that fixed and a better search.
   **PREPARE STEMS** (a click separates the piece), **PREPARING n %**, **STEMS READY** (green).
 
 <p align="center">
-  <img src="Screenshot-K.png?v=1150" alt="AUTO COLOR: SOFT, MEDIUM, HARD, Never brighter than the reference (on), Never darker than the piano is (off)" width="520">
+  <img src="screenshots/Screenshot-K.png?v=1150" alt="AUTO COLOR: SOFT, MEDIUM, HARD, Never brighter than the reference (on), Never darker than the piano is (off)" width="520">
 </p>
 
 ### Also in 11.3.8
@@ -789,11 +789,11 @@ piano), with that fixed and a better search.
 - **STEMS READY** lists each separated piece once.
 
 <p align="center">
-  <img src="Screenshot-G.png?v=1150" alt="TEMPERAMENT (SAMPLER): Equal, Stretch 100 %, FIX KEYS and CLEAR FIX, the table Recorded / Played / Shift" width="640">
+  <img src="screenshots/Screenshot-G.png?v=1150" alt="TEMPERAMENT (SAMPLER): Equal, Stretch 100 %, FIX KEYS and CLEAR FIX, the table Recorded / Played / Shift" width="640">
 </p>
 
 <p align="center">
-  <img src="Screenshot-H.png?v=1150" alt="TEMPERAMENT (HOST): the hosted piano tuned to Equal, Stretch 100 %, FIX KEYS, EXPORT .txt + .scl" width="640">
+  <img src="screenshots/Screenshot-H.png?v=1150" alt="TEMPERAMENT (HOST): the hosted piano tuned to Equal, Stretch 100 %, FIX KEYS, EXPORT .txt + .scl" width="640">
 </p>
 
 ### Also in 11.2.6
@@ -933,16 +933,16 @@ everything at the new rate.
 ### More screenshots (11.4.1)
 
 <p align="center">
-  <img src="Screenshot-N.png?v=1150" alt="MAGIC VIEW (Media) with STAFF, CHORDS with HE / SHE / BOTH, and the MEDIA player" width="900">
+  <img src="screenshots/Screenshot-N.png?v=1150" alt="MAGIC VIEW (Media) with STAFF, CHORDS with HE / SHE / BOTH, and the MEDIA player" width="900">
 </p>
 <p align="center">
-  <img src="Screenshot-M.png?v=1150" alt="The compact view: the MIDI player's line with BAR n : b" width="700">
+  <img src="screenshots/Screenshot-M.png?v=1150" alt="The compact view: the MIDI player's line with BAR n : b" width="700">
 </p>
 <p align="center">
-  <img src="Screenshot-O.png?v=1150" alt="LOAD MIDI's menu: a folder, a playlist, LOOP, the MIDI files' controllers / tuning / channels, the recent files" width="640">
+  <img src="screenshots/Screenshot-O.png?v=1150" alt="LOAD MIDI's menu: a folder, a playlist, LOOP, the MIDI files' controllers / tuning / channels, the recent files" width="640">
 </p>
 <p align="center">
-  <img src="Screenshot-P.png?v=1150" alt="REC by a MIDI controller (LEARN), and REC and PLAY with the media's audio (SYNC)" width="640">
+  <img src="screenshots/Screenshot-P.png?v=1150" alt="REC by a MIDI controller (LEARN), and REC and PLAY with the media's audio (SYNC)" width="640">
 </p>
 
 The full history of the earlier versions: **[CHANGELOG.md](CHANGELOG.md)**.

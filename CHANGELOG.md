@@ -18,7 +18,7 @@ Every version, the newest first. The [README](README.md) shows what PianoToLife 
   chords while the media player is not playing. macOS asks once for the microphone, or for "System Audio Recording" (APP).
 
 <p align="center">
-  <img src="Screenshot-AC.png?v=1160" alt="CHORDS LIVE (11.6.0): the sound of an application, the chord now and its degree, the key and its scales, every chord as a chart, a sequence that comes again in its own colour" width="620">
+  <img src="screenshots/Screenshot-AC.png?v=1160" alt="CHORDS LIVE (11.6.0): the sound of an application, the chord now and its degree, the key and its scales, every chord as a chart, a sequence that comes again in its own colour" width="620">
 </p>
 
 - **CHORDS NO VOICE**: when the piece's stems are already there, CHORDS can read the chords **without the voice** (piano +
@@ -26,7 +26,7 @@ Every version, the newest first. The [README](README.md) shows what PianoToLife 
   started for it; without stems, the mix as before; stems ready later: analysed again.
 
 <p align="center">
-  <img src="Screenshot-AD.png?v=1160" alt="CHORDS (11.6.0): NO VOICE beside AUTO | BEATS | FREE, the chords read without the voice (stems)" width="620">
+  <img src="screenshots/Screenshot-AD.png?v=1160" alt="CHORDS (11.6.0): NO VOICE beside AUTO | BEATS | FREE, the chords read without the voice (stems)" width="620">
 </p>
 
 - **Better chords**: a dominant is read major when its major third is heard (C# before F#m, not C#m), and the V of a
@@ -81,7 +81,7 @@ Every version, the newest first. The [README](README.md) shows what PianoToLife 
   the controls move while PianoToLife's window is open.
 
 <p align="center">
-  <img src="Screenshot-AB.png?v=1152" alt="MIDI CONTROLS (11.5.2): PADS / CONTROLS input, PROGRAM CHANGE, LEARN / FORGET / TOGGLE for each control, what LEARN received, the buttons learned elsewhere" width="520">
+  <img src="screenshots/Screenshot-AB.png?v=1152" alt="MIDI CONTROLS (11.5.2): PADS / CONTROLS input, PROGRAM CHANGE, LEARN / FORGET / TOGGLE for each control, what LEARN received, the buttons learned elsewhere" width="520">
 </p>
 
 - **Program Change to the presets** (optional, in MIDI CONTROLS - off by default: they still go to the hosted piano): Bank
@@ -125,7 +125,7 @@ Every version, the newest first. The [README](README.md) shows what PianoToLife 
   the preset and the session, in BOUNCE too; 32-bit float, no click when TIME or the tempo changes while it plays.
 
 <p align="center">
-  <img src="Screenshot-Y.png?v=1150" alt="ECHO drawer (11.5.0): ECHO, DEFAULT, 1/8 dotted, PING-PONG, 375 ms - 120.0 BPM (MIDI file); TIME, FEEDBACK, LEVEL, TONE, LOW CUT" width="560">
+  <img src="screenshots/Screenshot-Y.png?v=1150" alt="ECHO drawer (11.5.0): ECHO, DEFAULT, 1/8 dotted, PING-PONG, 375 ms - 120.0 BPM (MIDI file); TIME, FEEDBACK, LEVEL, TONE, LOW CUT" width="560">
 </p>
 
 - **SAMPLER EDIT: IMPORT...** (top row, beside NEW): choose a folder of samples (or samples, an .sfz, a .dspreset) - the
@@ -133,7 +133,7 @@ Every version, the newest first. The [README](README.md) shows what PianoToLife 
   and other files are left out.
 
 <p align="center">
-  <img src="Screenshot-AA.png?v=1150" alt="SAMPLER EDIT (11.5.0): IMPORT... beside NEW, and DRY / DENOISE / BODY with PIANO PLAYS ORIG. / V1 / V2 / V3" width="760">
+  <img src="screenshots/Screenshot-AA.png?v=1150" alt="SAMPLER EDIT (11.5.0): IMPORT... beside NEW, and DRY / DENOISE / BODY with PIANO PLAYS ORIG. / V1 / V2 / V3" width="760">
 </p>
 
 - **The main window says what the password is for**: "MEDIA password (29 USD/EUR): pianotolife@outlook.com" (it read
@@ -150,7 +150,7 @@ Every version, the newest first. The [README](README.md) shows what PianoToLife 
   is closed.
 
 <p align="center">
-  <img src="Screenshot-Z.png?v=1150" alt="KARAOKE (right-click, 11.5.0): LYRICS, FOR LIVE, COVER, SPLIT, BALL, SCROLL, COLOUR, Size, Text, Band, Offset, Karaoke on its own screen" width="420">
+  <img src="screenshots/Screenshot-Z.png?v=1150" alt="KARAOKE (right-click, 11.5.0): LYRICS, FOR LIVE, COVER, SPLIT, BALL, SCROLL, COLOUR, Size, Text, Band, Offset, Karaoke on its own screen" width="420">
 </p>
 
 - **The karaoke on its own screen**: with two screens or
@@ -193,7 +193,7 @@ Every version, the newest first. The [README](README.md) shows what PianoToLife 
   with the same length.
 
 <p align="center">
-  <img src="Screenshot-X.png?v=1148" alt="BOUNCE options (11.4.8): Format, Resolution, Samplerate - as played (48 kHz, no conversion) or 44.1 kHz (CD) - Speed, Normalise, LUFS ceiling" width="340">
+  <img src="screenshots/Screenshot-X.png?v=1148" alt="BOUNCE options (11.4.8): Format, Resolution, Samplerate - as played (48 kHz, no conversion) or 44.1 kHz (CD) - Speed, Normalise, LUFS ceiling" width="340">
 </p>
 
 - **The best sample-rate conversion everywhere**:
