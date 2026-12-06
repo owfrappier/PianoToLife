@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.5.2 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.6.0 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -598,6 +598,30 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     **FREE** follows the harmony alone, with no grid (free piano, rubato); **AUTO** keeps BEATS and adds the
     passing chords FREE hears between the beats. Each mode is analysed once, then you switch at once. **BEATS** is the
     default since 11.1.0 (the most stable); your choice is remembered.
+  - **CHORDS LIVE** (11.6.0, right-click on CHORDS): the chords of an **audio input** or a **microphone** (INPUT and
+    its channel: 1, 2, 1 + 2...), or of **one application's sound** (INPUT: "APP: ..." - macOS 14.2 or later, Windows 10
+    version 2004 or later; the browser's helpers are heard with it), as they are played. **ON**: the level, the chord now in
+    big letters and its **degree** in the key (I, ii, IV, V7, vi, bVII...; lower case: minor, o: diminished), the **key**
+    (each analysis votes, the recent ones weigh more: it changes only on a real modulation), the **A4 heard** ("~" while it
+    is an estimate) and the **scales to improvise** on. Every chord since ON as a **chart** (the wheel goes back; at the
+    end it follows again); a sequence of 2 to 8 chords that **comes again** takes the same colour, "x2", "x3" at its
+    start; the bottom line counts the piece's chords. **CLEAR**: everything forgotten (a new piece). The last 6 s are
+    analysed 4 times a second; a chord is shown when two analyses agree - about 0.6-0.8 s after it is played. The input
+    is **only listened to** (its own device, input only): never played back, recorded nor bounced. Closing the window
+    closes the input. LIGHTS (SEND CHORDS / BOTH) sends 48 + its root at each change while the media player is not
+    playing. macOS asks once for the microphone, or for "System Audio Recording" (APP: System Settings > Privacy &
+    Security > Screen & System Audio Recording).
+  - **CHORDS NO VOICE** (11.6.0, beside AUTO | BEATS | FREE, off by default): with the piece's stems already there, the
+    chords of piano + the rest, without the voice (a sung note is no longer read as the chord's); the info line says
+    "without the voice (stems)". No stems: the mix ("no stems yet"); never a separation started for it; stems ready
+    later: analysed again.
+  - **Scratch** (11.6.0): hold the chords' lane and pull it - the piece follows the mouse (the exact time beside the
+    white line) and its sound plays like a record: slow, fast (up to 4 x), backwards, silent when still. Released, the
+    player is there (playing again if it played). A click on a chord: the player at its start. Heard only.
+  - **The chords' names** (11.6.0): sharps or flats by the key (F#m in A, Bb in F; E-flat minor, not D-sharp minor), the
+    root by its degree (Bb in G, G# in A minor), the bass as a note of the chord (E/G#, D/F#); never Cb, Fb, E#, B#.
+    Each passage by its local key; after TRANSPOSE, by the new key. A dominant whose major third is heard is read major
+    (C# before F#m), and the V of a II-V-I even when its third is not heard (Cm - F - Bbm).
   - **NO VOICE / NO PIANO / CLEAN** (11.1.0, in the CHORDS window): the **voice** and / or the **pianos** (acoustic
     and digital) taken out of the piece playing, to play or sing in their place; everything else stays the recording
     itself. The piece is **separated once**, in the background, before you play (a progress bar, **CANCEL**; about half
@@ -665,7 +689,7 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
   - **SCREEN: LYRICS ON / OFF** (11.2.0) in its bar: the picture alone (a video that shows its own words).
   - **FFmpeg** (11.2.0, optional): when macOS or Windows cannot read a file (MKV, WebM, Opus, APE, WavPack, DSD, AC3,
     DTS, TS, VOB...), PianoToLife uses **the FFmpeg installed on your computer** (not given with PianoToLife: on a Mac
-    "brew install ffmpeg", on Windows "winget install ffmpeg", or ffmpeg.org). It is found by itself, or chosen in
+    "brew install ffmpeg", on Windows "winget install Gyan.FFmpeg" in a Terminal, or ffmpeg.org; then restart PianoToLife). It is found by itself, or chosen in
     **LOAD > FFmpeg...**. Its sound is read once into the cache. A file with **several audio tracks** (a film in several
     languages): the track is asked once, then a **right-click on the name** (or LOAD > Audio track) changes it, at the
     same place; each track has its own stems, lyrics (*name.t2.lrc*), chords and levels. The picture of an MKV / WebM is
@@ -982,6 +1006,16 @@ The piece playing drives a lights program (DMX software such as SoundSwitch) by 
 **A show in a few minutes** (SoundSwitch): take "PianoToLife Lights" as its MIDI sync input; SEND: BOTH; map notes
 48-59 (the chord roots) to scenes or loops; learn a pad for /2 or /4 (verses: calmer, slower loops) and one for 1
 (choruses); a pad for LIGHTS ON / OFF for a quiet ballad.
+
+**LIGHTS FAST** (11.6.0, right-click on LIGHTS > FAST (strobe)): a strobe on the **transitions into a new part** of
+the piece (media player): a note held from the fill (or 2 beats before) to the new part's first beat, found from CHORDS'
+attacks and the rise of the level, at least 4 bars apart, none in the last 8 s. **ON**; **SENSITIVITY** 1 (only the 2 or 3
+great transitions) to 10 (every marked end of phrase) - the passages show in orange on the media player's bar. The note
+(40, E1, channel 1) goes to **FAST OUT**, its own port ("PianoToLife Strobe" on a Mac; Windows: LIGHTS' OUT, or another
+loopback port): map your strobe there - the clock, BEAT and CHORDS stay on LIGHTS' port. In the lights program, set the
+strobe to **PRESS** (on while the note is held); **TEST** sends the note for 1 s (stop the player first) to map it. The
+strobe is turned off at each piece loaded, at its end, at a pause, a jump, OFF. A pad: MIDI PAD / CONTROLLER > FAST
+(strobe) ON / OFF.
 
 **The media player's buttons by a pad** (11.4.5): right-click on PLAY, STOP, previous, next, LOOP, NO VOICE, NO PIANO,
 VOICE, PIANO > MIDI PAD: LEARN (the button blinks; hit the pad) or forget. A hit presses the button. Works with the

@@ -100,7 +100,8 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
   (MEDIA) or over everything (PAD).
 - **Any format, any audio track** (optional): with FFmpeg installed on your computer, PianoToLife also reads MKV, WebM,
   Opus, APE, WavPack, DSD… shows the picture of any video (AV1, MKV, WebM...) and lets you choose the audio track of a
-  film in several languages.
+  film in several languages. Install FFmpeg once: Mac `brew install ffmpeg`, Windows `winget install Gyan.FFmpeg` (in a
+  Terminal), then restart PianoToLife - it is found by itself.
 
 <p align="center">
   <img src="Screenshot-F.png?v=1150" alt="PADS: 4 x 4 pads on 5 pages, a MIDI controller, MEDIA or PAD, TOGGLE or HOLD, MIDI LEARN" width="640">
@@ -139,7 +140,54 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
 
 ---
 
-## What's new in 11.5.2
+## What's new in 11.6.0
+
+**11.6.0: CHORDS LIVE - the chords of what you hear, as it is played; CHORDS without the voice, with the mouse, and written as musicians write them; LIGHTS FAST, a strobe on the transitions.**
+
+- **CHORDS LIVE** (right-click on CHORDS): the chords of an **audio input or a microphone** (a band, a singer, another
+  instrument, a record) or of **one application's sound** (APP: a browser, a music player - macOS 14.2 or later, Windows 10
+  version 2004 or later), as they are played. The chord now in big letters with its **degree** (I, IV, V7, vi, bVII...),
+  the **key** - steady, it changes only on a real modulation - with the **scales to improvise** on, and the **A4 heard**.
+  Every chord since ON is laid out as a **chart**, each with its degree; a sequence that **comes again** (a verse, a
+  chorus, a loop of 4 chords) takes **the same colour** each time, marked "x2", "x3"; the bottom line counts the piece's
+  chords. **CLEAR** before a new piece. A chord is shown once it has been heard clearly, so it always comes a little
+  after it is played (about 0.6-0.8 s): enough to follow a song and find your way in it, not to land exactly on a chord
+  change. The input is **only listened to**: never played back, recorded nor bounced. LIGHTS (SEND CHORDS) sends its
+  chords while the media player is not playing. macOS asks once for the microphone, or for "System Audio Recording" (APP).
+
+<p align="center">
+  <img src="Screenshot-AC.png?v=1160" alt="CHORDS LIVE (11.6.0): the sound of an application, the chord now and its degree, the key and its scales, every chord as a chart, a sequence that comes again in its own colour" width="620">
+</p>
+
+- **CHORDS NO VOICE**: when the piece's stems are already there, CHORDS can read the chords **without the voice** (piano +
+  the rest): a sung note is no longer heard as the chord's. Off by default (beside AUTO | BEATS | FREE); never a separation
+  started for it; without stems, the mix as before; stems ready later: analysed again.
+
+<p align="center">
+  <img src="Screenshot-AD.png?v=1160" alt="CHORDS (11.6.0): NO VOICE beside AUTO | BEATS | FREE, the chords read without the voice (stems)" width="620">
+</p>
+
+- **Better chords**: a dominant is read major when its major third is heard (C# before F#m, not C#m), and the V of a
+  II-V-I is major even when its third is not heard (Cm - F - Bbm, not Fm).
+- **The chords written as musicians write them**: sharps or flats by the key (F#m in A, Bb in F), the root by its degree
+  (Bb in G, G# in A minor), the bass as a note of the chord (E/G#, D/F#, B7/D#); never Cb, Fb, E# nor B# (B, E, F, C),
+  E-flat minor rather than D-sharp minor. In CHORDS (each passage by its local key), after TRANSPOSE, in CHORDS LIVE.
+- **Scratch the chords' lane** (CHORDS): hold and pull it - the piece follows the mouse with its sound, like a record
+  (slow, fast, backwards; silent when still), the exact time shown; released, the player is there. A click on a chord:
+  the player at its start.
+- **LIGHTS FAST** (right-click on LIGHTS): a strobe on the **transitions into a new part** - from the fill (or 2 beats
+  before) to the new part's first beat, at least 4 bars apart, found from CHORDS' attacks and the rise of the level; its
+  **SENSITIVITY** 1-10 and the passages in orange on the media player's bar. FAST's note (40, E1) goes to its own port,
+  **FAST OUT** ("PianoToLife Strobe" on a Mac): map your strobe there (set it to PRESS in the lights program; **TEST**
+  sends the note for 1 s), the clock stays on LIGHTS' port. The strobe is turned off at each piece, at its end, at a
+  pause or a jump. A pad can switch FAST on / off.
+- **Windows**: STEMS and LYRICS now work with any file name (a character Windows cannot pass to the separation or Whisper
+  engine - a "⧸" in a YouTube title - made them fail); an MKV / WebM video, or one in VP9 / AV1, is read through FFmpeg
+  only (Windows' own reader could hang on them), and PianoToLife says so when FFmpeg is missing.
+- **FFmpeg** (optional, for MKV, WebM, Opus...): install it once - Mac `brew install ffmpeg`, Windows
+  `winget install Gyan.FFmpeg` (in a Terminal) - then restart PianoToLife: it is found by itself.
+
+### Also in 11.5.2
 
 **11.5.2: MIDI CONTROLS - your controller's knobs, faders and pads on PianoToLife's settings; lyrics that keep what Whisper heard well.**
 

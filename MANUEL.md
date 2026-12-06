@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.5.2 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.6.0 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -645,6 +645,32 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     attaques (stable) ; **FREE** suit l'harmonie seule, sans grille (piano libre, rubato) ; **AUTO** garde
     BEATS et ajoute les accords de passage que FREE entend entre les temps. Chaque mode est analysé une fois, puis on
     bascule instantanément. **BEATS** est le mode par défaut depuis la 11.1.0 (le plus stable) ; votre choix est retenu.
+  - **CHORDS LIVE** (11.6.0, clic droit sur CHORDS) : les accords d'une **entrée audio** ou d'un **micro** (INPUT et son
+    canal : 1, 2, 1 + 2...), ou du **son d'une application** (INPUT : « APP: ... » - macOS 14.2 ou plus, Windows 10 version
+    2004 ou plus ; les processus d'aide du navigateur sont écoutés avec lui), au fur et à mesure qu'ils sont joués. **ON** :
+    le niveau, l'accord en cours en grand et son **degré** dans la tonalité (I, ii, IV, V7, vi, bVII... ; minuscules :
+    mineur, o : diminué), la **tonalité** (chaque analyse vote, les plus récentes pèsent plus : elle ne change que sur une
+    vraie modulation), le **La entendu** (« ~ » tant que c'est une estimation) et les **gammes pour improviser**. Tous les
+    accords depuis ON en **grille** (la molette remonte ; en bas, elle suit de nouveau) ; une suite de 2 à 8 accords qui
+    **revient** prend la même couleur, « x2 », « x3 » à son début ; la ligne du bas compte les accords du morceau.
+    **CLEAR** : tout est oublié (un nouveau morceau). Les 6 dernières secondes sont analysées 4 fois par seconde ; un accord
+    s'affiche quand deux analyses sont d'accord - environ 0,6 à 0,8 s après avoir été joué. L'entrée est **seulement
+    écoutée** (son propre appareil, en entrée seule) : jamais rejouée, enregistrée ni mise dans BOUNCE. Fermer la fenêtre
+    ferme l'entrée. LIGHTS (SEND CHORDS / BOTH) envoie 48 + sa fondamentale à chaque changement quand le lecteur média ne
+    joue pas. macOS demande une fois l'accès au micro, ou à « l'enregistrement audio du système » (APP : Réglages Système >
+    Confidentialité et sécurité > Enregistrement de l'écran et de l'audio du système).
+  - **CHORDS NO VOICE** (11.6.0, à côté de AUTO | BEATS | FREE, éteint par défaut) : quand les stems du morceau existent
+    déjà, les accords de piano + le reste, sans la voix (une note chantée n'est plus prise pour celle de l'accord) ; la
+    ligne d'info dit « without the voice (stems) ». Sans stems : le mix (« no stems yet ») ; jamais de séparation lancée
+    pour cela ; stems prêts plus tard : analysé de nouveau.
+  - **Scratch** (11.6.0) : tenez la bande des accords et tirez - le morceau suit la souris (le temps exact à côté de la
+    ligne blanche) et son son se joue comme un vinyle : lent, rapide (jusqu'à 4 x), à l'envers, silencieux à l'arrêt.
+    Relâché, le lecteur est là (il repart s'il jouait). Un clic sur un accord : le lecteur à son début. Seulement entendu.
+  - **Le nom des accords** (11.6.0) : dièses ou bémols selon la tonalité (F#m en La, Bb en Fa ; mi bémol mineur, pas ré
+    dièse mineur), la fondamentale selon son degré (Bb en Sol, G# en la mineur), la basse comme note de l'accord (E/G#,
+    D/F#) ; jamais Cb, Fb, E#, B#. Chaque passage selon sa tonalité locale ; après TRANSPOSE, selon la nouvelle. Une
+    dominante dont la tierce majeure s'entend est lue majeure (C# avant F#m), et le V d'un II-V-I même sans tierce
+    entendue (Cm - F - Bbm).
   - **NO VOICE / NO PIANO / CLEAN** (11.1.0, dans la fenêtre CHORDS) : la **voix** et / ou les **pianos** (acoustique
     et numérique) retirés du morceau joué, pour jouer ou chanter à leur place ; tout le reste est l'enregistrement
     lui-même. Le morceau est **séparé une seule fois**, en arrière-plan, avant de jouer (une barre de progression,
@@ -719,7 +745,7 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
   - **SCREEN : LYRICS ON / OFF** (11.2.0) dans sa barre : l'image seule (une vidéo qui montre déjà ses paroles).
   - **FFmpeg** (11.2.0, facultatif) : quand macOS ou Windows ne lisent pas un fichier (MKV, WebM, Opus, APE, WavPack,
     DSD, AC3, DTS, TS, VOB...), PianoToLife utilise **le FFmpeg installé sur votre ordinateur** (non fourni avec
-    PianoToLife : sur Mac « brew install ffmpeg », sur Windows « winget install ffmpeg », ou ffmpeg.org). Il est trouvé
+    PianoToLife : sur Mac « brew install ffmpeg », sur Windows « winget install Gyan.FFmpeg » dans un Terminal, ou ffmpeg.org ; puis relancer PianoToLife). Il est trouvé
     tout seul, ou choisi dans **LOAD > FFmpeg...**. Son son est lu une fois dans le cache. Un fichier à **plusieurs
     pistes audio** (un film en plusieurs langues) : la piste est demandée une fois, puis un **clic droit sur le nom** (ou
     LOAD > Audio track) la change, au même endroit ; chaque piste a ses propres stems, paroles (*nom.t2.lrc*), accords
@@ -1070,6 +1096,17 @@ Le morceau qui joue pilote un logiciel de lumière (logiciel DMX comme SoundSwit
 **Un show en quelques minutes** (SoundSwitch) : prenez « PianoToLife Lights » comme entrée de synchro MIDI ; SEND :
 BOTH ; associez les notes 48-59 (les fondamentales des accords) à des scènes ou des boucles ; un pad pour /2 ou /4
 (couplets : boucles plus calmes) et un pour 1 (refrains) ; un pad LIGHTS ON / OFF pour une ballade calme.
+
+**LIGHTS FAST** (11.6.0, clic droit sur LIGHTS > FAST (strobe)) : un stroboscope sur les **transitions vers une nouvelle
+partie** du morceau (lecteur média) : une note tenue du fill (ou 2 temps avant) jusqu'au premier temps de la nouvelle
+partie, trouvée d'après les attaques de CHORDS et la montée du niveau, au moins 4 mesures d'écart, rien dans les 8
+dernières secondes. **ON** ; **SENSITIVITY** de 1 (seulement les 2 ou 3 grandes transitions) à 10 (chaque fin de phrase
+marquée) - les passages s'affichent en orange sur la barre du lecteur média. La note (40, E1, canal 1) part sur **FAST
+OUT**, son propre port (« PianoToLife Strobe » sur Mac ; Windows : le OUT de LIGHTS, ou un autre port loopback) : assignez-y
+votre strobe - l'horloge, BEAT et CHORDS restent sur le port de LIGHTS. Dans le logiciel de lumière, mettez le strobe en
+**PRESS** (allumé tant que la note est tenue) ; **TEST** envoie la note 1 s (arrêtez d'abord le lecteur) pour l'assigner.
+Le strobe s'éteint à chaque morceau chargé, à sa fin, à une pause, un saut, OFF. Un pad : MIDI PAD / CONTROLLER > FAST
+(strobe) ON / OFF.
 
 **Les boutons du lecteur MEDIA par un pad** (11.4.5) : clic droit sur PLAY, STOP, précédent, suivant, LOOP, NO VOICE,
 NO PIANO, VOICE, PIANO > MIDI PAD : LEARN (le bouton clignote ; frappez le pad) ou forget. Une frappe appuie sur le
