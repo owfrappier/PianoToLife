@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.7.0 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.7.2 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -469,6 +469,14 @@ silence.
 **MIC 1-5 : MUTE** (11.7.0) : le M de SAMPLER MIX - le micro coupé aussitôt, ses samples restent chargés (MIC n on / off
 les décharge et les recharge : une attente à chaque fois).
 
+**PRESET (CC)** (11.7.2) : faites-lui LEARN sur n'importe quel CC - la valeur du CC choisit le preset : **65, 66, 67...** le
+1er, 2e, 3e preset de la liste SAMPLER, **63, 62, 61...** le 1er, 2e, 3e de la liste HOST (le mode change si besoin),
+**64** rien. Un bouton qui envoie CC 87 = 67 charge toujours le 3e preset SAMPLER ; un potentiomètre charge une fois
+immobile (0,3 s). **PRESET + / PRESET -** (11.7.2) : le preset suivant / précédent de la liste, depuis un bouton ou un pad.
+Depuis le MIDI (Program Change, PRESET), un preset se charge aussitôt - sans la fenêtre « Load preset? » : les réglages non
+enregistrés sont perdus. Sous PROGRAM CHANGE : **le dernier Program Change reçu** (programme, banque, canal, entrée ;
+« not taken » si PROGRAM CHANGE est éteint) - le MIDI Monitor ne montre pas ce que MIDI CONTROLS prend.
+
 ### Moniteur MIDI
 
 Trois colonnes sur la même ligne : ce qu'envoie votre **clavier** (Keyboard), ce que lit le **moteur** de PianoToLife
@@ -715,6 +723,25 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     comme séparé, jusqu'à 200 % = plus profond (les restes du piano retirés aussi là où il domine moins ; peut amincir
     les instruments qui jouent les mêmes notes). Une nouvelle force est calculée une fois à partir des pistes séparées
     (quelques secondes ; la ligne d'état l'indique). Double-clic : 100 %.
+  - **MAGIC VIEW : la partition** (11.7.2). **STAFF** et **ALL** écrivent les notes en **figures** - noires, croches,
+    doubles croches, triolets, points, liaisons par-dessus les barres, ligatures, silences - sur les temps de CHORDS
+    (chaque temps découpé en doubles croches ou en triolets, selon les notes). Les **accords** sont écrits au-dessus de la
+    portée (et à gauche des notes qui tombent) ; chaque mesure a son **numéro** (1 = la première mesure complète ; une
+    levée n'en a pas). **Métrique** (à droite de STAFF) : **AUTO / 4/4 / 3/4 / 6/8**, gardée pour chaque morceau - AUTO
+    ne dit 3/4 que si la basse le marque nettement (une valse sans basse marquée, un piano seul, un orchestre : choisissez
+    3/4). Les mesures sont placées sur tout le morceau : là où les accords changent longtemps un ou deux temps à côté,
+    les barres suivent (une mesure de 2, 3 ou 5 temps). **PIANO** et **OTHER** sont lus par Basic Pitch (comme VOICE et
+    BASS) ; OTHER sans les coups de batterie. **SENS** (0 à 100 %) est gardé pour chaque partie - PIANO 30 %, OTHER 85 %
+    (les cordes et les attaques douces le demandent haut), VOICE et BASS 50 % par défaut. Dans **ALL**, le stem de basse
+    a sa propre portée sous OTHER.
+  - **EXPORT** (11.7.2, à droite de PLAY ; « ANALYSING... » tant que CHORDS et les notes de la vue ne sont pas prêts) : la
+    fenêtre Enregistrer du système - le nom du dossier (celui du morceau par défaut) et l'endroit ; dedans, au nom du
+    dossier : **.pdf** (les portées de la vue sur fond blanc, A4, 4 mesures par ligne, prêt à imprimer - dessiné par
+    PianoToLife, aucun autre logiciel), **.musicxml** (pour un logiciel de partition : notes, silences, liaisons,
+    triolets, tonalité, métrique et ses changements, tempo, accords) et **.mid** (une piste par partie ou main, chaque
+    temps de CHORDS un temps du fichier - il joue en mesure avec l'enregistrement - les accords en marqueurs). STAFF
+    exporte sa partie, ALL toutes les parties affichées (VOICE, PIANO, OTHER, BASS). Jusqu'à la fin de la musique (le
+    dernier accord, des mesures de silences après la dernière note). Un export de ce nom déjà là : « Overwrite it? ».
   - **MAGIC VIEW : VOICE et BASS** (11.7.0) : **PIANO · VOICE · BASS · OTHER**. **VOICE** est relue par un modèle de
     lecture de notes (Basic Pitch, Spotify, Apache 2.0) : où la voix chante et quelle note, la hauteur de chaque note
     mesurée sur sa partie stable (beaucoup moins de notes dues au vibrato, aux glissés, aux respirations). **BASS** (stems

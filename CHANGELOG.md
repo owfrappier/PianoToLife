@@ -2,6 +2,35 @@
 
 Every version, the newest first. The [README](README.md) shows what PianoToLife does today.
 
+## 11.7.2
+
+**11.7.2: MAGIC VIEW writes the score - note values, bars and chords, live and in an EXPORT (PDF, MusicXML, MIDI); presets from any CC.**
+
+- **MAGIC VIEW, the staff in note values**: STAFF and ALL now write the notes as a score - quarters, eighths,
+  sixteenths, triplets, dots, ties across the bars, beams, rests - on CHORDS' beats and bars. The **chords** are written
+  above the staff in every view, and each **bar has its number**.
+<p align="center">
+  <img src="screenshots/Screenshot-AF.png?v=1172" alt="MAGIC VIEW ALL (11.7.2): VOICE, PIANO, OTHER and BASS written as a score - note values, bars and their numbers, the chords above" width="900">
+</p>
+
+- **The metre**: **AUTO / 4/4 / 3/4 / 6/8** (right of STAFF, kept for each piece). AUTO finds the waltzes and the 6/8 ballads
+  whose bass marks the bar (a waltz without a marked bass: choose 3/4). The bars are placed over the whole piece: where
+  the music shifts the bar by a beat or two for a while, the bar lines follow.
+- **PIANO and OTHER read by Basic Pitch** (the note-reading model already used for VOICE and BASS): far more notes found,
+  far fewer wrong ones (on a test piece: 224 of 254 notes found, 21 extra - before: 148 found, 232 extra). OTHER is read
+  without the drums' hits. **SENS** reaches further (soft attacks: strings) and is kept for each part (PIANO 30 %,
+  OTHER 85 %, VOICE and BASS 50 % by default).
+- **ALL**: the **BASS** stem now has its own staff, under OTHER.
+- **EXPORT** (MAGIC VIEW, right of PLAY): once everything is analysed, the score of what the view shows, in a folder you
+  name (the piece's name by default): **.pdf** (the staves as drawn, A4, ready to print - no other program needed),
+  **.musicxml** (for a score program, MuseScore for example: notes, rests, ties, key, metre, tempo, chord symbols) and
+  **.mid** (it plays in time with the recording; the chords as markers). Up to the music's end.
+- **MIDI CONTROLS - presets**: **PRESET (CC)** - a CC's value chooses the preset: 65, 66, 67... the 1st, 2nd, 3rd preset of
+  the SAMPLER list, 63, 62, 61... of the HOST list, 64 nothing (a button sending CC 87 = 67 always loads the 3rd SAMPLER
+  preset; a knob loads once it rests). **PRESET + / PRESET -** step through the list. A **Program Change** now loads the
+  preset at once (no "Load preset?" window), and MIDI CONTROLS shows **the last Program Change received** (program, bank,
+  channel, input) - to see at once whether your controller's Program Change arrives.
+
 ## 11.7.0
 
 **11.7.0: the stems as a mixer - BASS, PIANO, VOICE and OTHER, each muted or alone; MAGIC VIEW reads the voice anew and now the bass; CHORDS PIANO ONLY.**

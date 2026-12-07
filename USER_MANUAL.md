@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.7.0 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.7.2 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -429,10 +429,18 @@ for your controller, whatever the preset. In a DAW, the controls move while Pian
 **PROGRAM CHANGE** (off by default: Program Change goes to the hosted piano): on, it changes PianoToLife's preset -
 Bank Select (CC 0) **1 = HOST, 2 = SAMPLER, 0 or none = the mode shown** (11.7.0: keyboards send Bank 0 before each
 program), program 1 = the first preset of that list, 2 = the second... From the piano's MIDI inputs or the PADS / CONTROLS
-input (11.7.0). A SAMPLER preset loads its samples first: a few seconds of silence.
+input (11.7.0). A SAMPLER preset loads its samples first: a few seconds of silence. 11.7.2: loaded at once.
 
 **MIC 1-5: MUTE** (11.7.0): the M of SAMPLER MIX - the microphone silent at once, its samples kept loaded (MIC n on / off
 unloads and loads them: a wait each time).
+
+**PRESET (CC)** (11.7.2): LEARN it on any CC - the CC's value chooses the preset: **65, 66, 67...** the 1st, 2nd, 3rd preset
+of the SAMPLER list, **63, 62, 61...** the 1st, 2nd, 3rd of the HOST list (the mode changes if needed), **64** nothing. A
+button sending CC 87 = 67 always loads the 3rd SAMPLER preset; a knob loads once it rests (0.3 s). **PRESET + / PRESET -**
+(11.7.2): the next / previous preset of the list, from a button or a pad. From MIDI (Program Change, PRESET), a preset
+loads at once - no "Load preset?" window: changes not saved are lost. Under PROGRAM CHANGE: **the last Program Change
+received** (program, bank, channel, input; "not taken" when PROGRAM CHANGE is off) - the MIDI Monitor does not show what
+MIDI CONTROLS takes.
 
 ### MIDI Monitor
 
@@ -662,6 +670,23 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     separated, up to 200 % = deeper (the piano's remains taken out also where it dominates less; may thin out
     instruments playing the same notes). A new strength is computed once from the separated tracks (a few seconds;
     the state line says so). Double-click: 100 %.
+  - **MAGIC VIEW: the score** (11.7.2). **STAFF** and **ALL** write the notes in **note values** - quarters, eighths,
+    sixteenths, triplets, dots, ties across the bars, beams, rests - on CHORDS' beats (each beat cut in sixteenths or in
+    triplets, whichever the notes fit). The **chords** are written above the staff (and at the left of the falling notes);
+    each bar has its **number** (1 = the first whole bar; a pickup has none). **Metre** (right of STAFF): **AUTO / 4/4 /
+    3/4 / 6/8**, kept for each piece - AUTO says 3/4 only when the bass clearly marks it (a waltz without a marked bass,
+    solo piano, an orchestra: choose 3/4). The bars are placed over the whole piece: where the chords keep changing a beat
+    or two off for a while, the bar lines follow (a bar of 2, 3 or 5 beats). **PIANO** and **OTHER** are read by Basic
+    Pitch (as VOICE and BASS); OTHER without the drums' hits. **SENS** (0 to 100 %) is kept for each part - PIANO 30 %,
+    OTHER 85 % (strings and soft attacks need it high), VOICE and BASS 50 % by default. In **ALL**, the BASS stem has its
+    own staff under OTHER.
+  - **EXPORT** (11.7.2, right of PLAY; "ANALYSING..." until CHORDS and the view's notes are ready): the system's Save
+    window - the folder's name (the piece's by default) and where; in it, named as the folder: **.pdf** (the view's staves
+    on white paper, A4, 4 bars a line, ready to print - drawn by PianoToLife, no other program), **.musicxml** (for a
+    score program: notes, rests, ties, triplets, key, metre and its changes, tempo, chord symbols) and **.mid** (one
+    track a part or hand, each beat of CHORDS a beat of the file - it plays in time with the recording - the chords as
+    markers). STAFF exports its part, ALL every part shown (VOICE, PIANO, OTHER, BASS). Up to the music's end (the last
+    chord, bars of rests after the last note). An export of that name there already: "Overwrite it?".
   - **MAGIC VIEW: VOICE and BASS** (11.7.0): **PIANO · VOICE · BASS · OTHER**. **VOICE** is read anew by a note-reading
     model (Basic Pitch, Spotify, Apache 2.0): where the voice sings and which note, each note's pitch measured on its
     steady part (far fewer notes from vibrato, slides and breaths). **BASS** (stems with the bass, 11.7.0) reads the bass
