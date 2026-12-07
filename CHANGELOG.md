@@ -2,6 +2,42 @@
 
 Every version, the newest first. The [README](README.md) shows what PianoToLife does today.
 
+## 11.7.0
+
+**11.7.0: the stems as a mixer - BASS, PIANO, VOICE and OTHER, each muted or alone; MAGIC VIEW reads the voice anew and now the bass; CHORDS PIANO ONLY.**
+
+- **MUTE / SOLO** (media player): the separated piece as a small mixer - a **MUTE** row and a **SOLO** row for **BASS**,
+  **PIANO**, **VOICE** and **OTHER** (in place of NO VOICE / NO PIANO / VOICE / PIANO). Mute the bass to play it yourself,
+  keep the bass alone to learn its line, take the piano and the voice out to play with the band... Several SOLO are heard
+  together; while a SOLO is lit, the MUTE row does not count. CLEAN PIANO and the singers' buttons work as before. All
+  parts on: the recording itself, to the sample.
+
+<p align="center">
+  <img src="screenshots/Screenshot-AE.png?v=1170" alt="The media player (11.7.0): the stems as a mixer - MUTE and SOLO for BASS, PIANO, VOICE and OTHER, MAGIC VIEW beside them" width="900">
+</p>
+
+- **The bass separated**: the separation now gives the **bass** (bass guitar, double bass, synth bass) besides the piano
+  and the voice - and it is **faster** (about 13 %: 141 s instead of 163 s for a 4 min 39 piece, measured on a Mac). OTHER =
+  everything else (drums, guitars, strings...). Stems separated before 11.7 keep working, without BASS (greyed): RESET
+  STEMS separates the piece again, with it.
+- **MAGIC VIEW VOICE, read anew**: the sung line is now found by a note-reading model (Basic Pitch, Spotify, Apache 2.0),
+  each note's pitch measured on its steady part - far fewer stray notes than before (vibrato, slides, breaths).
+- **MAGIC VIEW BASS**: PIANO, VOICE, **BASS**, OTHER - the bass line read the same way, set for a bass (short notes of a
+  walking bass, the right octave), on the keyboard and on the staff, written an octave up with an "8" under the bass clef
+  as bass parts are (two for a very low synth bass); in ALL, the bass staff comes from the bass itself.
+- **The stems are used as soon as they are ready** (on the disk or in memory), whatever the player plays: CHORDS (NO
+  VOICE) and MAGIC VIEW read them at once, without a click in the player.
+- **CHORDS PIANO ONLY** (beside NO VOICE): the chords read on the piano alone - for a piano and voice duo, a live with
+  applause, a piece whose other instruments blur the harmony.
+- **CHORDS LIVE**: **LISTEN DELAY** (0 to 10 s): if what you hear is delayed on purpose (a virtual cable with a delay),
+  choose the same delay. The **A4 heard** now tunes the analysis (a band playing at 442 Hz is read in tune).
+- **FOLDERS**: **PLAYED**, **STEMS READY** and **DUPLICATES** each in two, **AUDIO** and **VIDEO**.
+- **MIDI CONTROLS**: **MIC 1-5: MUTE** (the M of SAMPLER MIX: instant, the samples stay loaded - MIC on / off unloads and
+  loads them); **PROGRAM CHANGE** also from the PADS / CONTROLS input; Bank Select (CC 0) **1 = HOST, 2 = SAMPLER, 0 or none
+  = the mode shown** (keyboards send Bank 0 before each program: it used to switch to HOST).
+- **Fixes**: a piece whose tags were changed finds its stems again; TAGS > WRITE INTO THE FILE checks the lengths with
+  FFmpeg (an AV1 video said "length differs"); LYRICS with a language chosen no longer lingers on "finding the language".
+
 ## 11.6.0
 
 **11.6.0: CHORDS LIVE - the chords of what you hear, as it is played; CHORDS without the voice, with the mouse, and written as musicians write them; LIGHTS FAST, a strobe on the transitions.**

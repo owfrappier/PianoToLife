@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.6.0 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.7.0 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -461,8 +461,13 @@ le bas de la fenêtre liste tout ce qui est appris ailleurs. L'apprentissage est
 votre contrôleur, quel que soit le preset. Dans un DAW, les réglages bougent tant que la fenêtre de PianoToLife est ouverte.
 
 **PROGRAM CHANGE** (éteint par défaut : les Program Change vont au piano hébergé) : allumé, il change le preset de
-PianoToLife - Bank Select (CC 0) 0 = HOST, 1 = SAMPLER (sans Bank Select : le mode affiché), programme 1 = le premier preset
-de cette liste, 2 = le deuxième... Un preset SAMPLER charge d'abord ses samples : quelques secondes de silence.
+PianoToLife - Bank Select (CC 0) **1 = HOST, 2 = SAMPLER, 0 ou rien = le mode affiché** (11.7.0 : les claviers envoient
+Bank 0 avant chaque programme), programme 1 = le premier preset de cette liste, 2 = le deuxième... Depuis les entrées
+MIDI du piano ou l'entrée PADS / CONTROLS (11.7.0). Un preset SAMPLER charge d'abord ses samples : quelques secondes de
+silence.
+
+**MIC 1-5 : MUTE** (11.7.0) : le M de SAMPLER MIX - le micro coupé aussitôt, ses samples restent chargés (MIC n on / off
+les décharge et les recharge : une attente à chaque fois).
 
 ### Moniteur MIDI
 
@@ -659,6 +664,13 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     ferme l'entrée. LIGHTS (SEND CHORDS / BOTH) envoie 48 + sa fondamentale à chaque changement quand le lecteur média ne
     joue pas. macOS demande une fois l'accès au micro, ou à « l'enregistrement audio du système » (APP : Réglages Système >
     Confidentialité et sécurité > Enregistrement de l'écran et de l'audio du système).
+  - **PIANO ONLY** (11.7.0, à gauche de NO VOICE) : les accords lus sur le **stem du piano seul** (un duo piano et voix,
+    un live avec des applaudissements, d'autres instruments qui brouillent l'harmonie) ; NO VOICE ou PIANO ONLY, le choix
+    est gardé. Depuis la 11.7.0, CHORDS et MAGIC VIEW utilisent les stems dès qu'ils sont prêts - sur le disque ou en
+    mémoire - quoi que joue le lecteur.
+  - **CHORDS LIVE - LISTEN DELAY** (11.7.0, de 0 à 10 s par 0,25 s) : si ce que vous écoutez est retardé volontairement
+    (un câble virtuel avec un délai), choisissez le même délai : le cadre blanc est l'accord entendu, le suivant entouré
+    d'orange. Le **La entendu** (mesuré sur 20 s) sert désormais d'accordage à l'analyse.
   - **CHORDS NO VOICE** (11.6.0, à côté de AUTO | BEATS | FREE, éteint par défaut) : quand les stems du morceau existent
     déjà, les accords de piano + le reste, sans la voix (une note chantée n'est plus prise pour celle de l'accord) ; la
     ligne d'info dit « without the voice (stems) ». Sans stems : le mix (« no stems yet ») ; jamais de séparation lancée
@@ -684,6 +696,14 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     NVIDIA RTX (Windows : la carte graphique via Vulkan, sinon le processeur, bien plus lent) ; sur des ordinateurs plus
     anciens, cela peut être très lent et n'est pas garanti. **CREDITS** : le modèle « MVSep Mega 53 Stems » de ZFTurbo et
     le moteur BSRoformer.cpp (tous deux sous licence MIT) ; les textes des licences sont installés avec PianoToLife.
+  - **MUTE / SOLO** (11.7.0, dans le lecteur, sous REC and PLAY) : deux rangées pour **BASS**, **PIANO**, **VOICE** et
+    **OTHER** (OTHER = tout le reste : batterie, guitares, cordes...). **MUTE** retire une partie ; **SOLO** la garde seule -
+    plusieurs SOLO s'entendent ensemble, et tant qu'un SOLO est allumé la rangée MUTE ne compte pas. Tout allumé =
+    l'enregistrement, à l'échantillon près. Le premier clic sur un morceau pas encore séparé le sépare (comme avant).
+    **CLEAN PIANO** (avec PIANO coupé) et les boutons des chanteurs (sous le MUTE de VOICE, clic droit : CUT / BACK)
+    marchent comme avant. Les stems séparés avant la 11.7 n'ont pas de basse : **BASS** est grisé (OTHER la contient
+    alors) - RESET STEMS sépare de nouveau le morceau, avec la basse. MAGIC VIEW est à droite de la rangée MUTE. Clic droit
+    sur un bouton : un pad MIDI (MUTE / SOLO BASS, PIANO, VOICE, OTHER). Éteints à chaque nouveau morceau.
   - **Aussi dans le lecteur** (11.1.1) : **NO VOICE / NO PIANO / CLEAN** sous REC and PLAY, avec la progression et
     **CANCEL** — les mêmes interrupteurs que dans CHORDS.
   - **FAST / QUALITY** (11.1.4, dans le lecteur et dans CHORDS) : **QUALITY** = la meilleure séparation (environ la moitié
@@ -695,6 +715,13 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     comme séparé, jusqu'à 200 % = plus profond (les restes du piano retirés aussi là où il domine moins ; peut amincir
     les instruments qui jouent les mêmes notes). Une nouvelle force est calculée une fois à partir des pistes séparées
     (quelques secondes ; la ligne d'état l'indique). Double-clic : 100 %.
+  - **MAGIC VIEW : VOICE et BASS** (11.7.0) : **PIANO · VOICE · BASS · OTHER**. **VOICE** est relue par un modèle de
+    lecture de notes (Basic Pitch, Spotify, Apache 2.0) : où la voix chante et quelle note, la hauteur de chaque note
+    mesurée sur sa partie stable (beaucoup moins de notes dues au vibrato, aux glissés, aux respirations). **BASS** (stems
+    avec la basse, 11.7.0) lit le stem de basse de la même façon, réglée pour une basse (notes dès 80 ms, octave vérifiée)
+    ; en ambre sur le clavier ; sur la portée elle est écrite une octave plus haut (deux pour une basse très grave), « 8 »
+    (« 15 ») sous la clé de fa, comme les partitions de basse - le clavier et les notes qui tombent gardent la vraie
+    hauteur. Dans **ALL**, la portée de basse vient du stem de basse quand il existe.
   - **MAGIC VIEW** (11.1.1, dans le lecteur, une fois le morceau séparé) : les notes de son **PIANO**, de sa **VOIX**
     (une note à la fois ; 11.4.4 : la ligne chantée lue comme une hauteur - plus d'harmoniques, de souffles ni
     d'instruments restés dans la piste ; sens. règle la phrase la plus faible affichée) ou de ses **autres** instruments (**OTHER**, la basse en orange), lues sur les pistes séparées
@@ -756,6 +783,8 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     écrans restent tels quels. Double-cliquez sur l'image, ou dans SCREEN utilisez le bouton **FULL SCREEN** (en haut à
     droite, dans la barre qui apparaît quand la souris bouge) : sur Mac, le bouton vert de la barre de titre est le plein
     écran de macOS, qui peut rendre les autres écrans noirs.
+  - **AUDIO / VIDEO** (11.7.0) : PLAYED, STEMS READY et DUPLICATES sont chacun en deux - **PLAYED AUDIO / PLAYED VIDEO**,
+    **STEMS READY AUDIO / VIDEO**, **DUPLICATES AUDIO / VIDEO** (selon l'extension du fichier).
   - **Dossiers virtuels** (11.2.3, dans FOLDERS) : **PLAYED** — les 500 morceaux joués en dernier, les plus récents en
     haut, rempli tout seul (on peut en retirer) — et **vos propres listes**. *New, edit, fill the virtual folders...*
     ouvre une fenêtre : à gauche un dossier de FOLDERS (avec une recherche), à droite un dossier virtuel — **ADD ▶** (ou
@@ -1108,8 +1137,8 @@ votre strobe - l'horloge, BEAT et CHORDS restent sur le port de LIGHTS. Dans le 
 Le strobe s'éteint à chaque morceau chargé, à sa fin, à une pause, un saut, OFF. Un pad : MIDI PAD / CONTROLLER > FAST
 (strobe) ON / OFF.
 
-**Les boutons du lecteur MEDIA par un pad** (11.4.5) : clic droit sur PLAY, STOP, précédent, suivant, LOOP, NO VOICE,
-NO PIANO, VOICE, PIANO > MIDI PAD : LEARN (le bouton clignote ; frappez le pad) ou forget. Une frappe appuie sur le
+**Les boutons du lecteur MEDIA par un pad** (11.4.5) : clic droit sur PLAY, STOP, précédent, suivant, LOOP, les boutons
+MUTE et SOLO (11.7.0 : BASS, PIANO, VOICE, OTHER) > MIDI PAD : LEARN (le bouton clignote ; frappez le pad) ou forget. Une frappe appuie sur le
 bouton. Marche avec le contrôleur choisi dans PADS, ou un activé dans les réglages MIDI.
 
 **11.4.7 — un pad garde sa source** : le contrôleur choisi dans PADS, ou le canal d'une entrée MIDI ; seule cette

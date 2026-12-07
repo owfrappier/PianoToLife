@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.6.0 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.7.0 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -427,8 +427,12 @@ other way round; the bottom of the window lists everything learned elsewhere. Th
 for your controller, whatever the preset. In a DAW, the controls move while PianoToLife's window is open.
 
 **PROGRAM CHANGE** (off by default: Program Change goes to the hosted piano): on, it changes PianoToLife's preset -
-Bank Select (CC 0) 0 = HOST, 1 = SAMPLER (none sent: the mode shown), program 1 = the first preset of that list, 2 = the
-second... A SAMPLER preset loads its samples first: a few seconds of silence.
+Bank Select (CC 0) **1 = HOST, 2 = SAMPLER, 0 or none = the mode shown** (11.7.0: keyboards send Bank 0 before each
+program), program 1 = the first preset of that list, 2 = the second... From the piano's MIDI inputs or the PADS / CONTROLS
+input (11.7.0). A SAMPLER preset loads its samples first: a few seconds of silence.
+
+**MIC 1-5: MUTE** (11.7.0): the M of SAMPLER MIX - the microphone silent at once, its samples kept loaded (MIC n on / off
+unloads and loads them: a wait each time).
 
 ### MIDI Monitor
 
@@ -611,6 +615,12 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     closes the input. LIGHTS (SEND CHORDS / BOTH) sends 48 + its root at each change while the media player is not
     playing. macOS asks once for the microphone, or for "System Audio Recording" (APP: System Settings > Privacy &
     Security > Screen & System Audio Recording).
+  - **PIANO ONLY** (11.7.0, left of NO VOICE): the chords read on the **piano stem alone** (a piano and voice duo, a live
+    with applause, other instruments that blur the harmony); NO VOICE or PIANO ONLY, the choice kept. Since 11.7.0 CHORDS
+    and MAGIC VIEW use the stems as soon as they are ready - on the disk or in memory - whatever the player plays.
+  - **CHORDS LIVE - LISTEN DELAY** (11.7.0, 0 to 10 s by 0.25 s): if what you hear is delayed on purpose (a virtual cable
+    with a delay), choose the same delay: the white frame is the chord heard, the next one framed in orange. The **A4
+    heard** (measured over 20 s) now tunes the analysis.
   - **CHORDS NO VOICE** (11.6.0, beside AUTO | BEATS | FREE, off by default): with the piece's stems already there, the
     chords of piano + the rest, without the voice (a sung note is no longer read as the chord's); the info line says
     "without the voice (stems)". No stems: the mix ("no stems yet"); never a separation started for it; stems ready
@@ -634,6 +644,14 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     processor, much slower); on older computers it may be very slow and cannot be guaranteed. **CREDITS**: the model
     "MVSep Mega 53 Stems" by ZFTurbo and the engine BSRoformer.cpp (both MIT License); the licence texts are installed
     with PianoToLife.
+  - **MUTE / SOLO** (11.7.0, in the player, under REC and PLAY): two rows for **BASS**, **PIANO**, **VOICE** and **OTHER**
+    (OTHER = everything else: drums, guitars, strings...). **MUTE** takes a part out; **SOLO** keeps it alone - several
+    SOLO are heard together, and while a SOLO is lit the MUTE row does not count. All on = the recording, to the sample.
+    The first click on a piece not separated yet separates it (as before). **CLEAN PIANO** (with PIANO muted) and the
+    singers' buttons (under VOICE's MUTE, right-click on it: CUT / BACK) work as before. Stems separated before 11.7 have no
+    bass: **BASS** is greyed (OTHER then holds it) - RESET STEMS separates the piece again, with the bass. MAGIC VIEW is at
+    the right of the MUTE row. Right-click a button: a MIDI pad (MUTE / SOLO BASS, PIANO, VOICE, OTHER). Off at each new
+    piece.
   - **In the player too** (11.1.1): **NO VOICE / NO PIANO / CLEAN** under REC and PLAY, with the progress and
     **CANCEL** — the same switches as in CHORDS.
   - **FAST / QUALITY** (11.1.4, in the player and in CHORDS): **QUALITY** = the best separation (about half of the
@@ -644,6 +662,12 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     separated, up to 200 % = deeper (the piano's remains taken out also where it dominates less; may thin out
     instruments playing the same notes). A new strength is computed once from the separated tracks (a few seconds;
     the state line says so). Double-click: 100 %.
+  - **MAGIC VIEW: VOICE and BASS** (11.7.0): **PIANO · VOICE · BASS · OTHER**. **VOICE** is read anew by a note-reading
+    model (Basic Pitch, Spotify, Apache 2.0): where the voice sings and which note, each note's pitch measured on its
+    steady part (far fewer notes from vibrato, slides and breaths). **BASS** (stems with the bass, 11.7.0) reads the bass
+    stem the same way, set for a bass (notes from 80 ms, the octave checked); amber on the keyboard; on the staff it is
+    written an octave up (two for a very low bass), "8" ("15") under the bass clef, as bass parts are - the keyboard and
+    the falling notes keep the real pitch. In **ALL**, the bass staff comes from the bass stem when there is one.
   - **MAGIC VIEW** (11.1.1, in the player, once the piece is separated): the notes of its **PIANO**, its **VOICE** (one
     note at a time; 11.4.4: the sung line read as a pitch - no harmonics, breaths or instruments left in the stem;
     sens. sets the quietest phrase shown) or its **OTHER** instruments (the bass in orange), read on the separated tracks and falling onto a
@@ -700,6 +724,8 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     as they are. Double-click the picture, or in SCREEN use the **FULL SCREEN** button (top right, in the bar shown when
     the mouse moves): on a Mac, the green button of the title bar is the macOS full screen, which can turn the other
     screens black.
+  - **AUDIO / VIDEO** (11.7.0): PLAYED, STEMS READY and DUPLICATES are each shown in two - **PLAYED AUDIO / PLAYED VIDEO**,
+    **STEMS READY AUDIO / VIDEO**, **DUPLICATES AUDIO / VIDEO** (by the file's extension).
   - **Virtual folders** (11.2.3, in FOLDERS): **PLAYED** — the 500 pieces played last, newest first, filled by itself
     (pieces can be removed from it) — and **your own lists**. *New, edit, fill the virtual folders...* opens a window: on
     the left a folder of FOLDERS (with a search), on the right a virtual folder — **ADD ▶** (or double-click), **FILES...**
@@ -1017,8 +1043,8 @@ strobe to **PRESS** (on while the note is held); **TEST** sends the note for 1 s
 strobe is turned off at each piece loaded, at its end, at a pause, a jump, OFF. A pad: MIDI PAD / CONTROLLER > FAST
 (strobe) ON / OFF.
 
-**The media player's buttons by a pad** (11.4.5): right-click on PLAY, STOP, previous, next, LOOP, NO VOICE, NO PIANO,
-VOICE, PIANO > MIDI PAD: LEARN (the button blinks; hit the pad) or forget. A hit presses the button. Works with the
+**The media player's buttons by a pad** (11.4.5): right-click on PLAY, STOP, previous, next, LOOP, the MUTE and SOLO
+buttons (11.7.0: BASS, PIANO, VOICE, OTHER) > MIDI PAD: LEARN (the button blinks; hit the pad) or forget. A hit presses the button. Works with the
 controller chosen in PADS, or one enabled in the MIDI settings.
 
 **11.4.7 — a pad keeps its source**: the controller chosen in PADS, or a MIDI input's channel; only that source is
