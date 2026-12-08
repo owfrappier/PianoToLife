@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="screenshots/Screenshot-A.png?v=1172" alt="PianoToLife: the main window (SAMPLER mode, a sampled Steinway B; the MIDI player's line with BAR n : b)" width="900">
+  <img src="screenshots/Screenshot-A.png?v=1173" alt="PianoToLife: the main window (SAMPLER mode, a sampled Steinway B; the MIDI player's line with BAR n : b)" width="900">
 </p>
 
 <p align="center">
@@ -140,7 +140,30 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
 
 ---
 
-## What's new in 11.7.2
+## What's new in 11.7.3
+
+**11.7.3: MAGIC VIEW - each part's reading settings, ALL on two staves; presets from MIDI that load for sure; LYRICS faster with a language chosen.**
+
+- **MAGIC VIEW - each part's reading settings** (right-click PIANO, VOICE, OTHER or BASS, or click "sens."):
+  **VOICE** and **BASS**: **MIN NOTE**, **SMOOTH** and **DETECTION** - lower keeps more notes (a soft or low voice: try
+  DETECTION 0.20). **PIANO** and **OTHER**: **MIN NOTE**, **JOIN** (a key cut in two is one note), **ATTACK** and **HOLD**
+  (more attacks, longer held notes). The defaults are the reading as before; double-click a slider to go back to it.
+
+<p align="center">
+  <img src="screenshots/Screenshot-AG.png?v=1173" alt="MAGIC VIEW ALL (11.7.3): VOICE, PIANO, OTHER and BASS as a score, and the VOICE reading settings (MIN NOTE, SMOOTH, DETECTION)" width="900">
+</p>
+
+- **ALL 2**: STAFF, ALL, then **ALL 2** - every part on one grand staff, each in its colour (the voice, the right hand and
+  the upper notes above; the bass, the left hand and the lower notes below): a compact piano-vocal score, live and in
+  EXPORT.
+- **MIDI presets**: a CC learned in MIDI CONTROLS works from either input (the PADS / CONTROLS input or a piano input); a
+  Program Change, PRESET (CC) or PRESET + / - that needs HOST or SAMPLER switches the mode first, then loads the preset
+  once the piano is loaded; MIDI CONTROLS tells what happened ("Last preset asked: ... -> loaded ...").
+- **LYRICS**: with a language chosen in LANG, the lyrics are written in it at once (no more "finding the language").
+  AUTO and MULTI work as before.
+- **E-flat minor** is written in flats in MAGIC VIEW too when the key is found from the notes (a MIDI file).
+
+### Also in 11.7.2
 
 **11.7.2: MAGIC VIEW writes the score - note values, bars and chords, live and in an EXPORT (PDF, MusicXML, MIDI); presets from any CC.**
 

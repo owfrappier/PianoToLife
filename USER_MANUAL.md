@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.7.2 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.7.3 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -442,6 +442,12 @@ loads at once - no "Load preset?" window: changes not saved are lost. Under PROG
 received** (program, bank, channel, input; "not taken" when PROGRAM CHANGE is off) - the MIDI Monitor does not show what
 MIDI CONTROLS takes.
 
+**11.7.3**: a CC learned works from **either input** (the PADS / CONTROLS input or a piano input: the same move from both
+is counted once); a note stays tied to its input; the pedals (CC 64, 66, 67) are never learned - in PRESET (CC), 64, 65,
+66... are the CC's **values**. A preset asked from MIDI that needs HOST or SAMPLER switches the mode first, then loads
+once the piano has finished loading. Under PROGRAM CHANGE, **Last preset asked** tells what happened: loaded "...", the
+list has n presets, already loaded, waiting: the piano is loading...
+
 ### MIDI Monitor
 
 Three columns on the same line: what your **Keyboard** sends, what PianoToLife's **Engine** reads — the release
@@ -680,6 +686,19 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     Pitch (as VOICE and BASS); OTHER without the drums' hits. **SENS** (0 to 100 %) is kept for each part - PIANO 30 %,
     OTHER 85 % (strings and soft attacks need it high), VOICE and BASS 50 % by default. In **ALL**, the BASS stem has its
     own staff under OTHER.
+  - **Each part's reading settings** (11.7.3): right-click PIANO, VOICE, OTHER or BASS (or click "sens.", underlined:
+    the part SENS shows). **VOICE** and **BASS** - **MIN NOTE** (a shorter note is dropped; 120 ms for the voice, 80 for
+    the bass), **SMOOTH** (the vibrato averaged out; shorter keeps the quick ornaments and repeated notes: 250 / 80 ms) and
+    **DETECTION** (how sure the reading must be that it hears the part: 0.30; 0.20 finds more of a soft or low voice) -
+    the part is read again once you let go (a few seconds). **PIANO** and **OTHER** - **MIN NOTE** (128 ms), **JOIN** (a
+    key cut in two within it, with no new attack, is one note: 150 ms), **ATTACK** and **HOLD** (added to SENS's
+    thresholds: lower = more attacks / longer held notes) - at once. Lower keeps more notes, and a few stray ones. Each
+    part keeps its own; double-click a slider: its default (the reading as before). They count for STAFF, ALL, ALL 2 and
+    EXPORT.
+  - **ALL 2** (11.7.3): STAFF -> ALL -> **ALL 2** -> off. Every part on one grand staff, each in its colour - above: the
+    voice, the piano's right hand, OTHER's upper notes; below: the bass, the left hand, OTHER's lower notes (notes that
+    start together on a staff make a chord). EXPORT from ALL 2: one part on two staves (the MIDI keeps a track a part).
+    When the key is found from the notes (a MIDI file), E-flat minor is written in flats, as CHORDS writes it.
   - **EXPORT** (11.7.2, right of PLAY; "ANALYSING..." until CHORDS and the view's notes are ready): the system's Save
     window - the folder's name (the piece's by default) and where; in it, named as the folder: **.pdf** (the view's staves
     on white paper, A4, 4 bars a line, ready to print - drawn by PianoToLife, no other program), **.musicxml** (for a
@@ -723,7 +742,7 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
   - **LYRICS** (11.2.0): PianoToLife listens to the **separated voice** of the piece (separated first if needed) and
     writes its lyrics in time — whisper.cpp with the Whisper *large-v3-turbo* model (MIT), on your computer. The model (1.6 GB) is
     downloaded once, the first time (a progress bar, CANCEL). **LANG**: AUTO or the language sung (helps short or
-    unclear voices). The result is a standard **.lrc** file **beside the audio file**, same name (other programs read it
+    unclear voices; 11.7.3: a language chosen is written in it at once - AUTO / MULTI find it). The result is a standard **.lrc** file **beside the audio file**, same name (other programs read it
     too; asked before replacing one), also kept in the Stems folder. The **LYRICS** button lights up when the piece has
     its lyrics; a click then asks **FIND AGAIN / EDIT / CANCEL**. A .lrc of your own beside the audio always comes first.
   - **EDIT** (11.2.0): the corrector. **LRCLIB** (lrclib.net, a free lyrics database) is asked at once with the artist

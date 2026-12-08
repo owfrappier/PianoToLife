@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.7.2 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.7.3 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -477,6 +477,12 @@ Depuis le MIDI (Program Change, PRESET), un preset se charge aussitôt - sans la
 enregistrés sont perdus. Sous PROGRAM CHANGE : **le dernier Program Change reçu** (programme, banque, canal, entrée ;
 « not taken » si PROGRAM CHANGE est éteint) - le MIDI Monitor ne montre pas ce que MIDI CONTROLS prend.
 
+**11.7.3** : un CC appris marche depuis **les deux entrées** (l'entrée PADS / CONTROLS ou une entrée du piano : le même
+geste reçu par les deux compte une fois) ; une note reste liée à son entrée ; les pédales (CC 64, 66, 67) ne s'apprennent
+jamais - dans PRESET (CC), 64, 65, 66... sont les **valeurs** du CC. Un preset demandé par MIDI qui demande HOST ou SAMPLER
+change d'abord de mode, puis se charge une fois le piano chargé. Sous PROGRAM CHANGE, **Last preset asked** dit ce qui
+s'est passé : loaded « ... », la liste a n presets, déjà chargé, en attente du chargement du piano...
+
 ### Moniteur MIDI
 
 Trois colonnes sur la même ligne : ce qu'envoie votre **clavier** (Keyboard), ce que lit le **moteur** de PianoToLife
@@ -734,6 +740,21 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     BASS) ; OTHER sans les coups de batterie. **SENS** (0 à 100 %) est gardé pour chaque partie - PIANO 30 %, OTHER 85 %
     (les cordes et les attaques douces le demandent haut), VOICE et BASS 50 % par défaut. Dans **ALL**, le stem de basse
     a sa propre portée sous OTHER.
+  - **Les réglages de lecture de chaque partie** (11.7.3) : clic droit sur PIANO, VOICE, OTHER ou BASS (ou clic sur
+    « sens. », souligné : la partie que SENS affiche). **VOICE** et **BASS** - **MIN NOTE** (une note plus courte est
+    écartée ; 120 ms pour la voix, 80 pour la basse), **SMOOTH** (le vibrato moyenné ; plus court garde les ornements et
+    les notes répétées : 250 / 80 ms) et **DETECTION** (à quel point la lecture doit être sûre d'entendre la partie :
+    0,30 ; 0,20 trouve plus d'une voix douce ou grave) - la partie est relue une fois le curseur lâché (quelques secondes).
+    **PIANO** et **OTHER** - **MIN NOTE** (128 ms), **JOIN** (une touche coupée en deux dans ce délai, sans nouvelle
+    attaque, fait une seule note : 150 ms), **ATTACK** et **HOLD** (ajoutés aux seuils de SENS : plus bas = plus
+    d'attaques / notes tenues plus longtemps) - aussitôt. Plus bas garde plus de notes, et quelques parasites. Chaque
+    partie garde les siens ; double-clic sur un curseur : sa valeur par défaut (la lecture d'avant). Ils valent pour
+    STAFF, ALL, ALL 2 et EXPORT.
+  - **ALL 2** (11.7.3) : STAFF -> ALL -> **ALL 2** -> arrêt. Toutes les parties sur une seule double portée, chacune dans
+    sa couleur - en haut : la voix, la main droite du piano, les notes aiguës d'OTHER ; en bas : la basse, la main gauche,
+    les notes graves d'OTHER (les notes qui commencent ensemble sur une portée forment un accord). EXPORT depuis ALL 2 :
+    une partie sur deux portées (le MIDI garde une piste par partie). Quand la tonalité est trouvée à partir des notes
+    (un fichier MIDI), mi bémol mineur s'écrit en bémols, comme dans CHORDS.
   - **EXPORT** (11.7.2, à droite de PLAY ; « ANALYSING... » tant que CHORDS et les notes de la vue ne sont pas prêts) : la
     fenêtre Enregistrer du système - le nom du dossier (celui du morceau par défaut) et l'endroit ; dedans, au nom du
     dossier : **.pdf** (les portées de la vue sur fond blanc, A4, 4 mesures par ligne, prêt à imprimer - dessiné par
@@ -782,7 +803,7 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
   - **LYRICS** (11.2.0) : PianoToLife écoute la **voix séparée** du morceau (séparée d'abord si besoin) et écrit ses
     paroles en place — whisper.cpp avec le modèle Whisper *large-v3-turbo* (MIT), sur votre ordinateur. Le modèle (1,6 Go) est
     téléchargé une fois, la première fois (barre de progression, CANCEL). **LANG** : AUTO ou la langue chantée (aide
-    pour une voix courte ou peu claire). Le résultat est un fichier **.lrc** standard **à côté du fichier audio**, même
+    pour une voix courte ou peu claire ; 11.7.3 : une langue choisie est écrite aussitôt - AUTO / MULTI la trouvent). Le résultat est un fichier **.lrc** standard **à côté du fichier audio**, même
     nom (d'autres logiciels le lisent aussi ; demandé avant d'en remplacer un), gardé aussi dans le dossier Stems. Le
     bouton **LYRICS** s'allume quand le morceau a ses paroles ; un clic demande alors **FIND AGAIN / EDIT / CANCEL**.
     Un .lrc à vous à côté de l'audio passe toujours en premier.
