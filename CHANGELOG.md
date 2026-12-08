@@ -2,6 +2,17 @@
 
 Every version, the newest first. The [README](README.md) shows what PianoToLife does today.
 
+## 11.7.4
+
+**11.7.4: presets from MIDI now load; the tags of a .mov are written.**
+
+- **Program Change, PRESET + / - and PRESET (CC) load the preset.** PianoToLife took them for "SAMPLER EDIT is open"
+  even when it was not, so no preset was ever loaded from MIDI (since 11.5.2). Fixed: a button or a pad (PRESET + / -),
+  a CC's value (PRESET (CC)) and a Program Change load the preset at once. Under PROGRAM CHANGE in MIDI CONTROLS, "Last
+  preset asked" tells what was loaded.
+- **TAGS > WRITE INTO THE FILE on a .mov**: the tags were written but not read back, so the original was kept ("the new
+  file does not have the new tags"). The tags of a .mov (QuickTime) are now read: written, checked and shown.
+
 ## 11.7.3
 
 **11.7.3: MAGIC VIEW - each part's reading settings, ALL on two staves; presets from MIDI that load for sure; LYRICS faster with a language chosen.**

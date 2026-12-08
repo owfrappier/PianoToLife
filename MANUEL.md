@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.7.3 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.7.4 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -482,6 +482,10 @@ geste reçu par les deux compte une fois) ; une note reste liée à son entrée 
 jamais - dans PRESET (CC), 64, 65, 66... sont les **valeurs** du CC. Un preset demandé par MIDI qui demande HOST ou SAMPLER
 change d'abord de mode, puis se charge une fois le piano chargé. Sous PROGRAM CHANGE, **Last preset asked** dit ce qui
 s'est passé : loaded « ... », la liste a n presets, déjà chargé, en attente du chargement du piano...
+
+**11.7.4** : les presets se chargent enfin depuis le MIDI - PianoToLife prenait chaque Program Change / PRESET pour
+« SAMPLER EDIT est ouvert » (il ne l'est que s'il est affiché). Et TAGS > WRITE INTO THE FILE marche sur un .mov : ses tags
+QuickTime sont relus et affichés.
 
 ### Moniteur MIDI
 

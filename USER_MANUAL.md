@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.7.3 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.7.4 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -447,6 +447,9 @@ is counted once); a note stays tied to its input; the pedals (CC 64, 66, 67) are
 66... are the CC's **values**. A preset asked from MIDI that needs HOST or SAMPLER switches the mode first, then loads
 once the piano has finished loading. Under PROGRAM CHANGE, **Last preset asked** tells what happened: loaded "...", the
 list has n presets, already loaded, waiting: the piano is loading...
+
+**11.7.4**: presets from MIDI load at last - PianoToLife took every Program Change / PRESET for "SAMPLER EDIT is open" (it
+is only when shown). And TAGS > WRITE INTO THE FILE works on a .mov: its QuickTime tags are read back and shown.
 
 ### MIDI Monitor
 
