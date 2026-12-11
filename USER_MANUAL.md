@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.7.4 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.7.5 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -451,6 +451,8 @@ list has n presets, already loaded, waiting: the piano is loading...
 **11.7.4**: presets from MIDI load at last - PianoToLife took every Program Change / PRESET for "SAMPLER EDIT is open" (it
 is only when shown). And TAGS > WRITE INTO THE FILE works on a .mov: its QuickTime tags are read back and shown.
 
+**11.7.5**: **IN**, **OUT** and **RESET** of the LOOP's section (CHORDS, MAGIC VIEW) can be learned too: right-click them.
+
 ### MIDI Monitor
 
 Three columns on the same line: what your **Keyboard** sends, what PianoToLife's **Engine** reads — the release
@@ -635,6 +637,22 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
   - **PIANO ONLY** (11.7.0, left of NO VOICE): the chords read on the **piano stem alone** (a piano and voice duo, a live
     with applause, other instruments that blur the harmony); NO VOICE or PIANO ONLY, the choice kept. Since 11.7.0 CHORDS
     and MAGIC VIEW use the stems as soon as they are ready - on the disk or in memory - whatever the player plays.
+  - **TEMPO** (11.7.5, left of PIANO ONLY): when the beats follow the eighths (a slow piece read twice too fast) or a
+    ternary piece, choose **/2**, **x2**, **x2/3** or **x3/2**: the beats are found again at that tempo and the chords
+    read on them; MAGIC VIEW, EXPORT and LIGHTS follow. **As found**: the tempo PianoToLife found. Kept for the piece.
+  - **b / #** (11.7.5, left of TEMPO; the same button in MAGIC VIEW, in step): **b** all the names in flats, **#** all in
+    sharps, unlit (AUTO) the key's own way - the key and every chord always one way, so CHORDS and the score agree; a key
+    with no key signature that way (Dbm in flats, G# in sharps) is written the other way (C#m, Ab). The key shown, the
+    score's key signature and the EXPORT follow. Kept
+    for the piece.
+  - **IN / OUT / RESET / LOOP** (11.7.5, right of the singers' line; the same in MAGIC VIEW): **IN** and **OUT** at the
+    moment heard, on the nearest beat; their marks (blue) dragged with the mouse anywhere (no beat); **RESET** clears
+    them; **LOOP** is the media player's LOOP: lit with IN and OUT set, the section loops (5 ms faded out and in; lit
+    after OUT, it goes back to IN at once); lit without them, the piece loops as before. Right-click IN, OUT, RESET or
+    LOOP: learned by a MIDI pad or controller. Not kept: another piece clears it.
+  - **The beats** (11.7.5): found with the low notes too (kick, bass) - the grid no longer falls on the off-beats - and
+    the tempo followed as it moves (live, rubato), one beat to the next kept within a frame (never doubled on a
+    build-up).
   - **CHORDS LIVE - LISTEN DELAY** (11.7.0, 0 to 10 s by 0.25 s): if what you hear is delayed on purpose (a virtual cable
     with a delay), choose the same delay: the white frame is the chord heard, the next one framed in orange. The **A4
     heard** (measured over 20 s) now tunes the analysis.
@@ -647,7 +665,7 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     player is there (playing again if it played). A click on a chord: the player at its start. Heard only.
   - **The chords' names** (11.6.0): sharps or flats by the key (F#m in A, Bb in F; E-flat minor, not D-sharp minor), the
     root by its degree (Bb in G, G# in A minor), the bass as a note of the chord (E/G#, D/F#); never Cb, Fb, E#, B#.
-    Each passage by its local key; after TRANSPOSE, by the new key. A dominant whose major third is heard is read major
+    Since 11.7.5 the whole piece one way (b / #); after TRANSPOSE, by the new key. A dominant whose major third is heard is read major
     (C# before F#m), and the V of a II-V-I even when its third is not heard (Cm - F - Bbm).
   - **NO VOICE / NO PIANO / CLEAN** (11.1.0, in the CHORDS window): the **voice** and / or the **pianos** (acoustic
     and digital) taken out of the piece playing, to play or sing in their place; everything else stays the recording
@@ -686,13 +704,13 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     3/4 / 6/8**, kept for each piece - AUTO says 3/4 only when the bass clearly marks it (a waltz without a marked bass,
     solo piano, an orchestra: choose 3/4). The bars are placed over the whole piece: where the chords keep changing a beat
     or two off for a while, the bar lines follow (a bar of 2, 3 or 5 beats). **PIANO** and **OTHER** are read by Basic
-    Pitch (as VOICE and BASS); OTHER without the drums' hits. **SENS** (0 to 100 %) is kept for each part - PIANO 30 %,
-    OTHER 85 % (strings and soft attacks need it high), VOICE and BASS 50 % by default. In **ALL**, the BASS stem has its
+    Pitch (as VOICE and BASS); OTHER without the drums' hits. **SENS** (0 to 100 %) is kept for each part - since
+    11.7.5 PIANO, OTHER and BASS 50 %, VOICE 100 % by default. In **ALL**, the BASS stem has its
     own staff under OTHER.
   - **Each part's reading settings** (11.7.3): right-click PIANO, VOICE, OTHER or BASS (or click "sens.", underlined:
-    the part SENS shows). **VOICE** and **BASS** - **MIN NOTE** (a shorter note is dropped; 120 ms for the voice, 80 for
-    the bass), **SMOOTH** (the vibrato averaged out; shorter keeps the quick ornaments and repeated notes: 250 / 80 ms) and
-    **DETECTION** (how sure the reading must be that it hears the part: 0.30; 0.20 finds more of a soft or low voice) -
+    the part SENS shows). **VOICE** and **BASS** - **MIN NOTE** (a shorter note is dropped; 60 ms for the voice, 80 for
+    the bass), **SMOOTH** (the vibrato averaged out; shorter keeps the quick ornaments and repeated notes: 150 / 80 ms) and
+    **DETECTION** (how sure the reading must be that it hears the part: 0.15 for the voice, 0.30 for the bass) -
     the part is read again once you let go (a few seconds). **PIANO** and **OTHER** - **MIN NOTE** (128 ms), **JOIN** (a
     key cut in two within it, with no new attack, is one note: 150 ms), **ATTACK** and **HOLD** (added to SENS's
     thresholds: lower = more attacks / longer held notes) - at once. Lower keeps more notes, and a few stray ones. Each

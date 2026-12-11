@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.7.4 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.7.5 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -487,6 +487,8 @@ s'est passé : loaded « ... », la liste a n presets, déjà chargé, en attent
 « SAMPLER EDIT est ouvert » (il ne l'est que s'il est affiché). Et TAGS > WRITE INTO THE FILE marche sur un .mov : ses tags
 QuickTime sont relus et affichés.
 
+**11.7.5** : **IN**, **OUT** et **RESET** de la section de LOOP (CHORDS, MAGIC VIEW) s'apprennent aussi : clic droit dessus.
+
 ### Moniteur MIDI
 
 Trois colonnes sur la même ligne : ce qu'envoie votre **clavier** (Keyboard), ce que lit le **moteur** de PianoToLife
@@ -686,6 +688,24 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     un live avec des applaudissements, d'autres instruments qui brouillent l'harmonie) ; NO VOICE ou PIANO ONLY, le choix
     est gardé. Depuis la 11.7.0, CHORDS et MAGIC VIEW utilisent les stems dès qu'ils sont prêts - sur le disque ou en
     mémoire - quoi que joue le lecteur.
+  - **TEMPO** (11.7.5, à gauche de PIANO ONLY) : quand les temps suivent les croches (un morceau lent lu deux fois trop
+    vite) ou un morceau ternaire, choisir **/2**, **x2**, **x2/3** ou **x3/2** : les temps sont retrouvés à ce tempo et les
+    accords lus dessus ; MAGIC VIEW, EXPORT et LIGHTS suivent. **As found** : le tempo trouvé par PianoToLife. Gardé pour
+    le morceau.
+  - **b / #** (11.7.5, à gauche de TEMPO ; le même bouton dans MAGIC VIEW, synchronisé) : **b** tous les noms en bémols,
+    **#** tous en dièses, éteint (AUTO) dans le sens de la tonalité - la tonalité et tous les accords toujours dans le même
+    sens : CHORDS et la partition sont d'accord ; une tonalité sans armure dans ce sens (Dbm en bémols, G# en dièses)
+    s'écrit dans l'autre (C#m, Ab). La tonalité affichée, l'armure de la partition et
+    l'EXPORT suivent. Gardé pour le morceau.
+  - **IN / OUT / RESET / LOOP** (11.7.5, à droite de la ligne des chanteurs ; les mêmes dans MAGIC VIEW) : **IN** et
+    **OUT** à l'instant entendu, sur le temps le plus proche ; leurs repères (bleus) se glissent à la souris n'importe où
+    (sans temps) ; **RESET** les efface ; **LOOP** est le LOOP du lecteur : allumé avec IN et OUT posés, la section
+    boucle (fondu de 5 ms à la sortie et à l'entrée ; allumé après OUT, retour à IN tout de suite) ; allumé sans eux, le
+    morceau boucle comme avant. Clic droit sur IN, OUT, RESET ou LOOP : appris par un pad ou un contrôleur MIDI. Pas
+    gardée : un autre morceau l'efface.
+  - **Les temps** (11.7.5) : trouvés aussi avec les notes graves (grosse caisse, basse) - la grille ne tombe plus sur les
+    contretemps - et le tempo suivi quand il bouge (live, rubato), d'un temps au suivant dans un cadre (jamais doublé
+    sur une montée).
   - **CHORDS LIVE - LISTEN DELAY** (11.7.0, de 0 à 10 s par 0,25 s) : si ce que vous écoutez est retardé volontairement
     (un câble virtuel avec un délai), choisissez le même délai : le cadre blanc est l'accord entendu, le suivant entouré
     d'orange. Le **La entendu** (mesuré sur 20 s) sert désormais d'accordage à l'analyse.
@@ -698,7 +718,7 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     Relâché, le lecteur est là (il repart s'il jouait). Un clic sur un accord : le lecteur à son début. Seulement entendu.
   - **Le nom des accords** (11.6.0) : dièses ou bémols selon la tonalité (F#m en La, Bb en Fa ; mi bémol mineur, pas ré
     dièse mineur), la fondamentale selon son degré (Bb en Sol, G# en la mineur), la basse comme note de l'accord (E/G#,
-    D/F#) ; jamais Cb, Fb, E#, B#. Chaque passage selon sa tonalité locale ; après TRANSPOSE, selon la nouvelle. Une
+    D/F#) ; jamais Cb, Fb, E#, B#. Depuis la 11.7.5, tout le morceau dans le même sens (b / #) ; après TRANSPOSE, selon la nouvelle. Une
     dominante dont la tierce majeure s'entend est lue majeure (C# avant F#m), et le V d'un II-V-I même sans tierce
     entendue (Cm - F - Bbm).
   - **NO VOICE / NO PIANO / CLEAN** (11.1.0, dans la fenêtre CHORDS) : la **voix** et / ou les **pianos** (acoustique
@@ -741,14 +761,14 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     ne dit 3/4 que si la basse le marque nettement (une valse sans basse marquée, un piano seul, un orchestre : choisissez
     3/4). Les mesures sont placées sur tout le morceau : là où les accords changent longtemps un ou deux temps à côté,
     les barres suivent (une mesure de 2, 3 ou 5 temps). **PIANO** et **OTHER** sont lus par Basic Pitch (comme VOICE et
-    BASS) ; OTHER sans les coups de batterie. **SENS** (0 à 100 %) est gardé pour chaque partie - PIANO 30 %, OTHER 85 %
-    (les cordes et les attaques douces le demandent haut), VOICE et BASS 50 % par défaut. Dans **ALL**, le stem de basse
+    BASS) ; OTHER sans les coups de batterie. **SENS** (0 à 100 %) est gardé pour chaque partie - depuis la 11.7.5
+    PIANO, OTHER et BASS 50 %, VOICE 100 % par défaut. Dans **ALL**, le stem de basse
     a sa propre portée sous OTHER.
   - **Les réglages de lecture de chaque partie** (11.7.3) : clic droit sur PIANO, VOICE, OTHER ou BASS (ou clic sur
     « sens. », souligné : la partie que SENS affiche). **VOICE** et **BASS** - **MIN NOTE** (une note plus courte est
-    écartée ; 120 ms pour la voix, 80 pour la basse), **SMOOTH** (le vibrato moyenné ; plus court garde les ornements et
-    les notes répétées : 250 / 80 ms) et **DETECTION** (à quel point la lecture doit être sûre d'entendre la partie :
-    0,30 ; 0,20 trouve plus d'une voix douce ou grave) - la partie est relue une fois le curseur lâché (quelques secondes).
+    écartée ; 60 ms pour la voix, 80 pour la basse), **SMOOTH** (le vibrato moyenné ; plus court garde les ornements et
+    les notes répétées : 150 / 80 ms) et **DETECTION** (à quel point la lecture doit être sûre d'entendre la partie :
+    0,15 pour la voix, 0,30 pour la basse) - la partie est relue une fois le curseur lâché (quelques secondes).
     **PIANO** et **OTHER** - **MIN NOTE** (128 ms), **JOIN** (une touche coupée en deux dans ce délai, sans nouvelle
     attaque, fait une seule note : 150 ms), **ATTACK** et **HOLD** (ajoutés aux seuils de SENS : plus bas = plus
     d'attaques / notes tenues plus longtemps) - aussitôt. Plus bas garde plus de notes, et quelques parasites. Chaque

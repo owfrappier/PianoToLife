@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="screenshots/Screenshot-A.png?v=1174" alt="PianoToLife: the main window (SAMPLER mode, a sampled Steinway B; the MIDI player's line with BAR n : b)" width="900">
+  <img src="screenshots/Screenshot-A.png?v=1175" alt="PianoToLife: the main window (SAMPLER mode, a sampled Steinway B; the MIDI player's line with BAR n : b)" width="900">
 </p>
 
 <p align="center">
@@ -140,7 +140,40 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
 
 ---
 
-## What's new in 11.7.4
+## What's new in 11.7.5
+
+**11.7.5: CHORDS' beats follow the music; TEMPO and b / #; a LOOP's section in CHORDS and MAGIC VIEW; the .wptl no longer grows.**
+
+- **CHORDS - the beats**: found with the kick and the bass too, the tempo followed as it moves (live, rubato), never
+  doubled on a build-up. On disco and funk the grid no longer falls on the off-beats (the hi-hat): the chords change on
+  the beat. Measured on 46 pieces against reference beat grids: 62 % -> 68 % of the beats within 70 ms.
+- **CHORDS - TEMPO** (left of PIANO ONLY): the piece's tempo **as found**, **/2**, **x2**, **x2/3** (ternary) or **x3/2**
+  - when the beats follow the eighths, the beats are found again at the tempo chosen. Kept for the piece.
+- **CHORDS and MAGIC VIEW - b / #**: the chords, the key and the score's key signature **in flats** or **in sharps**
+  (AUTO: the key's own way). Never flat chords over a score in sharps, nor the reverse: a key that has no key signature
+  the way chosen (Dbm in flats) is written the other way (C#m). Kept for the piece, the two windows in step; the EXPORT
+  follows.
+- **CHORDS - diminished chords**: a minor chord without its fifth but with a diminished fifth is named dim or dim7
+  (Cm -> Cdim7).
+- **The LOOP's section** (CHORDS and MAGIC VIEW): **IN** and **OUT** at the nearest beat, their marks dragged freely,
+  **RESET**; **LOOP** (the media player's) loops the section, with very short fades - lit after OUT, it goes back to IN
+  at once. IN, OUT and RESET can be learned by a MIDI pad (right-click). Not kept: another piece clears it.
+- **MAGIC VIEW**: new reading defaults (SENS: PIANO and OTHER 50 %, VOICE 100 %; VOICE: MIN NOTE 60 ms, SMOOTH 150 ms,
+  DETECTION 0.15 - your own settings are kept: double-click a slider for the new default); ALL no longer stays empty
+  after an analysis; the bar lines drawn before the first beat's notes; the window opens wide enough for its buttons.
+- **SAMPLER**: a set saved in its own .wptl no longer keeps the samples it does not use any more (unless another set of
+  its folder uses them): the .wptl no longer grows each time a microphone's samples are replaced. When it gets smaller,
+  the older .wptl goes to the Trash.
+
+<p align="center">
+  <img src="screenshots/Screenshot-AH.png?v=1175" alt="CHORDS (11.7.5): b / #, TEMPO, and IN / OUT / RESET / LOOP" width="900">
+</p>
+
+<p align="center">
+  <img src="screenshots/Screenshot-AI.png?v=1175" alt="MAGIC VIEW ALL (11.7.5): the score in flats (b), a LOOP section between IN and OUT" width="900">
+</p>
+
+### Also in 11.7.4
 
 **11.7.4: presets from MIDI now load; the tags of a .mov are written.**
 
