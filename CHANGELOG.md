@@ -2,6 +2,41 @@
 
 Every version, the newest first. The [README](README.md) shows what PianoToLife does today.
 
+## 11.7.6
+
+**11.7.6: better chords and far better notes - CHORDS' GRID, motifs and tempo; MAGIC VIEW's VOICE, PIANO, BASS and OTHER read anew; DRUMS back in the stems; LIGHTS in time with the light rig.**
+
+- **MAGIC VIEW - the notes, measured against reference scores**:
+  - **VOICE**: each note starts on its own attack (it was found ~70 ms late), a syllable sung again on the same pitch is
+    a new note, the pitch measured along the note (no more held notes read half a semitone low) - sung melodies:
+    23 % -> 91 % of the notes found and right.
+  - **PIANO**: repeated chords no longer swallowed, the octave "ghosts" (a harmonic read as a note) left out: 61 % ->
+    72 % (Chopin's E minor prelude 59 % -> 77 %).
+  - **BASS**: its notes in time (they came 50 ms late): 42 % -> 70 %.
+  - **OTHER** (strings, guitars, synths): its own defaults, the slow attacks of a pad found, and - with a DRUMS stem -
+    read without the drums: 38 % -> 69 % on a test arrangement (violins, pizzicati, guitars, pad, drums).
+  - **The key signature**: CHORDS' key, unless another one needs clearly fewer accidentals on the notes shown (no more
+    right notes each with a natural).
+  - **Four ALL views**: **ALL** (VOICE, PIANO, OTHER, BASS), **ALL 2** (no OTHER: its bass kept on the BASS staff when
+    there is no bass stem), **ALL 3** (VOICE, PIANO, BASS on one grand staff), **ALL 4** (every part on one grand
+    staff, the former ALL 2). EXPORT follows the view.
+- **CHORDS**:
+  - **sus chords** without a clear bass (a bass going down) when the third is really missing (C#m -> G#sus4).
+  - **tempo** shown beside the key and the tuning (our beats around the playhead).
+  - **motifs**: a series of 3 to 8 chords heard again gets a soft colour, every time it comes back (**colour**).
+  - **GRID**: the whole piece bar by bar as a chord chart - each chord where it starts in its bar, % for a bar going
+    on, the motifs' colours, the bar playing outlined; a click: the player there.
+- **CHORDS LIVE**: the same motifs, and **NEXT ?** - the next chord guessed from what came after the same chords before.
+- **STEMS - DRUMS back**: MUTE / SOLO **DRUMS** (drums and percussion). The bass was doubled in the stems (two heads of
+  the model giving the same bass): fixed, also for pieces already separated - SOLO OTHER no longer holds an inverted
+  bass. RESET STEMS on a piece separated before: its drums. A good source (FLAC, WAV, a high-bitrate MP3) separates
+  far better than a video's compressed sound.
+- **LIGHTS**: **ADVANCE** (everything sent earlier: the light rig's delay), **INTENSITY** (a CC following the music's
+  level), **FAST** only before a real rise, its **RATE** (a CC: the drummer's hits or a ramp), **CHORD COLOURS** (warm
+  for major, cold for minor) with a **LEARN** window.
+- **Mac**: PianoToLife > **Settings...** (Cmd+,) and **Window > Gather windows on main screen / Move windows to screen n**
+  (a window opened on a screen you cannot see).
+
 ## 11.7.5
 
 **11.7.5: CHORDS' beats follow the music; TEMPO and b / #; a LOOP's section in CHORDS and MAGIC VIEW; the .wptl no longer grows.**

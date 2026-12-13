@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.7.5 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.7.6 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -653,6 +653,18 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
   - **The beats** (11.7.5): found with the low notes too (kick, bass) - the grid no longer falls on the off-beats - and
     the tempo followed as it moves (live, rubato), one beat to the next kept within a frame (never doubled on a
     build-up).
+  - **tempo** (11.7.6, beside the key and the tuning): the piece's tempo where it is playing (our beats around the
+    playhead, the median of 8).
+  - **colour - the motifs** (11.7.6): a series of 3 to 8 chords heard again (the bass left out) gets one soft colour -
+    a tint and a line under its chords - every time it comes back; the series covering the most chords first.
+  - **GRID** (11.7.6, left of colour): the whole piece **bar by bar** as a chord chart, 4 bars a line: each chord where
+    it starts in its bar, **%** for a bar going on, the motifs' colours, the bar playing outlined and kept in view. A
+    click on a bar: the player there; the wheel scrolls. It closes with CHORDS.
+  - **sus chords** (11.7.6): a chord whose third is really missing over a bass that does not settle (a bass going down)
+    is read sus when one sus chord explains the notes (C#m -> G#sus4).
+  - **CHORDS LIVE - motifs and NEXT ?** (11.7.6): the chart's repeated series take CHORDS' motifs' colours; **NEXT ?**
+    guesses the next chord - the last 4, 3 or 2 chords heard were heard before: what came after them then, in the
+    series' colour ("as before"). The LISTEN DELAY's NEXT, when on, comes first.
   - **CHORDS LIVE - LISTEN DELAY** (11.7.0, 0 to 10 s by 0.25 s): if what you hear is delayed on purpose (a virtual cable
     with a delay), choose the same delay: the white frame is the chord heard, the next one framed in orange. The **A4
     heard** (measured over 20 s) now tunes the analysis.
@@ -674,19 +686,25 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     time is instant. The buttons then switch at once while playing; the TUNING applies to them, and a BOUNCE with the
     media plays what you hear. **CLEAN** (with NO PIANO): where the piano plays almost alone (an intro), its last
     remains are taken out too. Nothing is exported. Since 11.2.4 each new piece (and each start) begins with NO VOICE
-    and NO PIANO off: nothing is separated without a click (CLEAN keeps its choice). If a separation fails, what the engine said is in **Stems/last-separation-error.txt**. Works best on a Mac
+    and NO PIANO off: nothing is separated without a click (CLEAN keeps its choice). If a separation fails, what the engine said is in **Stems/last-separation-error.txt**. The cleaner the source, the cleaner the stems (11.7.6): a FLAC, a WAV or a high-bitrate MP3 separates far better than a video's compressed sound. Works best on a Mac
     with Apple Silicon or a PC with an NVIDIA RTX card (Windows: the graphics card through Vulkan, otherwise the
     processor, much slower); on older computers it may be very slow and cannot be guaranteed. **CREDITS**: the model
     "MVSep Mega 53 Stems" by ZFTurbo and the engine BSRoformer.cpp (both MIT License); the licence texts are installed
     with PianoToLife.
-  - **MUTE / SOLO** (11.7.0, in the player, under REC and PLAY): two rows for **BASS**, **PIANO**, **VOICE** and **OTHER**
-    (OTHER = everything else: drums, guitars, strings...). **MUTE** takes a part out; **SOLO** keeps it alone - several
+  - **MUTE / SOLO** (11.7.0, in the player, under REC and PLAY): two rows for **BASS**, **DRUMS** (11.7.6), **PIANO**, **VOICE**
+    and **OTHER** (OTHER = everything else: guitars, strings, synths...). **MUTE** takes a part out; **SOLO** keeps it alone - several
     SOLO are heard together, and while a SOLO is lit the MUTE row does not count. All on = the recording, to the sample.
     The first click on a piece not separated yet separates it (as before). **CLEAN PIANO** (with PIANO muted) and the
     singers' buttons (under VOICE's MUTE, right-click on it: CUT / BACK) work as before. Stems separated before 11.7 have no
     bass: **BASS** is greyed (OTHER then holds it) - RESET STEMS separates the piece again, with the bass. MAGIC VIEW is at
     the right of the MUTE row. Right-click a button: a MIDI pad (MUTE / SOLO BASS, PIANO, VOICE, OTHER). Off at each new
     piece.
+  - **DRUMS** (11.7.6, in MUTE / SOLO between BASS and PIANO): the drums **and percussion** (shakers, tambourines,
+    triangles) - MUTE DRUMS to play along, SOLO DRUMS to hear the groove alone. Separated by the model's drums and
+    percussion heads; stems separated before 11.7.6 have none (**DRUMS** greyed: RESET STEMS). Also fixed in 11.7.6: the
+    bass was doubled in the stems (two heads of the model giving the same bass) - BASS was too loud and SOLO OTHER held an
+    inverted bass; pieces already separated are corrected without a new separation. The high part of the cymbals is not
+    always all taken: what stays is heard in OTHER.
   - **In the player too** (11.1.1): **NO VOICE / NO PIANO / CLEAN** under REC and PLAY, with the progress and
     **CANCEL** — the same switches as in CHORDS.
   - **FAST / QUALITY** (11.1.4, in the player and in CHORDS): **QUALITY** = the best separation (about half of the
@@ -704,7 +722,7 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     3/4 / 6/8**, kept for each piece - AUTO says 3/4 only when the bass clearly marks it (a waltz without a marked bass,
     solo piano, an orchestra: choose 3/4). The bars are placed over the whole piece: where the chords keep changing a beat
     or two off for a while, the bar lines follow (a bar of 2, 3 or 5 beats). **PIANO** and **OTHER** are read by Basic
-    Pitch (as VOICE and BASS); OTHER without the drums' hits. **SENS** (0 to 100 %) is kept for each part - since
+    Pitch (as VOICE and BASS); OTHER without the drums' hits (11.7.6: with a DRUMS stem, without the drums themselves). **SENS** (0 to 100 %) is kept for each part - since
     11.7.5 PIANO, OTHER and BASS 50 %, VOICE 100 % by default. In **ALL**, the BASS stem has its
     own staff under OTHER.
   - **Each part's reading settings** (11.7.3): right-click PIANO, VOICE, OTHER or BASS (or click "sens.", underlined:
@@ -716,9 +734,22 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     thresholds: lower = more attacks / longer held notes) - at once. Lower keeps more notes, and a few stray ones. Each
     part keeps its own; double-click a slider: its default (the reading as before). They count for STAFF, ALL, ALL 2 and
     EXPORT.
-  - **ALL 2** (11.7.3): STAFF -> ALL -> **ALL 2** -> off. Every part on one grand staff, each in its colour - above: the
+  - **The notes, 11.7.6** - measured against reference scores: **VOICE** starts each note on its own attack (it was
+    found ~70 ms late), splits a syllable sung again on the same pitch, and measures the pitch along the note (held notes
+    were read half a semitone low): sung melodies 23 % -> 91 %. **PIANO** has its own defaults (MIN NOTE 60 ms, JOIN 0:
+    repeated chords kept, HOLD -0.05) and leaves out the octave "ghosts" (a note 12, 19 or 24 keys over another, attacked
+    with it, much softer): 61 % -> 72 %. **BASS**: its notes 50 ms earlier (they came late), SMOOTH 40 ms: 42 % -> 70 %.
+    **OTHER** has its own defaults (MIN NOTE 58 ms, ATTACK -0.15, JOIN only on a soft restart) and finds the slow
+    attacks of a pad; with a DRUMS stem it is read without the drums: 38 % -> 69 % on a test arrangement. Settings
+    still on the old defaults move to the new ones; your own are kept (double-click a slider: its default).
+  - **The key signature** (11.7.6): CHORDS' key, unless another key needs at least 3 points fewer accidentals on the
+    notes shown (all the parts in the ALL views) - right notes are no longer each written with a natural. EXPORT the same.
+  - **Four ALL views** (11.7.6): STAFF -> **ALL** (VOICE, PIANO, OTHER, BASS) -> **ALL 2** (no OTHER; its bass kept on
+    the BASS staff when there is no bass stem) -> **ALL 3** (VOICE, PIANO, BASS on one grand staff) -> **ALL 4** (every
+    part on one grand staff) -> off. EXPORT follows the view (ALL 2, ALL 3: no OTHER track).
+  - **ALL 4** (11.7.3, called ALL 2 until 11.7.6): every part on one grand staff, each in its colour - above: the
     voice, the piano's right hand, OTHER's upper notes; below: the bass, the left hand, OTHER's lower notes (notes that
-    start together on a staff make a chord). EXPORT from ALL 2: one part on two staves (the MIDI keeps a track a part).
+    start together on a staff make a chord). EXPORT from ALL 4: one part on two staves (the MIDI keeps a track a part).
     When the key is found from the notes (a MIDI file), E-flat minor is written in flats, as CHORDS writes it.
   - **EXPORT** (11.7.2, right of PLAY; "ANALYSING..." until CHORDS and the view's notes are ready): the system's Save
     window - the folder's name (the piece's by default) and where; in it, named as the folder: **.pdf** (the view's staves
@@ -1073,6 +1104,13 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
 
 ---
 
+### The Mac's menu bar (11.7.6)
+
+**PianoToLife > Settings...** (Cmd+,): the audio and MIDI settings. **PianoToLife > Gather windows on main screen** and
+the **Window** menu (**Gather windows on main screen**, **Move windows to screen n**): every PianoToLife window brought to
+that screen - for a window opened on a screen you cannot see (a virtual or unplugged screen). On Windows: Win + Shift +
+arrow.
+
 ### LIGHTS: the lights in time with the music (11.4.5)
 
 The piece playing drives a lights program (DMX software such as SoundSwitch) by MIDI, on channel 1:
@@ -1108,8 +1146,22 @@ strobe to **PRESS** (on while the note is held); **TEST** sends the note for 1 s
 strobe is turned off at each piece loaded, at its end, at a pause, a jump, OFF. A pad: MIDI PAD / CONTROLLER > FAST
 (strobe) ON / OFF.
 
+**LIGHTS, 11.7.6** (right-click on LIGHTS):
+- **ADVANCE** (0 to 150 ms, 20 by default): everything LIGHTS sends that much earlier - the clock, the notes, FAST,
+  INTENSITY, RATE - to make up for the light rig's own delay (DMX interface, lamps).
+- **INTENSITY**: a CC (16, channel 1, on LIGHTS' port) following the music's level beat by beat within the piece, from
+  **FLOOR** (30 %) to 127 - map it to your lights' master level. **TEST** sends a 4 s ramp to learn it. Media player only.
+- **FAST** now only before a real rise of the level (sensitivity 1: +4 dB ... 10: +0.5 dB) and lasts 1 to 4 beats at
+  random (longer for a bigger rise), sometimes one beat into the new part.
+- **FAST - RATE**: a CC (17, channel 1, on FAST OUT) for the strobe's speed during each passage: **ATTACKS** (the
+  drummer's hits beat by beat) or **RAMP** (faster up to the new part), from **MIN** (30 %) to **MAX** (100 %); **TEST**.
+- **CHORD COLOURS**: **ROOT** (48 + the root, as before) or **WARM / COLD** - major chords 60 / 62 / 64 (red, orange,
+  yellow), minor 61 / 63 / 65 (blue, cyan, indigo), the root choosing one of the three; the others (dim, aug, sus, 5...)
+  66 (magenta). **LEARN**: a window of 7 buttons in their colours, each sends its note once (right-click the colour in
+  the lights program, then its button). WARM / COLD sends every chord whatever DIVIDE. Media player and CHORDS LIVE.
+
 **The media player's buttons by a pad** (11.4.5): right-click on PLAY, STOP, previous, next, LOOP, the MUTE and SOLO
-buttons (11.7.0: BASS, PIANO, VOICE, OTHER) > MIDI PAD: LEARN (the button blinks; hit the pad) or forget. A hit presses the button. Works with the
+buttons (11.7.0: BASS, PIANO, VOICE, OTHER; 11.7.6: DRUMS) > MIDI PAD: LEARN (the button blinks; hit the pad) or forget. A hit presses the button. Works with the
 controller chosen in PADS, or one enabled in the MIDI settings.
 
 **11.4.7 — a pad keeps its source**: the controller chosen in PADS, or a MIDI input's channel; only that source is

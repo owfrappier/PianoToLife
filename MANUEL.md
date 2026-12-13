@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.7.5 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.7.6 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -706,6 +706,20 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
   - **Les temps** (11.7.5) : trouvés aussi avec les notes graves (grosse caisse, basse) - la grille ne tombe plus sur les
     contretemps - et le tempo suivi quand il bouge (live, rubato), d'un temps au suivant dans un cadre (jamais doublé
     sur une montée).
+  - **tempo** (11.7.6, à côté de la tonalité et de l'accordage) : le tempo du morceau là où il joue (nos temps autour de
+    la tête de lecture, la médiane de 8).
+  - **colour - les motifs** (11.7.6) : une série de 3 à 8 accords entendue de nouveau (sans la basse) prend une couleur
+    douce - une teinte et un trait sous ses accords - à chaque fois qu'elle revient ; la série qui couvre le plus
+    d'accords d'abord.
+  - **GRID** (11.7.6, à gauche de colour) : tout le morceau **mesure par mesure** en grille d'accords, 4 mesures par
+    ligne : chaque accord là où il commence dans sa mesure, **%** pour une mesure qui continue, les couleurs des motifs,
+    la mesure jouée encadrée et gardée en vue. Un clic sur une mesure : le lecteur y va ; la molette fait défiler. Elle
+    se ferme avec CHORDS.
+  - **Accords sus** (11.7.6) : un accord dont la tierce manque vraiment, sur une basse qui ne se pose pas (une basse qui
+    descend), est lu sus quand un seul accord sus explique les notes (C#m -> G#sus4).
+  - **CHORDS LIVE - motifs et NEXT ?** (11.7.6) : les séries répétées de la grille prennent les couleurs des motifs de
+    CHORDS ; **NEXT ?** devine l'accord suivant - les 4, 3 ou 2 derniers accords entendus l'ont déjà été : ce qui les
+    suivait alors, dans la couleur de la série (« as before »). Le NEXT de LISTEN DELAY, s'il est allumé, passe d'abord.
   - **CHORDS LIVE - LISTEN DELAY** (11.7.0, de 0 à 10 s par 0,25 s) : si ce que vous écoutez est retardé volontairement
     (un câble virtuel avec un délai), choisissez le même délai : le cadre blanc est l'accord entendu, le suivant entouré
     d'orange. Le **La entendu** (mesuré sur 20 s) sert désormais d'accordage à l'analyse.
@@ -730,18 +744,24 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     là où le piano joue presque seul (une intro), ses derniers restes sont retirés aussi. Rien n'est exporté. Depuis la
     11.2.4, chaque nouveau morceau (et chaque démarrage) commence avec NO VOICE et NO PIANO éteints : rien n'est
     séparé sans un clic (CLEAN garde son choix). Si une séparation échoue, ce qu'a dit le moteur
-    est dans **Stems/last-separation-error.txt**. Fonctionne au mieux sur un Mac Apple Silicon ou un PC avec une carte
+    est dans **Stems/last-separation-error.txt**. Plus la source est propre, plus les stems le sont (11.7.6) : un FLAC, un WAV ou un MP3 à haut débit se sépare bien mieux que le son compressé d'une vidéo. Fonctionne au mieux sur un Mac Apple Silicon ou un PC avec une carte
     NVIDIA RTX (Windows : la carte graphique via Vulkan, sinon le processeur, bien plus lent) ; sur des ordinateurs plus
     anciens, cela peut être très lent et n'est pas garanti. **CREDITS** : le modèle « MVSep Mega 53 Stems » de ZFTurbo et
     le moteur BSRoformer.cpp (tous deux sous licence MIT) ; les textes des licences sont installés avec PianoToLife.
-  - **MUTE / SOLO** (11.7.0, dans le lecteur, sous REC and PLAY) : deux rangées pour **BASS**, **PIANO**, **VOICE** et
-    **OTHER** (OTHER = tout le reste : batterie, guitares, cordes...). **MUTE** retire une partie ; **SOLO** la garde seule -
+  - **MUTE / SOLO** (11.7.0, dans le lecteur, sous REC and PLAY) : deux rangées pour **BASS**, **DRUMS** (11.7.6), **PIANO**,
+    **VOICE** et **OTHER** (OTHER = tout le reste : guitares, cordes, synthés...). **MUTE** retire une partie ; **SOLO** la garde seule -
     plusieurs SOLO s'entendent ensemble, et tant qu'un SOLO est allumé la rangée MUTE ne compte pas. Tout allumé =
     l'enregistrement, à l'échantillon près. Le premier clic sur un morceau pas encore séparé le sépare (comme avant).
     **CLEAN PIANO** (avec PIANO coupé) et les boutons des chanteurs (sous le MUTE de VOICE, clic droit : CUT / BACK)
     marchent comme avant. Les stems séparés avant la 11.7 n'ont pas de basse : **BASS** est grisé (OTHER la contient
     alors) - RESET STEMS sépare de nouveau le morceau, avec la basse. MAGIC VIEW est à droite de la rangée MUTE. Clic droit
     sur un bouton : un pad MIDI (MUTE / SOLO BASS, PIANO, VOICE, OTHER). Éteints à chaque nouveau morceau.
+  - **DRUMS** (11.7.6, dans MUTE / SOLO entre BASS et PIANO) : la batterie **et les percussions** (shakers,
+    tambourins, triangles) - MUTE DRUMS pour jouer avec, SOLO DRUMS pour entendre le groove seul. Séparées par les têtes
+    batterie et percussions du modèle ; les stems séparés avant la 11.7.6 n'en ont pas (**DRUMS** grisé : RESET STEMS).
+    Corrigé aussi en 11.7.6 : la basse était doublée dans les stems (deux têtes du modèle donnant la même basse) - BASS
+    était trop fort et SOLO OTHER contenait une basse inversée ; les morceaux déjà séparés sont corrigés sans nouvelle
+    séparation. Le haut des cymbales n'est pas toujours pris en entier : ce qui reste s'entend dans OTHER.
   - **Aussi dans le lecteur** (11.1.1) : **NO VOICE / NO PIANO / CLEAN** sous REC and PLAY, avec la progression et
     **CANCEL** — les mêmes interrupteurs que dans CHORDS.
   - **FAST / QUALITY** (11.1.4, dans le lecteur et dans CHORDS) : **QUALITY** = la meilleure séparation (environ la moitié
@@ -761,7 +781,7 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     ne dit 3/4 que si la basse le marque nettement (une valse sans basse marquée, un piano seul, un orchestre : choisissez
     3/4). Les mesures sont placées sur tout le morceau : là où les accords changent longtemps un ou deux temps à côté,
     les barres suivent (une mesure de 2, 3 ou 5 temps). **PIANO** et **OTHER** sont lus par Basic Pitch (comme VOICE et
-    BASS) ; OTHER sans les coups de batterie. **SENS** (0 à 100 %) est gardé pour chaque partie - depuis la 11.7.5
+    BASS) ; OTHER sans les coups de batterie (11.7.6 : avec un stem DRUMS, sans la batterie elle-même). **SENS** (0 à 100 %) est gardé pour chaque partie - depuis la 11.7.5
     PIANO, OTHER et BASS 50 %, VOICE 100 % par défaut. Dans **ALL**, le stem de basse
     a sa propre portée sous OTHER.
   - **Les réglages de lecture de chaque partie** (11.7.3) : clic droit sur PIANO, VOICE, OTHER ou BASS (ou clic sur
@@ -774,9 +794,26 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     d'attaques / notes tenues plus longtemps) - aussitôt. Plus bas garde plus de notes, et quelques parasites. Chaque
     partie garde les siens ; double-clic sur un curseur : sa valeur par défaut (la lecture d'avant). Ils valent pour
     STAFF, ALL, ALL 2 et EXPORT.
-  - **ALL 2** (11.7.3) : STAFF -> ALL -> **ALL 2** -> arrêt. Toutes les parties sur une seule double portée, chacune dans
+  - **Les notes, 11.7.6** - mesurées sur des partitions de référence : **VOICE** commence chaque note sur sa propre
+    attaque (elle était trouvée ~70 ms en retard), sépare une syllabe chantée de nouveau sur la même hauteur, et mesure la
+    hauteur le long de la note (les notes tenues étaient lues un demi-ton trop bas) : mélodies chantées 23 % -> 91 %.
+    **PIANO** a ses propres valeurs par défaut (MIN NOTE 60 ms, JOIN 0 : les accords répétés gardés, HOLD -0,05) et
+    écarte les « fantômes » d'octave (une note 12, 19 ou 24 touches au-dessus d'une autre, attaquée avec elle, bien plus
+    douce) : 61 % -> 72 %. **BASS** : ses notes 50 ms plus tôt (elles arrivaient en retard), SMOOTH 40 ms : 42 % -> 70 %.
+    **OTHER** a ses propres valeurs par défaut (MIN NOTE 58 ms, ATTACK -0,15, JOIN seulement sur une reprise douce) et
+    trouve les attaques lentes d'une nappe ; avec un stem DRUMS il est lu sans la batterie : 38 % -> 69 % sur un
+    arrangement de test. Les réglages restés aux anciennes valeurs par défaut passent aux nouvelles ; les vôtres sont
+    gardés (double-clic sur un curseur : sa valeur par défaut).
+  - **L'armure** (11.7.6) : la tonalité de CHORDS, sauf si une autre tonalité demande au moins 3 points d'altérations en
+    moins sur les notes affichées (toutes les parties dans les vues ALL) - les bonnes notes ne s'écrivent plus chacune
+    avec un bécarre. EXPORT de même.
+  - **Quatre vues ALL** (11.7.6) : STAFF -> **ALL** (VOICE, PIANO, OTHER, BASS) -> **ALL 2** (sans OTHER ; sa basse
+    gardée sur la portée BASS quand il n'y a pas de stem de basse) -> **ALL 3** (VOICE, PIANO, BASS sur une double
+    portée) -> **ALL 4** (toutes les parties sur une double portée) -> arrêt. EXPORT suit la vue (ALL 2, ALL 3 : pas de
+    piste OTHER).
+  - **ALL 4** (11.7.3, appelée ALL 2 jusqu'à la 11.7.6) : toutes les parties sur une seule double portée, chacune dans
     sa couleur - en haut : la voix, la main droite du piano, les notes aiguës d'OTHER ; en bas : la basse, la main gauche,
-    les notes graves d'OTHER (les notes qui commencent ensemble sur une portée forment un accord). EXPORT depuis ALL 2 :
+    les notes graves d'OTHER (les notes qui commencent ensemble sur une portée forment un accord). EXPORT depuis ALL 4 :
     une partie sur deux portées (le MIDI garde une piste par partie). Quand la tonalité est trouvée à partir des notes
     (un fichier MIDI), mi bémol mineur s'écrit en bémols, comme dans CHORDS.
   - **EXPORT** (11.7.2, à droite de PLAY ; « ANALYSING... » tant que CHORDS et les notes de la vue ne sont pas prêts) : la
@@ -1170,6 +1207,13 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
 
 ---
 
+### La barre des menus du Mac (11.7.6)
+
+**PianoToLife > Settings...** (Cmd+,) : les réglages audio et MIDI. **PianoToLife > Gather windows on main screen** et le
+menu **Window** (**Gather windows on main screen**, **Move windows to screen n**) : toutes les fenêtres de PianoToLife
+ramenées sur cet écran - pour une fenêtre ouverte sur un écran que vous ne voyez pas (un écran virtuel ou débranché). Sur
+Windows : Win + Maj + flèche.
+
 ### LIGHTS : la lumière en rythme avec la musique (11.4.5)
 
 Le morceau qui joue pilote un logiciel de lumière (logiciel DMX comme SoundSwitch) en MIDI, sur le canal 1 :
@@ -1209,8 +1253,25 @@ votre strobe - l'horloge, BEAT et CHORDS restent sur le port de LIGHTS. Dans le 
 Le strobe s'éteint à chaque morceau chargé, à sa fin, à une pause, un saut, OFF. Un pad : MIDI PAD / CONTROLLER > FAST
 (strobe) ON / OFF.
 
+**LIGHTS, 11.7.6** (clic droit sur LIGHTS) :
+- **ADVANCE** (0 à 150 ms, 20 par défaut) : tout ce qu'envoie LIGHTS d'autant plus tôt - l'horloge, les notes, FAST,
+  INTENSITY, RATE - pour compenser le retard propre de l'installation (interface DMX, projecteurs).
+- **INTENSITY** : un CC (16, canal 1, sur le port de LIGHTS) qui suit le niveau de la musique temps par temps dans le
+  morceau, de **FLOOR** (30 %) à 127 - assignez-le au niveau général de vos lumières. **TEST** envoie une rampe de 4 s
+  pour l'apprendre. Lecteur média seulement.
+- **FAST** seulement avant une vraie montée du niveau (sensibilité 1 : +4 dB ... 10 : +0,5 dB), et dure de 1 à 4 temps
+  au hasard (plus long pour une plus grande montée), parfois un temps dans la nouvelle partie.
+- **FAST - RATE** : un CC (17, canal 1, sur FAST OUT) pour la vitesse du strobe pendant chaque passage : **ATTACKS**
+  (les coups du batteur temps par temps) ou **RAMP** (de plus en plus vite jusqu'à la nouvelle partie), de **MIN**
+  (30 %) à **MAX** (100 %) ; **TEST**.
+- **CHORD COLOURS** : **ROOT** (48 + la fondamentale, comme avant) ou **WARM / COLD** - accords majeurs 60 / 62 / 64
+  (rouge, orange, jaune), mineurs 61 / 63 / 65 (bleu, cyan, indigo), la fondamentale choisissant l'une des trois ; les
+  autres (dim, aug, sus, 5...) 66 (magenta). **LEARN** : une fenêtre de 7 boutons dans leurs couleurs, chacun envoie sa
+  note une fois (clic droit sur la couleur dans le logiciel de lumière, puis son bouton). WARM / COLD envoie chaque
+  accord quel que soit DIVIDE. Lecteur média et CHORDS LIVE.
+
 **Les boutons du lecteur MEDIA par un pad** (11.4.5) : clic droit sur PLAY, STOP, précédent, suivant, LOOP, les boutons
-MUTE et SOLO (11.7.0 : BASS, PIANO, VOICE, OTHER) > MIDI PAD : LEARN (le bouton clignote ; frappez le pad) ou forget. Une frappe appuie sur le
+MUTE et SOLO (11.7.0 : BASS, PIANO, VOICE, OTHER ; 11.7.6 : DRUMS) > MIDI PAD : LEARN (le bouton clignote ; frappez le pad) ou forget. Une frappe appuie sur le
 bouton. Marche avec le contrôleur choisi dans PADS, ou un activé dans les réglages MIDI.
 
 **11.4.7 — un pad garde sa source** : le contrôleur choisi dans PADS, ou le canal d'une entrée MIDI ; seule cette
