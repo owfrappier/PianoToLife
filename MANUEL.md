@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.7.6 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.8.0 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -367,6 +367,12 @@ Quand une touche est relâchée ou que la pédale remonte, le feutre se pose sur
 progressivement : un contact léger éteint d'abord les partiels aigus, un contact franc arrête tous les partiels
 ensemble.
 
+**Partiel par partiel (11.8.0)** : le feutre se pose à environ un cinquième de la corde depuis son extrémité (un peu
+différemment sur chaque touche), et un partiel qui a un nœud à cet endroit est à peine freiné - souvent le 4e ou le 5e
+sonne encore un instant après le relâchement, tandis que le 2e et le 3e s'éteignent plus vite (d'après le modèle
+physique publié avec Resonant Grand, MIT). Les temps d'étouffoir de chaque registre restent ceux mesurés. SAMPLER : sur
+la note elle-même (les deux partiels que l'étouffoir épargne le plus) ; HOST : sur les cordes que PianoToLife ajoute.
+
 | Réglage | Ce qu'il fait |
 |---|---|
 | **Release Level** | Le relâchement de PianoToLife (conseillé : coupez le relâchement dans votre piano et gardez celui-ci). Décochez-le pour garder le relâchement de votre piano, ou mélangez les deux. En mode HOST, la pédale garde ses propres cordes même quand il est décoché (10.5.3) : les notes tenues par une pédale à demi enfoncée s'éteignent naturellement et une pédale enfoncée tard rattrape toujours les notes ; seul le son de relâchement de PianoToLife disparaît (le CPU reste à peu près le même) |
@@ -706,6 +712,13 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
   - **Les temps** (11.7.5) : trouvés aussi avec les notes graves (grosse caisse, basse) - la grille ne tombe plus sur les
     contretemps - et le tempo suivi quand il bouge (live, rubato), d'un temps au suivant dans un cadre (jamais doublé
     sur une montée).
+  - **Vérifié au piano** (11.8.0) : après les accords lus dans le son, les notes du piano sont lues en arrière-plan
+    (« checking with the piano... », puis « piano check: N under the chords ») ; les accords diminués que le son cache (un
+    dim7 sous les harmoniques de la basse, des dim / dim7 / m7b5 arpégés ou en basse d'Alberti) s'affichent sous l'accord
+    en orange dans CHORDS, MAGIC VIEW et la vue clavier (pas dans les exports). **BEST** (à gauche de b / #, mémorisé) :
+    un seul nom, celui du piano là où il en a trouvé un (CHORDS, partitions, exports). Aussi en 11.8.0 : la tonalité
+    n'est plus prise pour sa dominante, les accords diminués ne sont plus en retard d'un temps, le temps du morceau
+    (1:20 / 4:50) à côté de la tonalité / l'accordage / le tempo.
   - **tempo** (11.7.6, à côté de la tonalité et de l'accordage) : le tempo du morceau là où il joue (nos temps autour de
     la tête de lecture, la médiane de 8).
   - **colour - les motifs** (11.7.6) : une série de 3 à 8 accords entendue de nouveau (sans la basse) prend une couleur
@@ -769,7 +782,7 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     gardée à part dans le dossier Stems ; la meilleure déjà séparée est jouée (FAST choisi et QUALITY présente : QUALITY
     joue, rien n'est séparé à nouveau). QUALITY choisie avec seulement FAST présente : FAST joue pendant que QUALITY se
     sépare. Le choix est retenu.
-  - **CLEAN PIANO** (11.1.4, anciennement CLEAN) avec son **curseur de force** à côté : 0 % = pas de nettoyage, 100 % =
+  - **CLEAN PIANO** (11.1.4, anciennement CLEAN ; 11.8.0 : allumé, à 100 %, à chaque démarrage) avec son **curseur de force** à côté : 0 % = pas de nettoyage, 100 % =
     comme séparé, jusqu'à 200 % = plus profond (les restes du piano retirés aussi là où il domine moins ; peut amincir
     les instruments qui jouent les mêmes notes). Une nouvelle force est calculée une fois à partir des pistes séparées
     (quelques secondes ; la ligne d'état l'indique). Double-clic : 100 %.
@@ -794,6 +807,17 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     d'attaques / notes tenues plus longtemps) - aussitôt. Plus bas garde plus de notes, et quelques parasites. Chaque
     partie garde les siens ; double-clic sur un curseur : sa valeur par défaut (la lecture d'avant). Ils valent pour
     STAFF, ALL, ALL 2 et EXPORT.
+  - **Les notes, 11.8.0** : **PIANO** est lu par un modèle de transcription du piano (Q. Kong et al., CC BY 4.0) -
+    sur le GPU du Mac ; sur Windows sur une carte graphique dédiée (RTX, Radeon), sinon le processeur ; lu une fois et
+    gardé avec les stems (piano-notes.txt), relu après une nouvelle séparation. **VOICE** par un modèle de transcription
+    du chant (S. Yong, L. Su, J. Nam, MIT) - où chaque note commence et finit - sa hauteur mesurée sur la voix (DETECTION
+    règle toujours la sûreté de cette ligne ; MIN NOTE et SMOOTH sont ceux de la lecture habituelle, utilisée quand le
+    modèle ne peut pas tourner) ; gardé dans voice-notes.txt. Sans les modèles (ou s'ils échouent), PIANO et VOICE lisent
+    comme avant. **OTHER** est lu à la force de CLEAN PIANO choisie. La partition : des croches plutôt que des doubles
+    croches liées par-dessus le temps ; l'armure est toujours la tonalité de CHORDS ; dans les vues ALL chaque portée a
+    la place de sa note la plus haute et la plus basse (aucune note coupée au bord). MEDIA : IN, OUT, RESET, LOOP, le
+    temps et l'état sur une deuxième ligne. Les réglages de lecture repartent de leurs valeurs par défaut à chaque
+    démarrage (PIANO 15 %, VOICE 100 %, OTHER et BASS 50 %).
   - **Les notes, 11.7.6** - mesurées sur des partitions de référence : **VOICE** commence chaque note sur sa propre
     attaque (elle était trouvée ~70 ms en retard), sépare une syllabe chantée de nouveau sur la même hauteur, et mesure la
     hauteur le long de la note (les notes tenues étaient lues un demi-ton trop bas) : mélodies chantées 23 % -> 91 %.

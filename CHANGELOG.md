@@ -2,6 +2,44 @@
 
 Every version, the newest first. The [README](README.md) shows what PianoToLife does today.
 
+## 11.8.0
+
+**11.8.0: real transcription models for the notes - PIANO and VOICE read far more cleanly; chords checked on the piano; a more natural release.**
+
+- **MAGIC VIEW - PIANO read by a piano transcription model** (Q. Kong et al., see the credits below), on the Mac's GPU
+  and, on Windows, on a dedicated graphics card (an NVIDIA RTX, an AMD Radeon) or else the processor: far fewer notes
+  made up, chords and fast passages kept (up to 90 % of the notes found and right on a Chopin nocturne). Measured: 4 min
+  50 s of piano read in 23 s on a Mac mini M2 Pro, a 4 min 22 s piece in about 18 s on a laptop with an RTX 5050. Read
+  once, then kept with the stems. When the model cannot run, PIANO reads as before.
+- **MAGIC VIEW - VOICE read by a singing transcription model** (S. Yong, L. Su, J. Nam, see the credits below): where
+  each sung note starts and ends, its pitch measured on the voice itself. On a real sung voice against its score (344
+  notes): right notes 251 -> 261, notes too many 148 -> 35. Held notes are no longer cut on their vibrato.
+- **The score**: eighths rather than sixteenths tied over the beat, a beat a sixteenth off written in eighths; the key
+  signature is always CHORDS' key again; in the ALL views no note is cut any more at the edge of its staff (the room of
+  the highest note); MAGIC VIEW (MEDIA) on two lines - IN, OUT, RESET, LOOP, the time and what it is doing on the second.
+- **CHORDS**:
+  - **checked on the piano**: after the chords read from the sound, the piano's notes are read in the background and the
+    diminished chords the sound hides (a dim7 under the bass's harmonics, arpeggiated or Alberti diminished chords) are
+    shown under the chord in orange; **BEST** keeps one name, the piano's where it found one.
+  - the key is no longer taken for its dominant; diminished chords are no longer a beat late.
+  - the piece's time (1:20 / 4:50) beside the key, the tuning and the tempo; MAGIC VIEW too.
+- **Release realism improvement**: the dampers stop each partial at its own pace - the felt sits about a fifth of the
+  string from its end, so a partial with a node there (often the 4th or the 5th) rings on a moment after the key is
+  released, the 2nd and 3rd go faster. SAMPLER: on the note itself; HOST: on the strings PianoToLife adds (resonance,
+  strings caught by the pedal).
+- **CLEAN PIANO** on, at 100 %, at each start; MAGIC VIEW's OTHER is read at the CLEAN PIANO strength you play.
+- **MAGIC VIEW's reading settings** start from their defaults at each start (PIANO 15 %, VOICE 100 %, OTHER and BASS 50 %).
+- **MEDIA player**: the date and time in the window's bar.
+
+**Credits (11.8.0)**: piano notes by the model of Qiuqiang Kong, Bochen Li, Xuchen Song, Yuan Wan and Yuxuan Wang,
+"High-resolution Piano Transcription with Pedals by Regressing Onset and Offset Times" (IEEE/ACM TASLP 2021), weights
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (zenodo.org/record/4034264), converted to the ONNX
+format, used with Qiuqiang Kong's permission for commercial use. Sung notes by the model of Sangeon Yong, Li Su and
+Juhan Nam, "A Phoneme-informed Neural Network Model for Note-level Singing Transcription" (ICASSP 2023), MIT License,
+converted to the ONNX format. Both run by ONNX Runtime (Microsoft, MIT); on Windows with DirectML. The release's
+partial-by-partial damping follows the physical model published with Resonant Grand (MIT). Full texts:
+Stems/THIRD_PARTY_LICENSES.txt.
+
 ## 11.7.6
 
 **11.7.6: better chords and far better notes - CHORDS' GRID, motifs and tempo; MAGIC VIEW's VOICE, PIANO, BASS and OTHER read anew; DRUMS back in the stems; LIGHTS in time with the light rig.**

@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.7.6 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.8.0 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -339,6 +339,12 @@ the pedals the DAW sends: the same passage always sounds the same, wherever you 
 When a key is released or the pedal comes up, the felt lands on a vibrating string and damps it progressively:
 light contact silences the upper partials first, firm contact stops every partial together.
 
+**Partial by partial (11.8.0)**: the felt sits about a fifth of the string from its end (a little different on each
+key), and a partial with a node there is hardly touched - often the 4th or the 5th rings on a moment after the key is
+released while the 2nd and 3rd go faster (after the physical model published with Resonant Grand, MIT). The register's
+overall damper times stay as measured. SAMPLER: on the note itself (the two partials the damper spares most); HOST: on
+the strings PianoToLife adds.
+
 | Control | What it does |
 |---|---|
 | **Release Level** | PianoToLife's release (recommended: turn the release off in your piano and keep this on). Untick it to keep your piano's own release, or blend both. In HOST mode the pedal keeps its own strings even when this is off (10.5.3): the notes held by a half-lifted pedal die away naturally and a late pedal still catches the notes - only PianoToLife's release sound is gone (the CPU stays about the same) |
@@ -653,6 +659,12 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
   - **The beats** (11.7.5): found with the low notes too (kick, bass) - the grid no longer falls on the off-beats - and
     the tempo followed as it moves (live, rubato), one beat to the next kept within a frame (never doubled on a
     build-up).
+  - **Checked on the piano** (11.8.0): after the chords read from the sound, the piano's notes are read in the
+    background ("checking with the piano...", then "piano check: N under the chords"); the diminished chords the sound
+    hides (a dim7 under the bass's harmonics, arpeggiated or Alberti dim / dim7 / m7b5) are shown under the chord in
+    orange in CHORDS, MAGIC VIEW and the keyboard view (not in the exports). **BEST** (left of b / #, kept): one name,
+    the piano's where it found one (CHORDS, scores, exports). Also 11.8.0: the key no longer taken for its dominant,
+    diminished chords no longer a beat late, the piece's time (1:20 / 4:50) beside key / tuning / tempo.
   - **tempo** (11.7.6, beside the key and the tuning): the piece's tempo where it is playing (our beats around the
     playhead, the median of 8).
   - **colour - the motifs** (11.7.6): a series of 3 to 8 chords heard again (the bass left out) gets one soft colour -
@@ -711,7 +723,7 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     piece's length on a Mac M2 Pro, 2 to 2.5 times faster with a recent NVIDIA RTX), **FAST** = about twice as fast, a little less clean. Each is kept apart in the
     Stems folder; the better one already separated is played (FAST chosen and QUALITY there: QUALITY plays, nothing is
     separated again). QUALITY chosen with only FAST there: FAST plays while QUALITY is separated. Remembered.
-  - **CLEAN PIANO** (11.1.4, formerly CLEAN) with its **strength slider** beside it: 0 % = no cleaning, 100 % = as
+  - **CLEAN PIANO** (11.1.4, formerly CLEAN; 11.8.0: on, at 100 %, at each start) with its **strength slider** beside it: 0 % = no cleaning, 100 % = as
     separated, up to 200 % = deeper (the piano's remains taken out also where it dominates less; may thin out
     instruments playing the same notes). A new strength is computed once from the separated tracks (a few seconds;
     the state line says so). Double-click: 100 %.
@@ -734,6 +746,16 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     thresholds: lower = more attacks / longer held notes) - at once. Lower keeps more notes, and a few stray ones. Each
     part keeps its own; double-click a slider: its default (the reading as before). They count for STAFF, ALL, ALL 2 and
     EXPORT.
+  - **The notes, 11.8.0**: **PIANO** is read by a piano transcription model (Q. Kong et al., CC BY 4.0) - on the
+    Mac's GPU; on Windows on a dedicated graphics card (RTX, Radeon) or else the processor; read once and kept with the
+    stems (piano-notes.txt), read again after a new separation. **VOICE** by a singing transcription model (S. Yong, L.
+    Su, J. Nam, MIT) - where each note starts and ends - its pitch measured on the voice (DETECTION still sets how sure
+    that line must be; MIN NOTE and SMOOTH belong to the usual reading, used when the model cannot run); kept in
+    voice-notes.txt. Without the models (or if they fail) PIANO and VOICE read as before. **OTHER** is read at the CLEAN
+    PIANO strength chosen. The score: eighths rather than sixteenths tied over the beat; the key signature is always
+    CHORDS' key; in the ALL views each staff has the room of its highest and lowest notes (no note cut at its edge).
+    MEDIA: IN, OUT, RESET, LOOP, the time and the state on a second line. The reading settings start from their defaults
+    at each start (PIANO 15 %, VOICE 100 %, OTHER and BASS 50 %).
   - **The notes, 11.7.6** - measured against reference scores: **VOICE** starts each note on its own attack (it was
     found ~70 ms late), splits a syllable sung again on the same pitch, and measures the pitch along the note (held notes
     were read half a semitone low): sung melodies 23 % -> 91 %. **PIANO** has its own defaults (MIN NOTE 60 ms, JOIN 0:
