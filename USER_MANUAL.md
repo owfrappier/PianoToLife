@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.8.0 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.8.2 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -719,8 +719,10 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     always all taken: what stays is heard in OTHER.
   - **In the player too** (11.1.1): **NO VOICE / NO PIANO / CLEAN** under REC and PLAY, with the progress and
     **CANCEL** — the same switches as in CHORDS.
-  - **FAST / QUALITY** (11.1.4, in the player and in CHORDS): **QUALITY** = the best separation (about half of the
-    piece's length on a Mac M2 Pro, 2 to 2.5 times faster with a recent NVIDIA RTX), **FAST** = about twice as fast, a little less clean. Each is kept apart in the
+  - **FAST / QUALITY** (11.1.4, in the player and in CHORDS): **QUALITY** = the best separation (11.8.2: on the Mac's
+    graphics card, about 19 s per minute of music on an M2 Pro - the very first separation 1 to 2 minutes more, once;
+    about 1.6 times faster with a recent NVIDIA RTX), **FAST** = a little less clean (Windows: about twice as fast; on the
+    Mac since 11.8.2 the same time as QUALITY). Each is kept apart in the
     Stems folder; the better one already separated is played (FAST chosen and QUALITY there: QUALITY plays, nothing is
     separated again). QUALITY chosen with only FAST there: FAST plays while QUALITY is separated. Remembered.
   - **CLEAN PIANO** (11.1.4, formerly CLEAN; 11.8.0: on, at 100 %, at each start) with its **strength slider** beside it: 0 % = no cleaning, 100 % = as
@@ -746,6 +748,15 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     thresholds: lower = more attacks / longer held notes) - at once. Lower keeps more notes, and a few stray ones. Each
     part keeps its own; double-click a slider: its default (the reading as before). They count for STAFF, ALL, ALL 2 and
     EXPORT.
+  - **The notes, 11.8.2**: **OTHER** is also read by the piano model (its notes added where the usual reading has
+    none: fast string lines, rhythmic accompaniments) and **BASS** by the piano model alone, one note at a time (SENS:
+    how strong an attack must be; repeated notes kept apart); the model's notes kept with the stems
+    (`<stem>-notes.txt`, read again after a new separation or a new version of the reading). Parts read ahead in the
+    background once a piece with stems is in the media player. While a part is read: "Reading the notes: OTHER (4/4)
+    45 %" and a bar. The score: 8va / 8vb on PIANO's and OTHER's staves; OTHER's staves split at middle C; a piano note
+    that would need two ledger lines or more toward the other staff is written on it (its hand's colour kept); stems and
+    beams never point into the space between two staves. VOICE: one name for a pitch held, a note between two keys
+    following the key of the chords around it.
   - **The notes, 11.8.0**: **PIANO** is read by a piano transcription model (Q. Kong et al., CC BY 4.0) - on the
     Mac's GPU; on Windows on a dedicated graphics card (RTX, Radeon) or else the processor; read once and kept with the
     stems (piano-notes.txt), read again after a new separation. **VOICE** by a singing transcription model (S. Yong, L.

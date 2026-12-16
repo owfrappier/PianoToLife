@@ -2,6 +2,35 @@
 
 Every version, the newest first. The [README](README.md) shows what PianoToLife does today.
 
+## 11.8.2
+
+**11.8.2: stems about twice as fast on the Mac; MAGIC VIEW reads strings and bass lines far better, shows its progress and writes cleaner scores.**
+
+- **STEMS on the Mac's graphics card**: the same separation model, now run by ONNX Runtime with CoreML on the GPU -
+  a 4 min 50 s piece separated in 1 min 30 s instead of 2 min 48 s on a Mac mini M2 Pro, with the same sound (and it
+  stays fast on 7-minute pieces). The very first separation takes 1 to 2 minutes more, once only, while the Mac
+  prepares the engine ("Preparing the separation for this Mac"). If it cannot run, the previous engine takes over by
+  itself. On the Mac, FAST and QUALITY now take the same time. Windows unchanged.
+- **MAGIC VIEW - OTHER and BASS also read by the piano model**: OTHER keeps the notes it read and adds the model's -
+  fast string lines and rhythmic accompaniments are now seen (on an orchestral string piece, against a reference
+  transcription: notes found 26 % -> 55 %); legato violins and guitars as before. BASS is read by the model one note at
+  a time: repeated bass notes are no longer merged (the same piece: 18 % -> 53 %; a pop bass line 75 % -> 77 %). The
+  model's notes are kept with the stems.
+- **MAGIC VIEW reads ahead**: once a piece is in the media player with its stems, its parts are read in the background
+  (after CHORDS), so MAGIC VIEW opens with its notes ready; another piece before the end: that reading is given up.
+- **The reading's progress**: "Reading the notes: OTHER (4/4) 45 %" and a bar while a part is being read.
+- **The score**: 8va / 8vb on the piano's staves and OTHER's when a passage stays high or low; OTHER's two staves split
+  at middle C; a piano note that would need two ledger lines or more toward the other staff is written on that staff
+  (in its hand's colour); stems and beams no longer point into the space between the two staves - nothing collides
+  there any more.
+- **VOICE**: a pitch held over several notes keeps one name, and a note between two keys follows the key of the
+  chords around it (on a sung voice against its score: semitone errors 34 -> 28).
+- **BOUNCE ALL**: the piece number, the total and the time left while each piece is bounced. **Pedal CC64**: the label
+  no longer moves with its value.
+
+**Credits (11.8.2)**: the stems on the Mac - the same MVSep Mega model (ZFTurbo, MIT), converted to the ONNX format,
+run by ONNX Runtime (Microsoft, MIT) with Apple's CoreML. Full texts: Stems/THIRD_PARTY_LICENSES.txt.
+
 ## 11.8.0
 
 **11.8.0: real transcription models for the notes - PIANO and VOICE read far more cleanly; chords checked on the piano; a more natural release.**

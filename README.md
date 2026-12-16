@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="screenshots/Screenshot-A.png?v=1180" alt="PianoToLife: the main window (SAMPLER mode, a sampled Steinway B; the MIDI player's line with BAR n : b)" width="900">
+  <img src="screenshots/Screenshot-A.png?v=1182" alt="PianoToLife: the main window (SAMPLER mode, a sampled Steinway B; the MIDI player's line with BAR n : b)" width="900">
 </p>
 
 <p align="center">
@@ -140,7 +140,36 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
 
 ---
 
-## What's new in 11.8.0
+## What's new in 11.8.2
+
+**11.8.2: stems about twice as fast on the Mac; MAGIC VIEW reads strings and bass lines far better, shows its progress and writes cleaner scores.**
+
+- **STEMS on the Mac's graphics card**: the same separation model, now run by ONNX Runtime with CoreML on the GPU -
+  a 4 min 50 s piece separated in 1 min 30 s instead of 2 min 48 s on a Mac mini M2 Pro, with the same sound (and it
+  stays fast on 7-minute pieces). The very first separation takes 1 to 2 minutes more, once only, while the Mac
+  prepares the engine ("Preparing the separation for this Mac"). If it cannot run, the previous engine takes over by
+  itself. On the Mac, FAST and QUALITY now take the same time. Windows unchanged.
+- **MAGIC VIEW - OTHER and BASS also read by the piano model**: OTHER keeps the notes it read and adds the model's -
+  fast string lines and rhythmic accompaniments are now seen (on an orchestral string piece, against a reference
+  transcription: notes found 26 % -> 55 %); legato violins and guitars as before. BASS is read by the model one note at
+  a time: repeated bass notes are no longer merged (the same piece: 18 % -> 53 %; a pop bass line 75 % -> 77 %). The
+  model's notes are kept with the stems.
+- **MAGIC VIEW reads ahead**: once a piece is in the media player with its stems, its parts are read in the background
+  (after CHORDS), so MAGIC VIEW opens with its notes ready; another piece before the end: that reading is given up.
+- **The reading's progress**: "Reading the notes: OTHER (4/4) 45 %" and a bar while a part is being read.
+- **The score**: 8va / 8vb on the piano's staves and OTHER's when a passage stays high or low; OTHER's two staves split
+  at middle C; a piano note that would need two ledger lines or more toward the other staff is written on that staff
+  (in its hand's colour); stems and beams no longer point into the space between the two staves - nothing collides
+  there any more.
+- **VOICE**: a pitch held over several notes keeps one name, and a note between two keys follows the key of the
+  chords around it (on a sung voice against its score: semitone errors 34 -> 28).
+- **BOUNCE ALL**: the piece number, the total and the time left while each piece is bounced. **Pedal CC64**: the label
+  no longer moves with its value.
+
+**Credits (11.8.2)**: the stems on the Mac - the same MVSep Mega model (ZFTurbo, MIT), converted to the ONNX format,
+run by ONNX Runtime (Microsoft, MIT) with Apple's CoreML. Full texts: Stems/THIRD_PARTY_LICENSES.txt.
+
+### Also in 11.8.0
 
 **11.8.0: real transcription models for the notes - PIANO and VOICE read far more cleanly; chords checked on the piano; a more natural release.**
 
@@ -1416,27 +1445,25 @@ How fast you let a key come up changes how the damper lands, so PianoToLife list
 | **Processor** | Apple Silicon (M2 or later recommended). Intel Macs are not supported. | Intel / AMD x64 (also runs on Windows on ARM through emulation) |
 | **Formats** | Audio Unit, VST3, Standalone application | VST3, Standalone application (ASIO) |
 | **Hosted piano** | Any AU or VST3 piano plug-in built for Apple Silicon | Any x64 VST3 piano plug-in, installed in `C:\Program Files\Common Files\VST3` |
-| **Separation (stems)** | The Apple Silicon GPU (Metal) | A graphics card through Vulkan: an NVIDIA RTX with 8 GB of video memory or more recommended; AMD works; integrated Intel graphics are very slow |
+| **Separation (stems)** | The Apple Silicon GPU (CoreML; Metal for the fallback engine) | A graphics card through Vulkan: an NVIDIA RTX with 8 GB of video memory or more recommended; AMD works; integrated Intel graphics are very slow |
 
-### Separation speed (measured, November 2026)
+### Separation speed (measured, December 2026)
 
-One piece of 3 min 25 s:
+| Computer | Stems | LYRICS (a piece of 3 min 25 s) |
+|---|---|---|
+| Mac mini M2 Pro (16 GB), PianoToLife 11.8.2 | a piece of 4 min 50 s in 1 min 30 s (2 min 48 s before 11.8.2) | 8–9 s |
+| Windows laptop, NVIDIA GeForce RTX 5050 Laptop (8 GB), Intel i7-13650HX | a piece of 3 min 25 s in 39 s | about 6 s |
 
-| Computer | Stems FAST | Stems QUALITY | LYRICS |
-|---|---|---|---|
-| Mac mini M2 Pro (16 GB) | 48 s | 99 s | 8–9 s |
-| Windows laptop, NVIDIA GeForce RTX 5050 Laptop (8 GB), Intel i7-13650HX | 22 s | 39 s | about 6 s |
-
-Each piece is separated only once, then kept. A recent NVIDIA RTX card, even a laptop one, separates 2 to 2.5 times
-faster than an M2 Pro; Macs with M5 or later have neural accelerators in their GPU (not measured yet). Without a
+Each piece is separated only once, then kept. Since 11.8.2 a Mac separates on its graphics card: about 19 s per minute
+of music on an M2 Pro, against about 11 s with a recent NVIDIA RTX card, even a laptop one (about 1.6 times faster).
+On the Mac the very first separation takes 1 to 2 minutes more, once only (the engine prepared for that Mac). Without a
 graphics card (the processor only), a piece can take 20 to 30 minutes. LYRICS: the first time, the Whisper model
 (1.6 GB) is downloaded once, and on a PC the graphics card's driver prepares itself (a few seconds more).
 
 **Help complete this table.** If you have a **Mac with Apple Silicon** (M1 to M6, any model) or a **PC with an NVIDIA
-RTX card**, time a separation and send your result to pianotolife@outlook.com: your computer (Mac model and chip, or the
-RTX card and its video memory), the length of the piece, and the FAST and QUALITY times (the first separation after a
-start can take a few seconds more). Results from other computers are not needed: without an RTX card or Apple Silicon,
-the separation is much slower.
+RTX card**, time a separation (QUALITY) and send your result to pianotolife@outlook.com: your computer (Mac model and
+chip, or the RTX card and its video memory), the length of the piece and the time (not the very first separation on a
+Mac). Results from other computers are not needed: without an RTX card or Apple Silicon, the separation is much slower.
 
 On macOS, the plug-in does not load in a host running under Rosetta.
 
@@ -1659,7 +1686,7 @@ PianoToLife settings.
 PianoToLife is developed by **Olivier Frappier**, pianist.
 The code was designed and written with the help of **Claude** (Anthropic) and other AI
 assistants, guided by many hours of listening tests and comparisons with real pianos.
-Built with the JUCE framework. Note reading (11.8.0): the piano transcription model of Q. Kong et al. (CC BY 4.0,
+Built with the JUCE framework. Stems on the Mac (11.8.2): run by ONNX Runtime (MIT) with CoreML. Note reading (11.8.0): the piano transcription model of Q. Kong et al. (CC BY 4.0,
 with permission) and the singing transcription model of S. Yong, L. Su and J. Nam (MIT), run by ONNX Runtime (MIT).
 Photo in the Resonance drawer: Pexels, "Inside of a piano"
 (Pexels licence).

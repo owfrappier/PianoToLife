@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.8.0 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.8.2 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -777,8 +777,10 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     séparation. Le haut des cymbales n'est pas toujours pris en entier : ce qui reste s'entend dans OTHER.
   - **Aussi dans le lecteur** (11.1.1) : **NO VOICE / NO PIANO / CLEAN** sous REC and PLAY, avec la progression et
     **CANCEL** — les mêmes interrupteurs que dans CHORDS.
-  - **FAST / QUALITY** (11.1.4, dans le lecteur et dans CHORDS) : **QUALITY** = la meilleure séparation (environ la moitié
-    de la durée du morceau sur un Mac M2 Pro, 2 à 2,5 fois plus vite avec une NVIDIA RTX récente), **FAST** = environ deux fois plus rapide, un peu moins propre. Chacune est
+  - **FAST / QUALITY** (11.1.4, dans le lecteur et dans CHORDS) : **QUALITY** = la meilleure séparation (11.8.2 : sur la
+    carte graphique du Mac, environ 19 s par minute de musique sur un M2 Pro - la toute première séparation 1 à 2 minutes
+    de plus, une seule fois ; environ 1,6 fois plus vite avec une NVIDIA RTX récente), **FAST** = un peu moins propre
+    (Windows : environ deux fois plus rapide ; sur Mac depuis la 11.8.2, le même temps que QUALITY). Chacune est
     gardée à part dans le dossier Stems ; la meilleure déjà séparée est jouée (FAST choisi et QUALITY présente : QUALITY
     joue, rien n'est séparé à nouveau). QUALITY choisie avec seulement FAST présente : FAST joue pendant que QUALITY se
     sépare. Le choix est retenu.
@@ -807,6 +809,16 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     d'attaques / notes tenues plus longtemps) - aussitôt. Plus bas garde plus de notes, et quelques parasites. Chaque
     partie garde les siens ; double-clic sur un curseur : sa valeur par défaut (la lecture d'avant). Ils valent pour
     STAFF, ALL, ALL 2 et EXPORT.
+  - **Les notes, 11.8.2** : **OTHER** est aussi lu par le modèle de piano (ses notes ajoutées là où la lecture
+    habituelle n'en a pas : lignes rapides de cordes, accompagnements rythmés) et **BASS** par le modèle de piano seul,
+    une note à la fois (SENS : la force d'attaque demandée ; les notes répétées gardées séparées) ; les notes du modèle
+    gardées avec les stems (`<stem>-notes.txt`, relues après une nouvelle séparation ou une nouvelle version de la
+    lecture). Les parties sont lues d'avance en arrière-plan dès qu'un morceau avec ses stems est dans le lecteur.
+    Pendant la lecture d'une partie : « Reading the notes: OTHER (4/4) 45 % » et une barre. La partition : 8va / 8vb
+    sur les portées de PIANO et d'OTHER ; les portées d'OTHER partagées au do central ; une note de piano qui demanderait
+    deux lignes supplémentaires ou plus vers l'autre portée s'écrit sur celle-ci (dans la couleur de sa main) ; hampes et
+    ligatures jamais tournées vers l'espace entre deux portées. VOICE : un seul nom pour une hauteur tenue, une note entre
+    deux touches suit la tonalité des accords autour.
   - **Les notes, 11.8.0** : **PIANO** est lu par un modèle de transcription du piano (Q. Kong et al., CC BY 4.0) -
     sur le GPU du Mac ; sur Windows sur une carte graphique dédiée (RTX, Radeon), sinon le processeur ; lu une fois et
     gardé avec les stems (piano-notes.txt), relu après une nouvelle séparation. **VOICE** par un modèle de transcription
