@@ -25,7 +25,8 @@
   <a href="screenshots/pianotolife-score-video-nocturne.mp4">
     <img src="screenshots/pianotolife-score-video.gif?v=1190" alt="SCORE VIDEO: the score appearing as it is played, over the falling notes and the keyboard" width="640">
   </a><br>
-  <b>SCORE VIDEO</b> (new in 11.9.0) — the score appearing as it is played. <a href="screenshots/pianotolife-score-video-nocturne.mp4">▶ The video with its sound (56 s)</a>
+  <b>SCORE VIDEO</b> (new in 11.9.0) — give PianoToLife the score of the piece (MusicXML, .mxl): it sets it on the pianist's own playing,<br>
+  note by note, and shows a finely engraved score appearing as it is played. <a href="screenshots/pianotolife-score-video-nocturne.mp4">▶ The video with its sound (56 s)</a>
 </p>
 
 <p align="center">
