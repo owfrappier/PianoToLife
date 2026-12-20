@@ -22,6 +22,13 @@
 </p>
 
 <p align="center">
+  <a href="screenshots/pianotolife-score-video-nocturne.mp4">
+    <img src="screenshots/pianotolife-score-video.gif?v=1190" alt="SCORE VIDEO: the score appearing as it is played, over the falling notes and the keyboard" width="640">
+  </a><br>
+  <b>SCORE VIDEO</b> (new in 11.9.0) — the score appearing as it is played. <a href="screenshots/pianotolife-score-video-nocturne.mp4">▶ The video with its sound (56 s)</a>
+</p>
+
+<p align="center">
   <a href="../../releases/latest"><b>⬇ Download the latest release</b></a> ·
   macOS 14+ (Apple Silicon) · Windows 10/11 x64 · AU · VST3 · Standalone
 </p>
@@ -149,13 +156,6 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
 
 <p align="center">
   <img src="screenshots/Screenshot-AP.png?v=1190" alt=".MXL: the score in lines in its own window, the bar being played highlighted (4 bars a line, 3 lines, transpose)" width="900">
-</p>
-
-<p align="center">
-  <a href="screenshots/pianotolife-score-video-nocturne.mp4">
-    <img src="screenshots/Screenshot-AR.png?v=1190" alt="SCORE VIDEO: the score appearing as it is played, over the falling notes and the keyboard" width="640">
-  </a><br>
-  <b>▶ SCORE VIDEO</b> — the score appearing as it is played, with the falling notes and the keyboard (click to watch, 56 s)
 </p>
 
 <p align="center">
