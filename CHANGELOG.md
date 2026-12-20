@@ -2,6 +2,62 @@
 
 Every version, the newest first. The [README](README.md) shows what PianoToLife does today.
 
+## 11.9.0
+
+**11.9.0: scores everywhere - a score that follows you while you play, engraved scores in the MIDI view and in MAGIC VIEW made exact with the MusicXML of the piece, a video of the score playing, TEMPO and TRANSPOSE for the MIDI player; stems that work on compressed sources.**
+
+- **.MXL - a score that follows you** (new button, right of MIX): a MusicXML score (.mxl, .musicxml, .xml) in its own
+  window, in lines like a printed page, on the screen you choose (right-click the button once it is open). The bar you
+  are playing is found from the notes you play and the page moves on by itself: the line you play stays second on the
+  page and all moves up one line when you reach the next. **Bars a line** (a maximum: a line too tight to read gives its
+  last bar to the next one), **lines** on the page (fewer lines, larger staves) and **transpose**: the score rewritten in
+  another key, with its key signature - play it in that key and the page still follows you. The part shown when the file
+  has several (the piano by default; a part on one staff is drawn on one staff). A click on a bar: you are there. The
+  wheel: look elsewhere. For live playing: it needs the notes of a MIDI keyboard. Not drawn yet in this window: slurs,
+  and the ties, pedal lines and hairpins that run from one line to the next; one part at a time.
+- **SCORE VIDEO** (in the MIDI view and in MAGIC VIEW): a video of the score appearing as it is played - engraved by
+  PianoToLife, the staves fading ahead of the music, each note lighting at the instant it was played (an arpeggio note by
+  note). With the MusicXML of the piece, set on what was played; or with no score at all: written from the notes, on the
+  bars of the MIDI file, or on beats found from the notes when you played freely (a bar of 3 or of 4 found; half or double
+  tempo, or "as played": the notes at their instants, no bars). **View**: the score, the score over the falling notes and
+  the keyboard, or notes and keyboard alone. **Where**: the notes appear on the right, in the centre or on the left.
+  **Background**: white on black, or black on white (to lay the white on black one over another video, use your editor's
+  "Screen" blend mode). 1280 x 720, 1920 x 1080 or 1080 x 1920 for a phone; .mov (the sound as bounced, lossless) or .mp4
+  (AAC). The sound: your MIDI bounced through your piano with BOUNCE's own settings (MIDI view), or the recording (MAGIC
+  VIEW). **On the Mac nothing to install. On Windows SCORE VIDEO needs FFmpeg**: in PowerShell,
+  `winget install -e --id Gyan.FFmpeg`, then start PianoToLife again (it finds it by itself).
+- **The MIDI view (VIEW)**: **STAFF** now goes STAFF, **SCORE**, off - SCORE is the engraved score scrolling above the
+  falling notes (drag it with the mouse to move in the piece). **IMPROVE WITH .MXL**: the score of the piece, set on your
+  playing, instead of the one written from the notes. **TEMPO** (40 to 150 %) and **TRANSPOSE** (-12 to +12): the MIDI
+  played, shown and bounced slower, faster or in another key, the score written in that key - to work a piece. Both are
+  also in the BOUNCE window and under a right-click on PLAY ("Transpose and tempo of the MIDI player..."); they are not
+  kept when PianoToLife is closed.
+- **MAGIC VIEW - IMPROVE WITH .MXL** (piano, or piano + voice; once the first analysis is done): give the score of the
+  piece and the piano is shown as it is written, engraved, set on the recording - also for a song written once and
+  played several times (repeats, verses): the place of each bar of the recording is found in the score from the notes,
+  the repeat signs and the lyrics in time. In the ALL views the engraved piano is shown under the other staves; it
+  follows TRANSPOSE, can be dragged with the mouse, and is dropped as soon as the piece changes.
+- **MAGIC VIEW - PIANO SOLO**: a recording of a piano alone is read without separating it (click PIANO when the piece is
+  not separated).
+- **BOUNCE** asks its settings first, then the file (it used to ask the file first).
+- **STEMS on compressed sources**: when the top of a source is cut (a streaming video, a low bit rate: nothing above
+  15 - 16 kHz), the separation used to leave the drums in OTHER. The missing top is now filled before the separation
+  and taken out again after it: the drums come out as from a good source. A lossless source is not touched. The folder's
+  heads.txt says what was done (`fill:`), which model and which program made the stems.
+- **REDO STEMS**: when a piece's stems were made by an older version or another model, STEMS READY becomes REDO STEMS
+  (amber) - offered, never forced; the lyrics are kept. Right-click STEMS READY: the stems folder, REDO STEMS.
+- **XCOLOR without beating** (sampler): the two layers blended by XCOLOR now play together during the attack only, then
+  the stronger one carries the note alone - long notes no longer waver.
+- **A freeze fixed**: the window no longer waits for the hosted piano while it is busy (seen with a large hosted piano
+  after a capture followed by AUTO CAL).
+- **The MEDIA option**: it now also holds **VIEW** (the MIDI player's view) and **.MXL**, and its price goes down to
+  **19 EUR or 19 USD** (it was 29). There is no demo any more: MEDIA, VIEW and .MXL open the MEDIA window until the
+  password is entered. If you already have the password, nothing changes for you. VIEW was free until 11.8.2: it is now
+  part of the option, with everything added to it in this version.
+
+**Credits (11.9.0)**: the scores are drawn with the Bravura music font (Steinberg Media Technologies GmbH, SIL Open Font
+License 1.1), unmodified; its licence: [Bravura-OFL.txt](https://github.com/owfrappier/PianoToLife/blob/main/Bravura-OFL.txt).
+
 ## 11.8.2
 
 **11.8.2: stems about twice as fast on the Mac; MAGIC VIEW reads strings and bass lines far better, shows its progress and writes cleaner scores.**

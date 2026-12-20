@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.8.2 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.9.0 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -1106,11 +1106,13 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
   - **Internet** (11.2.0): PianoToLife goes on the Internet only when you ask — to download the Whisper model once, and
     when EDIT looks for lyrics on LRCLIB (only the artist, the title and the length are sent). Nothing else, nothing
     about you.
-  - MEDIA is an **option (29 EUR or 29 USD minimum, one payment, no subscription)**: at the first click a window shows what it does and the PayPal
-    link; write "Media" in the PayPal message and you receive the password by e-mail. **Buy Me a Coffee** works too (11.4.3,
-    buymeacoffee.com/olivierfra7): then send a copy of the payment to pianotolife@outlook.com. Once entered, it is remembered on
-    this computer. **TRY** (11.0.1): everything for **3 minutes of playing** each time you start PianoToLife (the time
-    left shows in the player's title); a BOUNCE with the media needs the password.
+  - MEDIA is an **option (19 EUR or 19 USD minimum, one payment, no subscription; 29 until 11.8.2)**. Since 11.9.0 it
+    holds the MEDIA player, **VIEW** (the MIDI player's view) and **.MXL** (the score reader): each of these three
+    buttons opens a window that shows what the option does and the PayPal link, until the password is entered. Write
+    "Media" in the PayPal message and you receive the password by e-mail. **Buy Me a Coffee** works too
+    (buymeacoffee.com/olivierfra7): then send a copy of the payment to pianotolife@outlook.com. Once entered, the
+    password is remembered on this computer. There is no demo any more (until 11.8.2: TRY, 3 minutes of playing a
+    session, and VIEW was free).
   - **MIDI loop** (11.0.0): LOOP in the LOAD MIDI menu now also repeats a single MIDI file.
 - **Compact view**: fold the interface into a small bar while you play (11.2.1: without tooltips). Since 10.4.2 it also has what serves while
   playing: the MIDI player and METRO (standalone), the chord you play, a lit and clickable keyboard, TRUE PEAK and LUFS,
@@ -1136,6 +1138,75 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
 - **Accessibility**: the interface works with screen readers (Narrator / NVDA, VoiceOver) and from the keyboard.
 
 ---
+
+### Scores: .MXL, SCORE VIDEO, IMPROVE WITH .MXL, TEMPO and TRANSPOSE (11.9.0)
+
+All of this is part of the MEDIA option (see MEDIA above).
+
+- **.MXL** (main window, right of MIX): a MusicXML score (.mxl, .musicxml, .xml) in its own window, for live playing.
+  - **OPEN .MXL...**: the score. It is remembered for the next time.
+  - The score is laid out in lines, like a printed page. **- / + bars a line**: a maximum (a line too tight to read
+    gives its last bar to the next one). **- / + lines**: the lines on the page; fewer lines, larger staves.
+  - **Following**: play, and the bar you are in is found from your notes and highlighted. The line you play stays second
+    on the page (first when the page shows one or two lines); all moves up one line when you reach the next. You do not
+    need to play in time, and one hand alone is usually enough. After a stop of a second or two you can start again anywhere.
+  - **A click on a bar**: you are there (when the reader lost you, or to work a passage). **The wheel**: look elsewhere in
+    the piece; the next bar you play brings the page back.
+  - **- / + transpose** (-12 to +12): the score rewritten in another key, with its key signature and accidentals. Play
+    it in that key: the page follows you. Not kept when PianoToLife is closed.
+  - **The part**: when the file has several (a voice and a piano...), a list chooses the one shown; the piano (the part
+    on two staves) by default. A part on one staff is drawn on one staff.
+  - **Another screen**: right-click .MXL while the window is open - this screen, or screen 1, 2, 3...
+  - It needs the notes of a MIDI keyboard (it does not listen to an acoustic piano).
+  - Not drawn yet in this window: slurs, and the ties, pedal lines and hairpins that run from one line to the next;
+    chord symbols; one part at a time.
+- **SCORE VIDEO** (second line of the MIDI view and of MAGIC VIEW): a video of the score appearing as it is played.
+  - In the **MIDI view**: one window - **SCORE (MusicXML)...** or **NONE**, the picture, the view, the sound's settings
+    (those of BOUNCE) - then **Export...** asks the file. The sound is your MIDI bounced through your piano.
+  - In **MAGIC VIEW**: the score is the one given to IMPROVE WITH .MXL; the sound is the recording as it is.
+  - **Without a score** (MIDI view): the score is written from the notes - on the bars of the MIDI file when it has
+    some; if not (a take played freely), on beats found from the notes, at the tempo found, half or double, with a bar
+    of 3 or 4 found (or chosen); or **as played**: the notes at their instants, without bars or values.
+  - **View**: the score; the score over the falling notes and the keyboard; the falling notes and the keyboard alone.
+    **Where**: the notes appear on the right (more of what was played in view), in the centre, or on the left.
+    **Background**: white on black, or black on white. To lay the score over another video, keep white on black and use
+    the "Screen" blend mode of your video editor.
+  - **Picture**: 1280 x 720, 1920 x 1080, or 1080 x 1920 for a phone. **File**: .mov (the sound as bounced, lossless)
+    or .mp4 (AAC 256 kb/s).
+  - **Mac**: nothing to install. **Windows: FFmpeg is needed** - in PowerShell, `winget install -e --id Gyan.FFmpeg`,
+    then start PianoToLife again; it finds FFmpeg by itself (or choose it in MEDIA > LOAD > FFmpeg...). Without FFmpeg
+    no video is written.
+- **The MIDI view (VIEW)**:
+  - **STAFF** goes STAFF, **SCORE**, off. SCORE: the engraved score above the falling notes, scrolling with the piece;
+    drag it with the mouse to move in the piece. Without a score it is written from the notes, as for SCORE VIDEO.
+  - **IMPROVE WITH .MXL**: the score of the piece (MusicXML), set on what you played. It is refused when fewer than
+    40 % of your notes are found in it (another piece, another arrangement).
+  - **TEMPO** (40 to 150 %, double-click: 100 %) and **TRANSPOSE** (-12 to +12, double-click: 0): the MIDI played and
+    shown slower, faster, or in another key; the score is written in that key. A BOUNCE follows them; a MIDI linked to
+    a recording keeps the file's tempo. They are also in the **BOUNCE** window and under a **right-click on PLAY**
+    ("Transpose and tempo of the MIDI player..."). Not kept when PianoToLife is closed.
+- **MAGIC VIEW (the media player)**:
+  - **IMPROVE WITH .MXL** (piano, or piano + voice; shown once the first analysis is done): the score of the piece. The
+    piano is then drawn as it is written, engraved on paper, set on the recording. A song written once and played
+    several times (repeats, verses) is followed too: the place of each bar of the recording is found in the score from
+    the notes, the repeat signs and the lyrics in time; where nothing is sure the bar stays empty. In the **ALL** views
+    the engraved piano is shown under the other staves. It follows TRANSPOSE, can be dragged with the mouse, and is
+    dropped as soon as the piece changes. The arrangement of a songbook often differs from the record: the harmony and
+    the form are the score's, not every note.
+  - **PIANO SOLO**: click PIANO when the piece is not separated - a recording of a piano alone is read as it is.
+- **BOUNCE**: its settings first (format, resolution, rate, speed, level, transpose, tempo), then the file.
+
+### Also new in 11.9.0
+
+- **STEMS on compressed sources**: when the top of a source is cut (a streaming video, a low bit rate), the missing top
+  is filled before the separation and taken out after it ("Preparing the piece..."): the drums are separated as from a
+  good source. A lossless source is not touched. heads.txt in the stems folder says it (`fill: 15569 Hz` or
+  `fill: none`), with the model, the program and the version that made the stems.
+- **REDO STEMS**: stems made by an older version or another model - STEMS READY becomes REDO STEMS (amber), with a grey
+  line that explains. Offered, never forced; the lyrics are kept. Right-click STEMS READY: the stems folder (with KEEP
+  STEMS), REDO STEMS...
+- **XCOLOR** (sampler): the two layers play together during the attack only (half a second), then the stronger one
+  carries the note alone: long notes no longer waver.
 
 ### The Mac's menu bar (11.7.6)
 
