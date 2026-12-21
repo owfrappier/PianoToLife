@@ -2,6 +2,34 @@
 
 Every version, the newest first. The [README](README.md) shows what PianoToLife does today.
 
+## 11.9.1
+
+**11.9.1: the score video in many presentations, from the most classic to the most artistic; a preview of the video in the MIDI view; a velocity offset for the MIDI player; whole scores in view.**
+
+- **SCORE VIDEO - many presentations, from the most classic to the most artistic**: the score scrolling in white on
+  black with each note lighting as it is played, the same on paper, over the falling notes and the keyboard... and now:
+  - **View > The page**: 2, 3 or 4 bars of the score, still, as on a printed page; a vertical line goes through them at
+    the pianist's own pace (rubato included). When the line reaches the middle of the picture, the first bar leaves and
+    the next one comes in - so there is always music to read ahead of the line. Alone, or **over the falling notes and
+    the keyboard** (on a phone picture, 1080 x 1920, the notes take all the room under the line of score). It needs a
+    score with bars: the MusicXML of the piece, or the one written from the notes (not "as played").
+  - **Where > 2, 3 or 4 bars already played stay on the left** of the scrolling score. When these bars would not fit in
+    the width (a phone picture, a piece with long bars), the score is drawn smaller.
+- **A preview of the video in the MIDI view**: SCORE (the STAFF button) now shows the presentation chosen for the video -
+  its view, where the notes appear, its background. In the SCORE VIDEO window, View, Where, Background and Page act at
+  once on the view behind the window, and a new **PREVIEW** button, beside Export, keeps your choices and shows them
+  without writing a file. (The view keeps its own falling notes: of "the page over the falling notes" it shows the page.)
+- **VEL +/- - a velocity offset for the MIDI player** (MIDI view, after TRANSPOSE; -40 to +40, double-click: 0): added to
+  the velocity of every note the player sends - a take recorded too soft or too loud on another keyboard plays at the
+  right level on your piano. The file is not changed and the keyboard you play is not touched. The VELOCITY colours, a
+  BOUNCE and the sound of SCORE VIDEO follow it. Also in the BOUNCE window and under a right-click on PLAY ("Transpose,
+  tempo and velocity of the MIDI player..."); not kept when PianoToLife is closed.
+- **The whole score in view**: in a piece that goes very low or very high (many ledger lines under the bass staff), the
+  lowest notes were cut in SCORE VIDEO over the falling notes, in the MIDI view's SCORE and in the engraved piano of
+  MAGIC VIEW. The score now takes more of the picture first, then is drawn a little smaller: nothing is cut.
+- The licence of the Bravura music font (SIL Open Font License 1.1) is now also in the third-party licences file
+  installed with PianoToLife.
+
 ## 11.9.0
 
 **11.9.0: scores everywhere - a score that follows you while you play, engraved scores in the MIDI view and in MAGIC VIEW made exact with the MusicXML of the piece, a video of the score playing, TEMPO and TRANSPOSE for the MIDI player; stems that work on compressed sources.**

@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.9.0 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.9.1 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -1167,8 +1167,19 @@ All of this is part of the MEDIA option (see MEDIA above).
   - **Without a score** (MIDI view): the score is written from the notes - on the bars of the MIDI file when it has
     some; if not (a take played freely), on beats found from the notes, at the tempo found, half or double, with a bar
     of 3 or 4 found (or chosen); or **as played**: the notes at their instants, without bars or values.
-  - **View**: the score; the score over the falling notes and the keyboard; the falling notes and the keyboard alone.
-    **Where**: the notes appear on the right (more of what was played in view), in the centre, or on the left.
+  - **View**: the score; the score over the falling notes and the keyboard; the falling notes and the keyboard alone;
+    **the page** (11.9.1), alone or over the falling notes and the keyboard. Many presentations, from the most classic
+    to the most artistic.
+  - **The page** (11.9.1): 2, 3 or 4 bars of the score (the **Page** list), still, as on a printed page; a vertical line
+    goes through them at the pianist's own pace. When the line reaches the middle of the picture (with 2 bars: the end
+    of the first; with 3: the middle of the second; with 4: the end of the second), the first bar leaves and the next
+    one comes in. Over the falling notes and the keyboard, a phone picture gives the notes all the room under the line
+    of score. The page needs a score with bars (the MusicXML, or the one written from the notes): with "as played" the
+    video stays the scrolling score. Slurs are not drawn in the page; ties, pedal lines and hairpins that run past the
+    last bar shown are cut.
+  - **Where** (the scrolling score): the notes appear on the right (more of what was played in view), in the centre, or
+    on the left; or (11.9.1) **2, 3 or 4 bars already played stay on the left** - the score is then drawn smaller when
+    these bars would not fit in the width (a phone picture, long bars).
     **Background**: white on black, or black on white. To lay the score over another video, keep white on black and use
     the "Screen" blend mode of your video editor.
   - **Picture**: 1280 x 720, 1920 x 1080, or 1080 x 1920 for a phone. **File**: .mov (the sound as bounced, lossless)
@@ -1176,15 +1187,24 @@ All of this is part of the MEDIA option (see MEDIA above).
   - **Mac**: nothing to install. **Windows: FFmpeg is needed** - in PowerShell, `winget install -e --id Gyan.FFmpeg`,
     then start PianoToLife again; it finds FFmpeg by itself (or choose it in MEDIA > LOAD > FFmpeg...). Without FFmpeg
     no video is written.
+  - **PREVIEW** (11.9.1, MIDI view): in the SCORE VIDEO window, View, Where, Background and Page act at once on the
+    view's SCORE behind the window (they are kept even after Cancel); **PREVIEW**, beside Export, keeps all your
+    choices, closes the window and shows them in the view, without writing a file.
 - **The MIDI view (VIEW)**:
   - **STAFF** goes STAFF, **SCORE**, off. SCORE: the engraved score above the falling notes, scrolling with the piece;
     drag it with the mouse to move in the piece. Without a score it is written from the notes, as for SCORE VIDEO.
+    Since 11.9.1 it shows the presentation chosen for the video (view, where, background, the page and its bars); the
+    view keeps its own falling notes.
   - **IMPROVE WITH .MXL**: the score of the piece (MusicXML), set on what you played. It is refused when fewer than
     40 % of your notes are found in it (another piece, another arrangement).
   - **TEMPO** (40 to 150 %, double-click: 100 %) and **TRANSPOSE** (-12 to +12, double-click: 0): the MIDI played and
     shown slower, faster, or in another key; the score is written in that key. A BOUNCE follows them; a MIDI linked to
     a recording keeps the file's tempo. They are also in the **BOUNCE** window and under a **right-click on PLAY**
-    ("Transpose and tempo of the MIDI player..."). Not kept when PianoToLife is closed.
+    ("Transpose, tempo and velocity of the MIDI player..."). Not kept when PianoToLife is closed.
+  - **VEL +/-** (11.9.1; -40 to +40, double-click: 0): a velocity offset, added to every note the MIDI player sends
+    (never under 1 nor over 127). For a take recorded too soft or too loud on another keyboard. The file is not
+    changed; the keyboard you play is not touched. The VELOCITY colours, a BOUNCE and the sound of SCORE VIDEO follow
+    it. Also in the BOUNCE window (steps of 5) and under the right-click on PLAY; not kept when PianoToLife is closed.
 - **MAGIC VIEW (the media player)**:
   - **IMPROVE WITH .MXL** (piano, or piano + voice; shown once the first analysis is done): the score of the piece. The
     piano is then drawn as it is written, engraved on paper, set on the recording. A song written once and played
@@ -1194,7 +1214,7 @@ All of this is part of the MEDIA option (see MEDIA above).
     dropped as soon as the piece changes. The arrangement of a songbook often differs from the record: the harmony and
     the form are the score's, not every note.
   - **PIANO SOLO**: click PIANO when the piece is not separated - a recording of a piano alone is read as it is.
-- **BOUNCE**: its settings first (format, resolution, rate, speed, level, transpose, tempo), then the file.
+- **BOUNCE**: its settings first (format, resolution, rate, speed, level, transpose, tempo, velocity), then the file.
 
 ### Also new in 11.9.0
 

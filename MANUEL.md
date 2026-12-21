@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.9.0 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.9.1 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -1276,7 +1276,19 @@ Tout ceci fait partie de l'option MEDIA (voir MEDIA plus haut).
     ou à son double, avec une mesure à 3 ou 4 temps trouvée (ou choisie) ; ou **as played** : les notes à leur instant,
     sans mesures ni valeurs.
   - **View** : la partition ; la partition au-dessus des notes qui descendent et du clavier ; les notes et le clavier
-    seuls. **Where** : les notes apparaissent à droite (on voit plus de ce qui a été joué), au centre ou à gauche.
+    seuls ; **la page** (11.9.1), seule ou au-dessus des notes qui descendent et du clavier. De nombreuses
+    présentations, de la plus classique à la plus artistique.
+  - **La page** (11.9.1, « The page ») : 2, 3 ou 4 mesures de la partition (liste **Page**), immobiles, comme sur une
+    page imprimée ; un trait vertical les parcourt au rythme même du pianiste. Quand le trait arrive au milieu de
+    l'image (avec 2 mesures : la fin de la première ; avec 3 : le milieu de la deuxième ; avec 4 : la fin de la
+    deuxième), la première mesure sort et la suivante entre. Au-dessus des notes qui descendent et du clavier, une
+    image de téléphone laisse aux notes toute la place sous la ligne de partition. La page demande une partition avec
+    des mesures (le MusicXML, ou celle écrite d'après les notes) : avec « as played », la vidéo reste la partition qui
+    défile. Les liaisons de phrasé ne sont pas dessinées dans la page ; les tenues, pédales et soufflets qui dépassent
+    la dernière mesure montrée sont coupés.
+  - **Where** (la partition qui défile) : les notes apparaissent à droite (on voit plus de ce qui a été joué), au
+    centre ou à gauche ; ou (11.9.1) **2, 3 ou 4 mesures déjà jouées restent à gauche** - la partition est alors
+    dessinée plus petite quand ces mesures ne tiendraient pas dans la largeur (image de téléphone, mesures longues).
     **Background** : blanc sur noir, ou noir sur blanc. Pour poser la partition sur une autre vidéo, gardez blanc sur
     noir et utilisez le mode de fusion « Écran » de votre logiciel de montage.
   - **Picture** : 1280 x 720, 1920 x 1080, ou 1080 x 1920 pour un téléphone. **Fichier** : .mov (le son du BOUNCE tel
@@ -1284,16 +1296,25 @@ Tout ceci fait partie de l'option MEDIA (voir MEDIA plus haut).
   - **Mac** : rien à installer. **Windows : il faut FFmpeg** - dans PowerShell, `winget install -e --id Gyan.FFmpeg`,
     puis relancez PianoToLife ; il trouve FFmpeg tout seul (ou choisissez-le dans MEDIA > LOAD > FFmpeg...). Sans
     FFmpeg, aucune vidéo n'est écrite.
+  - **PREVIEW** (11.9.1, VIEW MIDI) : dans la fenêtre SCORE VIDEO, View, Where, Background et Page agissent tout de
+    suite sur le SCORE du VIEW derrière la fenêtre (ils sont retenus même après Cancel) ; **PREVIEW**, à côté
+    d'Export, retient tous vos choix, ferme la fenêtre et les montre dans le VIEW, sans écrire de fichier.
 - **Le VIEW MIDI (VIEW)** :
   - **STAFF** fait STAFF, **SCORE**, éteint. SCORE : la partition gravée au-dessus des notes qui descendent, qui défile
     avec le morceau ; faites-la glisser à la souris pour vous déplacer. Sans partition, elle est écrite d'après les
-    notes, comme pour SCORE VIDEO.
+    notes, comme pour SCORE VIDEO. Depuis la 11.9.1, elle montre la présentation choisie pour la vidéo (vue, place
+    des notes, fond, la page et son nombre de mesures) ; le VIEW garde ses propres notes qui descendent.
   - **IMPROVE WITH .MXL** : la partition du morceau (MusicXML), calée sur ce que vous avez joué. Elle est refusée quand
     moins de 40 % de vos notes s'y retrouvent (un autre morceau, un autre arrangement).
   - **TEMPO** (40 à 150 %, double-clic : 100 %) et **TRANSPOSE** (-12 à +12, double-clic : 0) : le MIDI joué et montré
     plus lentement, plus vite, ou dans un autre ton ; la partition est écrite dans ce ton. Un BOUNCE les suit ; un MIDI
     lié à un enregistrement garde le tempo du fichier. Ils sont aussi dans la fenêtre du **BOUNCE** et au **clic droit
-    sur PLAY** (« Transpose and tempo of the MIDI player... »). Non retenus à la fermeture de PianoToLife.
+    sur PLAY** (« Transpose, tempo and velocity of the MIDI player... »). Non retenus à la fermeture de PianoToLife.
+  - **VEL +/-** (11.9.1 ; -40 à +40, double-clic : 0) : un décalage de vélocité, ajouté à chaque note envoyée par le
+    lecteur MIDI (jamais sous 1 ni au-dessus de 127). Pour une prise enregistrée trop doucement ou trop fort sur un
+    autre clavier. Le fichier n'est pas modifié ; le clavier que vous jouez n'est pas touché. Les couleurs VELOCITY,
+    un BOUNCE et le son de SCORE VIDEO le suivent. Aussi dans la fenêtre du BOUNCE (par pas de 5) et au clic droit sur
+    PLAY ; non retenu à la fermeture de PianoToLife.
 - **MAGIC VIEW (le lecteur média)** :
   - **IMPROVE WITH .MXL** (piano, ou piano + voix ; visible une fois la première analyse faite) : la partition du
     morceau. Le piano est alors dessiné comme il est écrit, gravé sur papier, calé sur l'enregistrement. Une chanson
@@ -1303,7 +1324,7 @@ Tout ceci fait partie de l'option MEDIA (voir MEDIA plus haut).
     Il suit TRANSPOSE, se déplace à la souris, et est oublié dès que le morceau change. L'arrangement d'un recueil
     diffère souvent du disque : l'harmonie et la forme sont celles de la partition, pas chaque note.
   - **PIANO SOLO** : cliquez PIANO quand le morceau n'est pas séparé - un enregistrement de piano seul est lu tel quel.
-- **BOUNCE** : ses réglages d'abord (format, résolution, fréquence, vitesse, niveau, transposition, tempo), puis le
+- **BOUNCE** : ses réglages d'abord (format, résolution, fréquence, vitesse, niveau, transposition, tempo, vélocité), puis le
   fichier.
 
 ### Aussi dans la 11.9.0
