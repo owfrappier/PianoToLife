@@ -1,6 +1,6 @@
 # PianoToLife Sampler — User Manual
 
-*Version 11.9.2 · [Version française](MANUEL_SAMPLER.md) · General manual: [User Manual](USER_MANUAL.md)*
+*Version 11.9.3 · [Version française](MANUEL_SAMPLER.md) · General manual: [User Manual](USER_MANUAL.md)*
 
 PianoToLife's built-in sampler plays **your own piano samples** with all of PianoToLife's engines on top of
 them. This manual explains how to turn a folder of samples into a playable piano, what every button does, and
@@ -159,7 +159,7 @@ settings), while you go on editing the one shown. Off by default.
 | **HARD TIMBRE** + COLOR | A note played above its layer's velocity gets brighter, like a harder strike on the reference piano (measured on every key, up to +18 dB): with few layers, the velocities in between sound like real strikes. For a top layer that is not really fff, or a set with few layers | Off, 0 % |
 | **MEDIUM TIMBRE** + COLOR (10.6.3) | The colour of the middle velocities (about v48–84, mp to mf), between SOFT and HARD, as the reference piano's voicing (measured). Higher = brighter, lower = darker; 0 % = as measured. The level does not change | On, 0 % |
 | **HAMMER** (10.6.3) | The hardness of the hammers, for the whole piano and every velocity, as the reference piano's hammer hardness (measured). Lower: a piano you find too bright becomes softer, as if a technician had voiced (needled) its hammers — around −20 % a more romantic character, warmer forte; towards −100 % a very felted sound, close to an una corda. Higher: harder hammers, the soft notes get brighter. Timbre only, the level does not change. Set by hand (AUTO COLOR leaves it alone) | 0 % |
-| **XCOLOR** (10.6.3) — Real layers transition enhancer | At each boundary between two layers, both play over this many velocities, the lower one fading out as the upper one fades in: you go from one real strike to the next gradually. Never more than two layers at once: the width is limited by the layers on each side, so a piano with many layers (50 or more) gets almost nothing of it, which is normal. Most useful up to about ten layers; it also softens a layer that sounds a little different from its neighbours (without replacing it). **16 is a good start**, then run **ALIGN ATTACKS**: with XCOLOR on it also puts each layer in phase with the one below, so they blend without a hollow, "comb" sound | Off |
+| **XCOLOR** (10.6.3) — Real layers transition enhancer | At each boundary between two layers, both play over this many velocities, the lower one fading out as the upper one fades in: you go from one real strike to the next gradually. Never more than two layers at once: the width is limited by the layers on each side, so a piano with many layers (50 or more) gets almost nothing of it, which is normal. Most useful up to about ten layers; it also softens a layer that sounds a little different from its neighbours (without replacing it). **16 is a good start**, **with ALIGN ATTACKS**: XCOLOR plays two layers together, they must be in phase or they hollow each other out (a flanger sound). **11.9.3**: when it is not done yet, PianoToLife proposes ALIGN ATTACKS as you turn XCOLOR up (LATER: XCOLOR plays anyway, and the ALIGN ATTACKS button stays orange) | Off |
 | **FADE IN** | Every sample starts with a 1 ms fade: a start cut inside the sound never clicks | Off |
 | **FLAC** | At the next SAVE SAMPLES, the samples are stored compressed without any loss (identical to the bit, often 3 to 6 times smaller). Off = WAV as they are | Off |
 
@@ -204,6 +204,10 @@ a selection before working on every key.
 2. **ALIGN ATTACKS** — finds the strike in every sample and makes every layer and every microphone start 3 ms before
    it: no flam when the dynamics change, microphones in phase. The files are not changed. Before AUTO DYN, so that it
    listens to well-aligned strikes.
+   **11.9.3 — the layers of a key in phase**: ALIGN ATTACKS now always puts each layer in phase with the one below it (before, only
+   with XCOLOR on), and finds it far more often. Two layers too unlike to be compared (another recording) stay set on their
+   strikes. A piano already aligned does not change: to have it, click ALIGN ATTACKS twice (the original attacks, then the new
+   alignment).
    **11.4.1 — several microphones: asked.** **EACH ON ITS OWN** (default, as before): each microphone on its own
    strike. **TOGETHER**: the strike measured on one microphone - choose it in the list, **the closest to the piano is
    advised** (its strike is the clearest) - and every microphone of the layer moved by the same amount, so the timing
@@ -586,7 +590,8 @@ In SAMPLER mode, PianoToLife's engines play on your samples:
   adds in the same room (Room **Auto**) — see the [User Manual](USER_MANUAL.md).
 - **Release**: PianoToLife's dampers; with a keyboard that sends release velocity, a slow release lands the damper
   later (see Keyboard Note-Off Floor and Curve in the KEYBOARD section).
-- **Repeated notes**: a new strike does not cut the previous one; it goes on, a little lower (Per key in MIX).
+- **Repeated notes**: a new strike does not cut the previous one (Per key in MIX). **11.9.3**: a softer strike leaves it ringing, a little
+  lower; one as loud or louder lowers it much more, so that the two no longer hollow each other out (a flanger sound).
 - **Real piano repetition (REP)**, below CAL: instead of the round robins of the old sample libraries (several
   recordings of each note, played in turn), every strike gets the small differences of a real piano — level,
   brightness, decay, attack, a tiny detune in the bass, and the build-up of a key struck again while it sounds — as

@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.9.2 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.9.3 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -1310,12 +1310,18 @@ Tout ceci fait partie de l'option MEDIA (voir MEDIA plus haut).
     suite sur le SCORE du VIEW derrière la fenêtre (ils sont retenus même après Cancel) ; **PREVIEW**, à côté
     d'Export, retient tous vos choix, ferme la fenêtre et les montre dans le VIEW, sans écrire de fichier.
 - **Le VIEW MIDI (VIEW)** :
+  - **8va et 8vb** (11.9.3), sur les portées et dans la partition écrite d'après les notes : une note seule, ou un accord hors de
+    la portée, à 3 lignes supplémentaires ou plus, est écrit une octave plus près. Un accord qui a au moins deux notes dans la
+    portée est écrit normalement. Dans la partition écrite d'après les notes, une main qui reste loin du côté de l'autre change
+    de clé. Un .MXL garde sa propre écriture.
   - **STAFF** fait STAFF, **SCORE**, éteint. SCORE : la partition gravée au-dessus des notes qui descendent, qui défile
     avec le morceau ; faites-la glisser à la souris pour vous déplacer. Sans partition, elle est écrite d'après les
     notes, comme pour SCORE VIDEO. Depuis la 11.9.1, elle montre la présentation choisie pour la vidéo (vue, place
     des notes, fond, la page et son nombre de mesures) ; le VIEW garde ses propres notes qui descendent.
   - **IMPROVE WITH .MXL** : la partition du morceau (MusicXML), calée sur ce que vous avez joué. Elle est refusée quand
     moins de 40 % de vos notes s'y retrouvent (un autre morceau, un autre arrangement).
+    Un clic droit sur le bouton ouvre toujours son menu : une autre partition, ou le retour à la partition écrite d'après les
+    notes (11.9.3).
   - **TEMPO** (40 à 150 %, double-clic : 100 %) et **TRANSPOSE** (-12 à +12, double-clic : 0) : le MIDI joué et montré
     plus lentement, plus vite, ou dans un autre ton ; la partition est écrite dans ce ton. Un BOUNCE les suit ; un MIDI
     lié à un enregistrement garde le tempo du fichier. Ils sont aussi dans la fenêtre du **BOUNCE** et au **clic droit
@@ -1435,6 +1441,10 @@ Si vous entendez des craquements : augmentez la taille du buffer, activez **Enab
 votre DAW, sa version et votre processeur. En mode SAMPLER, voir aussi les réglages de streaming dans MIX
 ([Manuel du sampler](MANUEL_SAMPLER.md#8-la-fenêtre-mix--micros-et-streaming)).
 REP et SOFT / HARD TIMBRE ajoutent quelques filtres par voix en mode SAMPLER : un petit coût (quelques %).
+
+**Standalone, la taille du buffer** (11.9.3) : elle est gardée pour chaque carte son. Une carte utilisée pour la première fois
+démarre à 256 échantillons (512 à 88,2 / 96 kHz), ou à la taille la plus proche qu'elle propose ; changez-la dans Options >
+Audio settings, PianoToLife la retrouve chaque fois que cette carte revient.
 
 ---
 

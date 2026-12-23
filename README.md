@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img src="screenshots/Screenshot-A.png?v=1192" alt="PianoToLife 11.9.2: the main window (SAMPLER mode, a sampled Steinway B; the MIDI player's line; the .MXL button right of MIX)" width="900">
+  <img src="screenshots/Screenshot-A.png?v=1193" alt="PianoToLife 11.9.3: the main window (SAMPLER mode, a sampled Steinway B; the MIDI player's line; the .MXL button right of MIX)" width="900">
 </p>
 
 <p align="center">
@@ -153,7 +153,32 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
 
 ---
 
-## 🎄 What's new in 11.9.2
+## 🎄 What's new in 11.9.3
+
+**11.9.3 - recommended update, important fixes: the standalone no longer falls to a tiny audio buffer when the audio interface changes; in the SAMPLER, a repeated note no longer sounds hollow and the layers of a key are really in phase; scores without piles of ledger lines.**
+
+- **Standalone - the audio buffer** (fix): going from one audio interface to another could set the buffer to the smallest size
+  the new one offers (16 samples), with crackles. Each interface now **keeps its own size**; one never seen before starts at
+  256 samples (512 at 88.2 / 96 kHz), or the nearest it offers. A size you choose yourself is always kept, even a very small one.
+- **SAMPLER - repeated notes** (fix): a key struck again while its previous strike was still sounding could sound hollow, like a
+  flanger, above all when the layers of the piano are close to each other. The earlier strike is now lowered according to the
+  new one: a lot under a strike as loud or louder, as before under a softer one. With the pedal and without it.
+- **SAMPLER - ALIGN ATTACKS** (fix): the layers of one key are now always put **in phase** with each other (before, only with
+  XCOLOR on, and not always). On a piano of 88 keys and 8 layers, 12 pairs of neighbouring layers out of 616 stay badly set,
+  instead of 229. **Your sets sound as before until you align them again**: click ALIGN ATTACKS twice (the original attacks,
+  then the new alignment), then save.
+- **SAMPLER - XCOLOR** plays two layers together, that must be in phase: when they are not, PianoToLife now proposes ALIGN
+  ATTACKS as you turn XCOLOR up, and the ALIGN ATTACKS button stays orange until it is done.
+- **Scores without piles of ledger lines**, after a user's remark:
+  - the score written from a MIDI file or a take now has its **8va and 8vb**, and a change of clef when a hand stays far on the
+    other one's side;
+  - 8va and 8vb on every staff of the MIDI view and of MAGIC VIEW, less systematic than before: a chord with two notes or more
+    in the staff is written normally, and the sign keeps to its passage;
+  - in the page and in the .MXL reader, an 8va that goes past the end of a line is written again on the next one;
+  - a score you load (.MXL) keeps its publisher's writing.
+- **IMPROVE WITH .MXL** (fix): a wrong file no longer blocks the button; a right-click always opens its menu (back to the notes).
+
+### Also in 11.9.2
 
 **11.9.2: the scrolling score keeps its clefs, key and time signature in view; the lyrics under the voice in MAGIC VIEW; a window that tells by how much to lower a hosted piano that is too loud; a better layer detector.**
 

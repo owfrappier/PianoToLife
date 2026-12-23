@@ -1,6 +1,6 @@
 # Sampler de PianoToLife — Manuel d'utilisation
 
-*Version 11.9.2 · [English version](SAMPLER_MANUAL.md) · Manuel général : [Manuel d'utilisation](MANUEL.md)*
+*Version 11.9.3 · [English version](SAMPLER_MANUAL.md) · Manuel général : [Manuel d'utilisation](MANUEL.md)*
 
 Le sampler intégré de PianoToLife joue **vos propres échantillons de piano**, avec tous les moteurs de PianoToLife
 par-dessus. Ce manuel explique comment transformer un dossier d'échantillons en piano jouable, ce que fait chaque
@@ -168,7 +168,7 @@ des micros. **MIX** (11.4.0, à droite de MIC 5) : tous les micros entendus ense
 | **HARD TIMBRE** + COLOR | Une note jouée au-dessus de la vélocité de sa couche devient plus brillante, comme une frappe plus dure sur le piano de référence (mesuré sur chaque touche, jusqu'à +18 dB) : avec peu de couches, les vélocités intermédiaires sonnent comme de vraies frappes. Pour une couche du haut qui n'est pas vraiment fff, ou un set avec peu de couches | Désactivé, 0 % |
 | **MEDIUM TIMBRE** + COLOR (10.6.3) | La couleur des vélocités du milieu (environ v48–84, mp à mf), entre SOFT et HARD, comme le voicing du piano de référence (mesuré). Plus haut = plus brillant, plus bas = plus sombre ; 0 % = tel que mesuré. Le niveau ne change pas | Activé, 0 % |
 | **HAMMER** (10.6.3) | La dureté des marteaux, pour tout le piano et toutes les vélocités, comme la dureté des marteaux du piano de référence (mesurée). Plus bas : un piano que vous trouvez trop brillant devient plus doux, comme si un technicien avait piqué ses marteaux — autour de −20 %, un caractère plus romantique, des forte plus chauds ; vers −100 %, un son très feutré, proche d'une una corda. Plus haut : des marteaux durcis, les nuances douces deviennent plus brillantes. Le timbre seulement, le niveau ne change pas. Réglé à la main (AUTO COLOR n'y touche pas) | 0 % |
-| **XCOLOR** (10.6.3) — Real layers transition enhancer | À chaque frontière entre deux couches, les deux jouent sur ce nombre de vélocités, celle du dessous s'effaçant pendant que celle du dessus arrive : on passe d'une vraie frappe à l'autre progressivement. Jamais plus de deux couches à la fois : la largeur est limitée par les couches de part et d'autre, donc un piano à beaucoup de couches (50 ou plus) n'en reçoit presque rien, ce qui est normal. Surtout utile jusqu'à une dizaine de couches ; adoucit aussi une couche un peu différente de ses voisines (sans la remplacer). **16 est un bon point de départ**, puis lancez **ALIGN ATTACKS** : avec XCOLOR actif, il met aussi chaque couche en phase avec celle du dessous, pour qu'elles se mélangent sans son creux « en peigne » | Désactivé |
+| **XCOLOR** (10.6.3) — Real layers transition enhancer | À chaque frontière entre deux couches, les deux jouent sur ce nombre de vélocités, celle du dessous s'effaçant pendant que celle du dessus arrive : on passe d'une vraie frappe à l'autre progressivement. Jamais plus de deux couches à la fois : la largeur est limitée par les couches de part et d'autre, donc un piano à beaucoup de couches (50 ou plus) n'en reçoit presque rien, ce qui est normal. Surtout utile jusqu'à une dizaine de couches ; adoucit aussi une couche un peu différente de ses voisines (sans la remplacer). **16 est un bon point de départ**, **avec ALIGN ATTACKS** : XCOLOR fait jouer deux couches ensemble, elles doivent être en phase, sinon elles se creusent l'une l'autre (un son de flanger). **11.9.3** : si ce n'est pas encore fait, PianoToLife propose de lancer ALIGN ATTACKS quand vous montez XCOLOR (LATER : XCOLOR joue quand même, et le bouton ALIGN ATTACKS reste orange) | Désactivé |
 | **FADE IN** | Chaque échantillon commence par un fondu de 1 ms : un début coupé dans le son ne claque jamais | Désactivé |
 | **FLAC** | Au prochain SAVE SAMPLES, les échantillons sont stockés compressés sans aucune perte (identiques au bit près, souvent 3 à 6 fois plus petits). Désactivé = WAV tels quels | Désactivé |
 
@@ -213,6 +213,10 @@ partie vide de la grille pour vider la sélection avant de travailler sur toutes
 2. **ALIGN ATTACKS** — trouve la frappe dans chaque échantillon et fait démarrer chaque couche et chaque micro 3 ms
    avant : plus de flottement quand la nuance change, des micros en phase. Les fichiers ne sont pas modifiés. Avant
    AUTO DYN, pour qu'il écoute des frappes bien alignées.
+   **11.9.3 — les couches d'une même touche en phase** : ALIGN ATTACKS met maintenant toujours chaque couche en phase avec celle
+   du dessous (avant, seulement si XCOLOR était actif), et la trouve bien plus souvent. Deux couches trop différentes pour être
+   comparées (un autre enregistrement) restent calées sur leur frappe. Un piano déjà aligné ne change pas : pour en profiter,
+   deux clics sur ALIGN ATTACKS (les attaques d'origine, puis le nouvel alignement).
    **11.4.1 — plusieurs micros : la question est posée.** **EACH ON ITS OWN** (par défaut, comme avant) : chaque micro
    sur sa propre frappe. **TOGETHER** : la frappe mesurée sur un seul micro - choisissez-le dans la liste, **le plus
    proche du piano est conseillé** (sa frappe est la plus nette) - et tous les micros de la couche déplacés d'autant :
@@ -623,8 +627,9 @@ En mode SAMPLER, les moteurs de PianoToLife jouent sur vos échantillons :
   PianoToLife ajoute dans la même salle (Room **Auto**) — voir le [Manuel d'utilisation](MANUEL.md).
 - **Relâchement** : les étouffoirs de PianoToLife ; avec un clavier qui envoie une vélocité de relâchement, un
   relâchement lent pose l'étouffoir plus tard (voir Keyboard Note-Off Floor et Curve dans la partie KEYBOARD).
-- **Notes répétées** : une nouvelle frappe ne coupe pas la précédente ; celle-ci continue un peu plus bas (Per key
-  dans MIX).
+- **Notes répétées** : une nouvelle frappe ne coupe pas la précédente (Per key dans MIX). **11.9.3** : une frappe plus douce la laisse
+  sonner, un peu plus bas ; une frappe aussi forte ou plus forte la baisse beaucoup plus, pour que les deux ne se creusent plus l'une
+  l'autre (un son de flanger).
 - **Répétition de piano réel (REP)**, sous CAL : au lieu des round robins des anciennes banques d'échantillons
   (plusieurs enregistrements de chaque note, joués à tour de rôle), chaque frappe reçoit les petites différences d'un
   vrai piano — niveau, brillance, extinction, attaque, un très léger désaccord dans le grave, et la montée d'une

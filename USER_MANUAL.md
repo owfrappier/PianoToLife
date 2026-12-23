@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.9.2 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.9.3 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -1201,12 +1201,16 @@ All of this is part of the MEDIA option (see MEDIA above).
     view's SCORE behind the window (they are kept even after Cancel); **PREVIEW**, beside Export, keeps all your
     choices, closes the window and shows them in the view, without writing a file.
 - **The MIDI view (VIEW)**:
+  - **8va and 8vb** (11.9.3), on the staves and in the score written from the notes: a note alone, or a chord outside the staff,
+    3 ledger lines away or more, is written an octave nearer. A chord with two notes or more in the staff is written normally. In
+    the score written from the notes, a hand that stays far on the other one's side changes clef. A .MXL keeps its own writing.
   - **STAFF** goes STAFF, **SCORE**, off. SCORE: the engraved score above the falling notes, scrolling with the piece;
     drag it with the mouse to move in the piece. Without a score it is written from the notes, as for SCORE VIDEO.
     Since 11.9.1 it shows the presentation chosen for the video (view, where, background, the page and its bars); the
     view keeps its own falling notes.
   - **IMPROVE WITH .MXL**: the score of the piece (MusicXML), set on what you played. It is refused when fewer than
     40 % of your notes are found in it (another piece, another arrangement).
+    A right-click on the button always opens its menu: another score, or back to the score written from the notes (11.9.3).
   - **TEMPO** (40 to 150 %, double-click: 100 %) and **TRANSPOSE** (-12 to +12, double-click: 0): the MIDI played and
     shown slower, faster, or in another key; the score is written in that key. A BOUNCE follows them; a MIDI linked to
     a recording keeps the file's tempo. They are also in the **BOUNCE** window and under a **right-click on PLAY**
@@ -1315,6 +1319,10 @@ raise the buffer size, turn on **Enable Multicore Processing**, then lower **Max
 freezes (Windows), untick **Enable Multicore Processing** and please tell me your DAW, its version and your CPU. In SAMPLER
 mode, see also the streaming settings in MIX ([Sampler Manual](SAMPLER_MANUAL.md#8-the-mix-window-microphones-and-streaming)).
 REP and SOFT / HARD TIMBRE add a few filters per voice in SAMPLER mode: a small cost (a few %).
+
+**Standalone, the buffer size** (11.9.3): it is kept for each audio interface. An interface used for the first time starts at 256
+samples (512 at 88.2 / 96 kHz), or the nearest size it offers; change it in Options > Audio settings, PianoToLife finds it again
+each time this interface comes back.
 
 ---
 
