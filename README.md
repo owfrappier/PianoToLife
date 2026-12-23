@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img src="screenshots/Screenshot-A.png?v=1191" alt="PianoToLife 11.9.1: the main window (SAMPLER mode, a sampled Steinway B; the MIDI player's line; the .MXL button right of MIX)" width="900">
+  <img src="screenshots/Screenshot-A.png?v=1192" alt="PianoToLife 11.9.2: the main window (SAMPLER mode, a sampled Steinway B; the MIDI player's line; the .MXL button right of MIX)" width="900">
 </p>
 
 <p align="center">
@@ -153,7 +153,30 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
 
 ---
 
-## 🎄 What's new in 11.9.1
+## 🎄 What's new in 11.9.2
+
+**11.9.2: the scrolling score keeps its clefs, key and time signature in view; the lyrics under the voice in MAGIC VIEW; a window that tells by how much to lower a hosted piano that is too loud; a better layer detector.**
+
+- **The scrolling score** (SCORE VIDEO, the MIDI view's SCORE, the engraved piano of MAGIC VIEW), after a user's suggestions:
+  - the **clefs, the key and the time signature stay at the left** while the music scrolls; they change when the music
+    reaches a change of key, time or clef;
+  - the **bar lines** are thicker and brighter, and the changes of key, time and clef are easier to see coming;
+  - a change back to a key without sharps or flats is now written (naturals), also in the page and in the .MXL reader.
+- **MAGIC VIEW - the lyrics under the voice**: when the piece has its lyrics (LYRICS), each word is shown under the VOICE
+  staff at the time it is sung, the word being sung in red - in **ALL**, in **ALL 2**, and in VOICE with STAFF. The lyrics
+  are those shown by the karaoke (with your corrections and OFFSET). On the screen only: EXPORT never contains them.
+- **SCORE VIDEO, clearer**: the lists that do nothing in the view chosen are greyed (**Page** when the score scrolls,
+  **Where** with the page), and their tooltips say what they are for. The **preview** in the MIDI view is now drawn at your
+  screen's full sharpness (Retina).
+- **A hosted piano that is too loud**: two seconds after you stop playing, a window says how high it goes and **by how many
+  dB to lower it in the piano itself** - or that its sound arrives already distorted, which PianoToLife cannot repair.
+  **TEST AGAIN** checks the new level. Once a piano, never while you play; it can be hidden for good.
+- **Layer detector**: pianos whose notes do not start at a perfectly regular instant were read as having a layer at every
+  velocity (126 found on one of them, 8 in reality), with a false round robin warning. Their real layers are now found,
+  and **Capture** strikes in the middle of each. If the detector used to give you far too many layers, capture that piano
+  again.
+
+### Also in 11.9.1
 
 **11.9.1: the score video in many presentations, from the most classic to the most artistic; a preview of the video in the MIDI view; a velocity offset for the MIDI player; whole scores in view.**
 
@@ -1750,7 +1773,7 @@ reference concert grand).
 | **Ivory 3** (Synthogy) | Host Sustain or Pass-through | Works in both modes. Turn off *Sympathetic Resonance* in the Ivory preset (and *Sustain* in Pass-through). To our ears the resonance and sustain even sound better than Ivory's built-in ones — a subjective opinion, not a promise. |
 | **Session Keys** (Native Instruments, Kontakt) | Host Sustain (strict) | Its script ignores a softer restrike of a held note: use **Host Sustain (strict)**. Pass-through also works if you turn off its own pedal / resonance options. |
 | **Galaxy Vintage D** (Kontakt) | Host Sustain | Works well; ANALYSE finds its 16 layers. Turn off its own resonance, pedal noises and reverb. |
-| **Korg SX2 VST** | Host Sustain | Keeps one voice per strike; Host Sustain gives each strike its own Note Off, so restruck notes stop correctly. |
+| **Korg SGX-2** | Host Sustain (stacked) | In plain Host Sustain, a note struck again under the pedal can be cut abruptly; not in (stacked). Turn off its release, resonances, noises and effects, and make one capture for each of its pianos. |
 | **UVI Modern D** | Host Sustain | Works, and a restruck key no longer stays drawn down. **Keep Modern D's own release on and switch PianoToLife's Release Level off**: Modern D's release cannot be switched off cleanly (Off also cuts the note before its natural decay). Switch off Sustain and Sympathetic Resonance in Modern D and let PianoToLife play them. |
 | **AcousticSamples C7** | — | "Flawless" (user report, Windows). |
 

@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.9.1 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.9.2 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -128,7 +128,7 @@ après la résonance, donc tout l'instrument passe dans la même salle.
 | Mode | Le piano reçoit la pédale ? | Pour | À couper dans le piano |
 |---|---|---|---|
 | **Host Sustain** (par défaut) | Non : PianoToLife tient les notes | La plupart des pianos, y compris ceux dont on ne peut pas couper les échantillons de sustain | Bruits de touche / de relâchement, résonance sympathique |
-| **Host Sustain (stacked)** | Non | Les pianos qui jouent un bruit d'étouffoir ou de relâchement à chaque refrappe | Comme Host Sustain |
+| **Host Sustain (stacked)** | Non | Les pianos qui jouent un bruit d'étouffoir ou de relâchement à chaque refrappe, ou qui coupent sèchement une note refrappée sous la pédale | Comme Host Sustain |
 | **Host Sustain (strict)** | Non | Les banques scriptées qui ignorent une refrappe plus douce d'une note tenue | Comme Host Sustain |
 | **Pass-through** | Oui : le piano gère ses étouffoirs | Les pianos dont vous préférez la demi-pédale et le re-pédalage | Échantillons de sustain, résonance sympathique (garder demi-pédale et re-pédalage) |
 
@@ -193,6 +193,13 @@ de concert est fourni.
 en texte).
 Mode HOST seulement (10.6.3) : en mode SAMPLER, les couches sont connues et déjà placées sur la référence par AUTO DYN,
 donc ANALYSE et EXPORT sont masqués.
+Depuis la 11.9.2, il lit aussi les pianos dont les notes ne partent pas à un instant parfaitement régulier (il y
+trouvait une couche à chaque vélocité) ; la capture se sert de la même lecture : refaites celle d'un tel piano.
+
+**Un piano hébergé trop fort** (11.9.2, HOST) : deux secondes après la dernière note, une fenêtre donne son niveau le plus
+haut et de combien de dB le baisser **dans le piano lui-même**. Si son onde arrive déjà aplatie, la distorsion est faite
+dans le piano et PianoToLife ne peut pas l'enlever : baissez de 6 dB, puis **TEST AGAIN** (le LEVEL TEST). Une fois le niveau
+bon, refaites AUTO CAL. La fenêtre vient une fois par piano, jamais pendant que vous jouez, et se masque pour ce piano.
 
 ### NEED NEW SR? et Check by ear (11.1.1)
 
@@ -1278,6 +1285,8 @@ Tout ceci fait partie de l'option MEDIA (voir MEDIA plus haut).
   - **View** : la partition ; la partition au-dessus des notes qui descendent et du clavier ; les notes et le clavier
     seuls ; **la page** (11.9.1), seule ou au-dessus des notes qui descendent et du clavier. De nombreuses
     présentations, de la plus classique à la plus artistique.
+  - **Les clés, l'armure et le chiffrage** (11.9.2) restent à gauche de la partition qui défile, dans la vidéo comme dans les
+    vues, et changent quand la musique atteint un changement.
   - **La page** (11.9.1, « The page ») : 2, 3 ou 4 mesures de la partition (liste **Page**), immobiles, comme sur une
     page imprimée ; un trait vertical les parcourt au rythme même du pianiste. Quand le trait arrive au milieu de
     l'image (avec 2 mesures : la fin de la première ; avec 3 : le milieu de la deuxième ; avec 4 : la fin de la
@@ -1289,6 +1298,7 @@ Tout ceci fait partie de l'option MEDIA (voir MEDIA plus haut).
   - **Where** (la partition qui défile) : les notes apparaissent à droite (on voit plus de ce qui a été joué), au
     centre ou à gauche ; ou (11.9.1) **2, 3 ou 4 mesures déjà jouées restent à gauche** - la partition est alors
     dessinée plus petite quand ces mesures ne tiendraient pas dans la largeur (image de téléphone, mesures longues).
+  - Les listes sans effet dans la vue choisie sont grisées (11.9.2) : **Page** quand la partition défile, **Where** avec la page.
     **Background** : blanc sur noir, ou noir sur blanc. Pour poser la partition sur une autre vidéo, gardez blanc sur
     noir et utilisez le mode de fusion « Écran » de votre logiciel de montage.
   - **Picture** : 1280 x 720, 1920 x 1080, ou 1080 x 1920 pour un téléphone. **Fichier** : .mov (le son du BOUNCE tel
@@ -1324,6 +1334,10 @@ Tout ceci fait partie de l'option MEDIA (voir MEDIA plus haut).
     Il suit TRANSPOSE, se déplace à la souris, et est oublié dès que le morceau change. L'arrangement d'un recueil
     diffère souvent du disque : l'harmonie et la forme sont celles de la partition, pas chaque note.
   - **PIANO SOLO** : cliquez PIANO quand le morceau n'est pas séparé - un enregistrement de piano seul est lu tel quel.
+  - **Les paroles sous la voix** (11.9.2) : quand le morceau a ses paroles (LYRICS), chaque mot est montré à l'instant où il
+    est chanté, le mot en cours en rouge - sous VOICE dans **ALL** et **ALL 2**, sous les portées dans VOICE avec STAFF (pas
+    dans ALL 3 ni ALL 4, où la voix partage ses portées). Ce sont les mots du karaoké, avec les corrections de LYRICS EDIT
+    et OFFSET ; un mot chanté sur plusieurs notes est écrit sous la première. À l'écran seulement : jamais dans EXPORT.
 - **BOUNCE** : ses réglages d'abord (format, résolution, fréquence, vitesse, niveau, transposition, tempo, vélocité), puis le
   fichier.
 

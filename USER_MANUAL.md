@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.9.1 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.9.2 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -124,7 +124,7 @@ the whole instrument goes through the same room.
 | Mode | The piano receives the pedal? | Use it for | Turn off in the piano |
 |---|---|---|---|
 | **Host Sustain** (default) | No: PianoToLife holds the notes | Most pianos, including those whose sustain samples cannot be turned off | Key / release noise, sympathetic resonance |
-| **Host Sustain (stacked)** | No | Pianos that play a damper or release noise at each restrike | Same as Host Sustain |
+| **Host Sustain (stacked)** | No | Pianos that play a damper or release noise at each restrike, or that cut a note abruptly when it is struck again under the pedal | Same as Host Sustain |
 | **Host Sustain (strict)** | No | Scripted libraries that ignore a softer restrike of a held note | Same as Host Sustain |
 | **Pass-through** | Yes: the piano handles its dampers | Pianos whose own half pedal and re-pedalling you prefer | Sustain samples, sympathetic resonance (keep half pedal and re-pedalling) |
 
@@ -181,6 +181,13 @@ concert grand is included.
 **Layer detector**: plays a note at the 127 velocities and lists the piano's real velocity layers (export as text).
 HOST mode only (10.6.3): in SAMPLER mode the layers are known and already placed on the reference by AUTO DYN, so
 ANALYSE and EXPORT are hidden.
+Since 11.9.2 it also reads pianos whose notes do not start at a perfectly regular instant (it found a layer at every
+velocity there); Capture uses the same reading, so capture such a piano again.
+
+**A hosted piano that is too loud** (11.9.2, HOST): two seconds after you stop playing, a window gives its highest level
+and by how many dB to lower it **in the piano itself**. If its sound arrives already flattened, the distortion is made
+inside the piano and PianoToLife cannot remove it: lower it by 6 dB, then **TEST AGAIN** (the LEVEL TEST). Once the level is
+good, run AUTO CAL again. The window comes once a piano, never while you play, and can be hidden for that piano.
 
 ### NEED NEW SR? and Check by ear (11.1.1)
 
@@ -1170,6 +1177,8 @@ All of this is part of the MEDIA option (see MEDIA above).
   - **View**: the score; the score over the falling notes and the keyboard; the falling notes and the keyboard alone;
     **the page** (11.9.1), alone or over the falling notes and the keyboard. Many presentations, from the most classic
     to the most artistic.
+  - **The clefs, the key and the time signature** (11.9.2) stay at the left of the scrolling score, in the video as in the
+    views, and change when the music reaches a change.
   - **The page** (11.9.1): 2, 3 or 4 bars of the score (the **Page** list), still, as on a printed page; a vertical line
     goes through them at the pianist's own pace. When the line reaches the middle of the picture (with 2 bars: the end
     of the first; with 3: the middle of the second; with 4: the end of the second), the first bar leaves and the next
@@ -1180,6 +1189,7 @@ All of this is part of the MEDIA option (see MEDIA above).
   - **Where** (the scrolling score): the notes appear on the right (more of what was played in view), in the centre, or
     on the left; or (11.9.1) **2, 3 or 4 bars already played stay on the left** - the score is then drawn smaller when
     these bars would not fit in the width (a phone picture, long bars).
+  - The lists that do nothing in the view chosen are greyed (11.9.2): **Page** when the score scrolls, **Where** with the page.
     **Background**: white on black, or black on white. To lay the score over another video, keep white on black and use
     the "Screen" blend mode of your video editor.
   - **Picture**: 1280 x 720, 1920 x 1080, or 1080 x 1920 for a phone. **File**: .mov (the sound as bounced, lossless)
@@ -1214,6 +1224,10 @@ All of this is part of the MEDIA option (see MEDIA above).
     dropped as soon as the piece changes. The arrangement of a songbook often differs from the record: the harmony and
     the form are the score's, not every note.
   - **PIANO SOLO**: click PIANO when the piece is not separated - a recording of a piano alone is read as it is.
+  - **The lyrics under the voice** (11.9.2): when the piece has its lyrics (LYRICS), each word is shown at the time it is
+    sung, the word being sung in red - under VOICE in **ALL** and **ALL 2**, under the staves in VOICE with STAFF (not in ALL 3
+    and ALL 4, where the voice shares its staves). They are the karaoke's words, with the corrections of LYRICS EDIT and
+    OFFSET; a word sung on several notes is written under the first. On the screen only: never in EXPORT.
 - **BOUNCE**: its settings first (format, resolution, rate, speed, level, transpose, tempo, velocity), then the file.
 
 ### Also new in 11.9.0
