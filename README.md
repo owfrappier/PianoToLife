@@ -1,7 +1,7 @@
 <h1 align="center">PianoToLife</h1>
 <p align="center"><i>formerly SympResHost</i></p>
 <p align="center"><b>The piano software that brings every piano to life.</b></p>
-<p align="center">🎄 ❄️ <b>Merry Christmas and a happy new year to every pianist!</b> ❄️ 🎄</p>
+<p align="center">🎆 🥂 <b>Happy New Year 2027 to every pianist!</b> 🥂 🎆</p>
 <p align="center">
   🎹 <b>For your virtual piano (AU / VST3)</b> — it adds what is missing: live sympathetic resonance, real pedal behaviour,<br>
   the piano's noises, and it reads the release velocity and the aftertouch of keyboards such as Yamaha's hybrid pianos<br>
@@ -10,16 +10,16 @@
   made only for pianos (layers, attacks, hammer colour and strike, several microphones), everything general-purpose samplers lack.<br><br>
   🎤 <b>A media player for the stage</b> — play any recording without its piano and without its voice, with the lyrics<br>
   in karaoke: made for piano bars, concerts, live shows and productions.<br><br>
-  🎼 <b>Scores that follow the pianist</b> — your MusicXML score (.mxl) scrolls with your playing: the bar you are in is found<br>
-  from the notes you play and the page moves on by itself, in any key. Recordings and MIDI takes are shown as<br>
-  engraved scores too, made exact with the .mxl of the piece, and exported as a video of the score playing.<br><br>
+  🎼 <b>Scores that follow the pianist</b> — your score, <b>a PDF</b> or a MusicXML (.mxl), scrolls with your playing: the bar you are in is found<br>
+  from the notes you play and the page moves on by itself, in any key. Write your fingerings on it as fast as you type. Recordings and MIDI takes are shown as<br>
+  engraved scores too, made exact with the score of the piece, and exported as a video of the score playing.<br><br>
   💡 <b>Lights in time with the music</b> — the piece playing drives your lights program (SoundSwitch…) by MIDI:<br>
   its tempo, its bars and even its chord changes, divided by 2 or 4 from a pad.<br><br>
   <b>Everything a pianist needs to play, practise and perform, in one program.</b>
 </p>
 
 <p align="center">
-  <img src="screenshots/Screenshot-A.png?v=1193" alt="PianoToLife 11.9.3: the main window (SAMPLER mode, a sampled Steinway B; the MIDI player's line; the .MXL button right of MIX)" width="900">
+  <img src="screenshots/Screenshot-A.png?v=1194" alt="PianoToLife 11.9.4: the main window (SAMPLER mode, a sampled Steinway B; the line of the MIDI player; the SCORE button right of MIX)" width="900">
 </p>
 
 <p align="center">
@@ -41,7 +41,7 @@
 </p>
 <p align="center">
   PianoToLife is free. <a href="https://www.paypal.com/paypalme/owfrappier"><b>♥ Donate with PayPal</b></a> or <a href="https://buymeacoffee.com/olivierfra7"><b>☕ Buy me a coffee</b></a> to support its development.<br>
-  The <b>MEDIA</b> option — the MEDIA player (recordings and videos, lyrics, chords, NO VOICE / NO PIANO, MAGIC VIEW), <b>VIEW</b> (the MIDI player's view) and <b>.MXL</b> (the score that follows you) — is 19 EUR or 19 USD minimum, one payment, no subscription, by PayPal or <a href="https://buymeacoffee.com/olivierfra7">Buy Me a Coffee</a> (then e-mail a copy of the payment to pianotolife@outlook.com).<br>
+  The <b>MEDIA</b> option — the MEDIA player (recordings and videos, lyrics, chords, NO VOICE / NO PIANO, MAGIC VIEW), <b>VIEW</b> (the MIDI player's view) and <b>SCORE</b> (your scores, PDF or .mxl, that follow you) — is 19 EUR or 19 USD minimum, one payment, no subscription, by PayPal or <a href="https://buymeacoffee.com/olivierfra7">Buy Me a Coffee</a> (then e-mail a copy of the payment to pianotolife@outlook.com).<br>
   ✉️ Password after your donation, no PayPal in your country, any question: <a href="mailto:pianotolife@outlook.com"><b>pianotolife@outlook.com</b></a>
 </p>
 
@@ -86,7 +86,7 @@ so it plays like a deeply sampled piano, even when the library is badly cut or n
 ## The MEDIA player: play along with any recording
 
 Load a song, a playlist, a folder or a video, and play your piano with it. The MEDIA player is an option of PianoToLife
-(19 EUR or 19 USD minimum, one payment, no subscription), with VIEW (the MIDI player's view) and .MXL (the score reader).
+(19 EUR or 19 USD minimum, one payment, no subscription), with VIEW (the MIDI player's view) and SCORE (the score reader).
 
 <p align="center">
   <img src="screenshots/Screenshot-B.png?v=1150" alt="The MEDIA player with FOLDERS (DUPLICATES, STEMS READY) and the pieces (SEARCH, BY TAGS) at its left; VIDEO and KARAOKE, AUTO, SPEED, LEVEL and CEIL., Play at A4 and TRANSP., NO VOICE / NO PIANO / VOICE / PIANO, HE / SHE / BOTH, CLEAN PIANO, KEEP STEMS, STEMS READY, LIVE STEMS, LYRICS, EDIT LYRICS" width="900">
@@ -153,7 +153,44 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
 
 ---
 
-## 🎄 What's new in 11.9.3
+## 🎆 What's new in 11.9.4
+
+**11.9.4: open your sheet music as a PDF, write your fingerings on it, play it - PianoToLife reads the PDF scores made with a notation program, lets you annotate them, and keeps your favorites at hand.**
+
+<p align="center">
+  <img src="screenshots/Screenshot-AR.png?v=1194" alt="SCORE with EDIT open: a PDF score read by PianoToLife, the fingers typed one after the other over the notes, the next note circled; FINGERS, TEXT, COLOUR, GLASSES; the star of the favorites" width="900">
+</p>
+
+- **SCORE** (it was .MXL, right of MIX) opens a MusicXML score as before, or now a **PDF score**: a PDF made with a notation program
+  (MuseScore, Sibelius, Finale...) holds its notes, and PianoToLife reads them by itself, on your computer, in less than a
+  second: notes, rhythm, 8va, repeats and codas, tempo, chord names. Beside the PDF it writes the score as **.mxl** and the piece
+  as it is played as **.mid**.
+  - When it has read the score, it **lists the bars to check** (their durations do not add up) and says what it repaired. On
+    124 PDF scores tried, about 4 % of the bars were listed; a bar that is not listed can still hold a wrong note: listen to it.
+  - Not read: scans (a picture of a page: PianoToLife says so), PDFs made with LilyPond or Logic, and in
+    every PDF the slurs, the dynamics, the fingerings and the words.
+- **Write on your score**: **EDIT**, in the score's window.
+  - **FINGERS**: type 1 to 5, the finger is written and the next note is ready - a whole line is fingered as fast as you
+    type. Space: skip; Backspace: go back; Up / Down: the other hand. Click a note, or **play it**, to go there.
+  - **TEXT**: a few words on a note. **COLOUR**: bars in green, pink or blue. **GLASSES**: watch out! **UNDO**.
+  - Each mark belongs to its note: it stays right with any number of bars a line. All is kept in a small file beside the
+    score (.annotations.json); the score itself is never changed. The marks show in the score's window only, not in the
+    videos nor in the exports.
+- **Favorite scores**: the star beside OPEN SCORE... The SCORE menu shows your favorites and the last ten scores opened.
+- **IMPROVE WITH SCORE** (it was IMPROVE WITH .MXL) in the MIDI view and in MAGIC VIEW, and **SCORE VIDEO**, take a PDF score too.
+- **The repeats are followed** when a score is set on a recording or on a MIDI (IMPROVE WITH SCORE, SCORE VIDEO): repeat signs,
+  1st and 2nd endings, D.C., D.S., coda. Before, a piece with a repeat could be right at its start and at its end, and
+  stretched in between. The score is tried with its repeats and without them, and the better one is kept.
+- **VOICE in MAGIC VIEW: about half as many notes a semitone off.** The pitch was read a third of a semitone too high. Measured
+  on 11 songs against their scores: 460 -> 248 notes a semitone off, 194 -> 12 in a wrong octave. Notes sung in one breath are told apart. No need to separate your pieces again.
+- **A key change is written** on the staves of MAGIC VIEW and in EXPORT: the new key signature at its bar, the notes and the
+  chords spelled in the key of the moment.
+- **The PIANO staff no longer disappears** in ALL when the piano is silent for more than half of the piece.
+
+**Credits (11.9.4)**: the PDF files are opened with PDFium (Google and contributors, BSD licence); its licences are installed
+with PianoToLife (Stems/PDFIUM_LICENSES.txt).
+
+### Also in 11.9.3
 
 **11.9.3 - recommended update, important fixes: the standalone no longer falls to a tiny audio buffer when the audio interface changes; in the SAMPLER, a repeated note no longer sounds hollow and the layers of a key are really in phase; scores without piles of ledger lines.**
 
@@ -1842,7 +1879,7 @@ PianoToLife settings.
 PianoToLife is developed by **Olivier Frappier**, pianist.
 The code was designed and written with the help of **Claude** (Anthropic) and other AI
 assistants, guided by many hours of listening tests and comparisons with real pianos.
-Built with the JUCE framework. Scores (11.9.0): drawn with the Bravura music font (Steinberg, SIL Open Font License 1.1). Stems on the Mac (11.8.2): run by ONNX Runtime (MIT) with CoreML. Note reading (11.8.0): the piano transcription model of Q. Kong et al. (CC BY 4.0,
+Built with the JUCE framework. Scores (11.9.0): drawn with the Bravura music font (Steinberg, SIL Open Font License 1.1). PDF scores (11.9.4): opened with PDFium (BSD). Stems on the Mac (11.8.2): run by ONNX Runtime (MIT) with CoreML. Note reading (11.8.0): the piano transcription model of Q. Kong et al. (CC BY 4.0,
 with permission) and the singing transcription model of S. Yong, L. Su and J. Nam (MIT), run by ONNX Runtime (MIT).
 Photo in the Resonance drawer: Pexels, "Inside of a piano"
 (Pexels licence).

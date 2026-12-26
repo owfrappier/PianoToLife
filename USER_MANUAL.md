@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.9.3 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.9.4 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -1114,7 +1114,7 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     when EDIT looks for lyrics on LRCLIB (only the artist, the title and the length are sent). Nothing else, nothing
     about you.
   - MEDIA is an **option (19 EUR or 19 USD minimum, one payment, no subscription; 29 until 11.8.2)**. Since 11.9.0 it
-    holds the MEDIA player, **VIEW** (the MIDI player's view) and **.MXL** (the score reader): each of these three
+    holds the MEDIA player, **VIEW** (the MIDI player's view) and **SCORE** (the score reader, .MXL until 11.9.3): each of these three
     buttons opens a window that shows what the option does and the PayPal link, until the password is entered. Write
     "Media" in the PayPal message and you receive the password by e-mail. **Buy Me a Coffee** works too
     (buymeacoffee.com/olivierfra7): then send a copy of the payment to pianotolife@outlook.com. Once entered, the
@@ -1146,12 +1146,24 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
 
 ---
 
-### Scores: .MXL, SCORE VIDEO, IMPROVE WITH .MXL, TEMPO and TRANSPOSE (11.9.0)
+### Scores: SCORE, SCORE VIDEO, IMPROVE WITH SCORE, TEMPO and TRANSPOSE (11.9.0)
 
 All of this is part of the MEDIA option (see MEDIA above).
 
-- **.MXL** (main window, right of MIX): a MusicXML score (.mxl, .musicxml, .xml) in its own window, for live playing.
-  - **OPEN .MXL...**: the score. It is remembered for the next time.
+- **SCORE** (main window, right of MIX; .MXL until 11.9.3): your score in its own window, for live playing.
+  - **The menu**: your **favorites**, the **last ten** scores opened, **Open a score...** (MusicXML: .mxl, .musicxml, .xml) and
+    **Open a PDF score...** (11.9.4). **OPEN SCORE...** in the window has the same menu. A click on SCORE while the window is
+    open closes it. The last score comes back by itself.
+  - **The star** (11.9.4), beside OPEN SCORE...: this score among your favorites, or not. PianoToLife keeps the place of the
+    file, not a copy: a favorite that is not found is shown in grey; click it to find it again or to remove it.
+  - **A PDF score** (11.9.4): the PDF must come from a notation program (MuseScore, Sibelius, Finale...). Its notes, rhythm,
+    repeats and codas, tempo and chord names are read on your computer. Beside the PDF are written **name.mxl** (the score,
+    opened at once; you can open it in a notation program to correct it) and **name.mid** (the piece as it is played, repeats
+    followed). A .mxl of the same name that does not come from PianoToLife is never replaced.
+    A message then says how many bars were read, **which ones to check** (their durations do not add up; counted from 1, a
+    pickup bar included) and what was repaired. A bar that is not listed can still hold a wrong note.
+    Not read: scans, PDFs made with LilyPond or Logic; slurs, dynamics, accents, fingerings, words;
+    septuplets. Of a system of more than three staves, the first and the last two are read.
   - The score is laid out in lines, like a printed page. **- / + bars a line**: a maximum (a line too tight to read
     gives its last bar to the next one). **- / + lines**: the lines on the page; fewer lines, larger staves.
   - **Following**: play, and the bar you are in is found from your notes and highlighted. The line you play stays second
@@ -1163,14 +1175,28 @@ All of this is part of the MEDIA option (see MEDIA above).
     it in that key: the page follows you. Not kept when PianoToLife is closed.
   - **The part**: when the file has several (a voice and a piano...), a list chooses the one shown; the piano (the part
     on two staves) by default. A part on one staff is drawn on one staff.
-  - **Another screen**: right-click .MXL while the window is open - this screen, or screen 1, 2, 3...
+  - **EDIT** (11.9.4): write on the score. A second row of buttons opens; Esc or EDIT closes it, what you wrote stays shown.
+    - **FINGERS**: the note to finger is circled in orange. **1 to 5** writes the finger and goes to the next note (a chord:
+      from its lowest note to its highest). **Space** or Right: skip. Left: go back. **Backspace**: go back and erase.
+      Delete: erase. **Up / Down** (or the RIGHT HAND / LEFT HAND button): the other hand. **Click a note, or play it on
+      your keyboard**: you are there. The right hand's fingers are written above, the left hand's below. On a French
+      keyboard the row of digits works without Shift.
+    - **TEXT**: click a note, type a few words, Return. Click the words to change them; empty, they are erased.
+    - **COLOUR**: click a bar: green, pink, blue, nothing. Drag over several bars.
+    - **GLASSES**: click a note: a pair of glasses over it (watch out!). Click again: erased.
+    - **UNDO** (Cmd + Z; Ctrl + Z on Windows): the last change undone.
+    Everything is saved by itself in **name.annotations.json**, beside the score, which is never changed: keep the two files
+    together when you move them. A mark belongs to its note: it follows it whatever the bars a line. When the score is
+    transposed, the fingerings are shown in grey (they seldom suit another key). The marks are not shown in SCORE VIDEO,
+    in the MIDI view nor in the exports.
+  - **Another screen**: right-click SCORE while the window is open - this screen, or screen 1, 2, 3...
   - It needs the notes of a MIDI keyboard (it does not listen to an acoustic piano).
   - Not drawn yet in this window: slurs, and the ties, pedal lines and hairpins that run from one line to the next;
     chord symbols; one part at a time.
 - **SCORE VIDEO** (second line of the MIDI view and of MAGIC VIEW): a video of the score appearing as it is played.
   - In the **MIDI view**: one window - **SCORE (MusicXML)...** or **NONE**, the picture, the view, the sound's settings
     (those of BOUNCE) - then **Export...** asks the file. The sound is your MIDI bounced through your piano.
-  - In **MAGIC VIEW**: the score is the one given to IMPROVE WITH .MXL; the sound is the recording as it is.
+  - In **MAGIC VIEW**: the score is the one given to IMPROVE WITH SCORE; the sound is the recording as it is.
   - **Without a score** (MIDI view): the score is written from the notes - on the bars of the MIDI file when it has
     some; if not (a take played freely), on beats found from the notes, at the tempo found, half or double, with a bar
     of 3 or 4 found (or chosen); or **as played**: the notes at their instants, without bars or values.
@@ -1208,8 +1234,10 @@ All of this is part of the MEDIA option (see MEDIA above).
     drag it with the mouse to move in the piece. Without a score it is written from the notes, as for SCORE VIDEO.
     Since 11.9.1 it shows the presentation chosen for the video (view, where, background, the page and its bars); the
     view keeps its own falling notes.
-  - **IMPROVE WITH .MXL**: the score of the piece (MusicXML), set on what you played. It is refused when fewer than
+  - **IMPROVE WITH SCORE** (WITH .MXL until 11.9.3): the score of the piece (MusicXML, or a PDF score), set on what you played. It is refused when fewer than
     40 % of your notes are found in it (another piece, another arrangement).
+    The repeats, the endings, D.C., D.S. and the coda written in the score are followed (11.9.4): the score is tried with them and
+    without them, the better one is kept ("repeats followed").
     A right-click on the button always opens its menu: another score, or back to the score written from the notes (11.9.3).
   - **TEMPO** (40 to 150 %, double-click: 100 %) and **TRANSPOSE** (-12 to +12, double-click: 0): the MIDI played and
     shown slower, faster, or in another key; the score is written in that key. A BOUNCE follows them; a MIDI linked to
@@ -1220,7 +1248,7 @@ All of this is part of the MEDIA option (see MEDIA above).
     changed; the keyboard you play is not touched. The VELOCITY colours, a BOUNCE and the sound of SCORE VIDEO follow
     it. Also in the BOUNCE window (steps of 5) and under the right-click on PLAY; not kept when PianoToLife is closed.
 - **MAGIC VIEW (the media player)**:
-  - **IMPROVE WITH .MXL** (piano, or piano + voice; shown once the first analysis is done): the score of the piece. The
+  - **IMPROVE WITH SCORE** (piano, or piano + voice; shown once the first analysis is done): the score of the piece. The
     piano is then drawn as it is written, engraved on paper, set on the recording. A song written once and played
     several times (repeats, verses) is followed too: the place of each bar of the recording is found in the score from
     the notes, the repeat signs and the lyrics in time; where nothing is sure the bar stays empty. In the **ALL** views

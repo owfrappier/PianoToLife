@@ -2,6 +2,39 @@
 
 Every version, the newest first. The [README](README.md) shows what PianoToLife does today.
 
+## 11.9.4
+
+**11.9.4: open your sheet music as a PDF, write your fingerings on it, play it - PianoToLife reads the PDF scores made with a notation program, lets you annotate them, and keeps your favorites at hand.**
+
+- **SCORE** (it was .MXL, right of MIX) opens a MusicXML score as before, or now a **PDF score**: a PDF made with a notation program
+  (MuseScore, Sibelius, Finale...) holds its notes, and PianoToLife reads them by itself, on your computer, in less than a
+  second: notes, rhythm, 8va, repeats and codas, tempo, chord names. Beside the PDF it writes the score as **.mxl** and the piece
+  as it is played as **.mid**.
+  - When it has read the score, it **lists the bars to check** (their durations do not add up) and says what it repaired. On
+    124 PDF scores tried, about 4 % of the bars were listed; a bar that is not listed can still hold a wrong note: listen to it.
+  - Not read: scans (a picture of a page: PianoToLife says so), PDFs made with LilyPond or Logic, and in
+    every PDF the slurs, the dynamics, the fingerings and the words.
+- **Write on your score**: **EDIT**, in the score's window.
+  - **FINGERS**: type 1 to 5, the finger is written and the next note is ready - a whole line is fingered as fast as you
+    type. Space: skip; Backspace: go back; Up / Down: the other hand. Click a note, or **play it**, to go there.
+  - **TEXT**: a few words on a note. **COLOUR**: bars in green, pink or blue. **GLASSES**: watch out! **UNDO**.
+  - Each mark belongs to its note: it stays right with any number of bars a line. All is kept in a small file beside the
+    score (.annotations.json); the score itself is never changed. The marks show in the score's window only, not in the
+    videos nor in the exports.
+- **Favorite scores**: the star beside OPEN SCORE... The SCORE menu shows your favorites and the last ten scores opened.
+- **IMPROVE WITH SCORE** (it was IMPROVE WITH .MXL) in the MIDI view and in MAGIC VIEW, and **SCORE VIDEO**, take a PDF score too.
+- **The repeats are followed** when a score is set on a recording or on a MIDI (IMPROVE WITH SCORE, SCORE VIDEO): repeat signs,
+  1st and 2nd endings, D.C., D.S., coda. Before, a piece with a repeat could be right at its start and at its end, and
+  stretched in between. The score is tried with its repeats and without them, and the better one is kept.
+- **VOICE in MAGIC VIEW: about half as many notes a semitone off.** The pitch was read a third of a semitone too high. Measured
+  on 11 songs against their scores: 460 -> 248 notes a semitone off, 194 -> 12 in a wrong octave. Notes sung in one breath are told apart. No need to separate your pieces again.
+- **A key change is written** on the staves of MAGIC VIEW and in EXPORT: the new key signature at its bar, the notes and the
+  chords spelled in the key of the moment.
+- **The PIANO staff no longer disappears** in ALL when the piano is silent for more than half of the piece.
+
+**Credits (11.9.4)**: the PDF files are opened with PDFium (Google and contributors, BSD licence); its licences are installed
+with PianoToLife (Stems/PDFIUM_LICENSES.txt).
+
 ## 11.9.3
 
 **11.9.3 - recommended update, important fixes: the standalone no longer falls to a tiny audio buffer when the audio interface changes; in the SAMPLER, a repeated note no longer sounds hollow and the layers of a key are really in phase; scores without piles of ledger lines.**

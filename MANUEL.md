@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.9.3 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.9.4 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -1217,8 +1217,8 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     Whisper, et quand EDIT cherche des paroles sur LRCLIB (seuls l'artiste, le titre et la durée sont envoyés). Rien
     d'autre, rien sur vous.
   - MEDIA est une **option (19 EUR ou 19 USD minimum, paiement unique, sans abonnement ; 29 jusqu'à la 11.8.2)**.
-    Depuis la 11.9.0, elle réunit le lecteur MEDIA, **VIEW** (la vue du lecteur MIDI) et **.MXL** (le lecteur de
-    partition) : chacun de ces trois boutons ouvre une fenêtre qui montre ce que fait l'option et le lien PayPal, tant
+    Depuis la 11.9.0, elle réunit le lecteur MEDIA, **VIEW** (la vue du lecteur MIDI) et **SCORE** (le lecteur de
+    partition, .MXL jusqu'à la 11.9.3) : chacun de ces trois boutons ouvre une fenêtre qui montre ce que fait l'option et le lien PayPal, tant
     que le mot de passe n'est pas saisi. Écrivez « Media » dans le message PayPal et vous recevez le mot de passe par
     e-mail. **Buy Me a Coffee** convient aussi (buymeacoffee.com/olivierfra7) : envoyez ensuite une copie du paiement à
     pianotolife@outlook.com. Une fois saisi, le mot de passe est retenu sur cet ordinateur. Il n'y a plus d'essai
@@ -1250,13 +1250,29 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
 
 ---
 
-### Partitions : .MXL, SCORE VIDEO, IMPROVE WITH .MXL, TEMPO et TRANSPOSE (11.9.0)
+### Partitions : SCORE, SCORE VIDEO, IMPROVE WITH SCORE, TEMPO et TRANSPOSE (11.9.0)
 
 Tout ceci fait partie de l'option MEDIA (voir MEDIA plus haut).
 
-- **.MXL** (fenêtre principale, à droite de MIX) : une partition MusicXML (.mxl, .musicxml, .xml) dans sa propre
-  fenêtre, pour le jeu en direct.
-  - **OPEN .MXL...** : la partition. Elle est retenue pour la fois suivante.
+- **SCORE** (fenêtre principale, à droite de MIX ; .MXL jusqu'à la 11.9.3) : votre partition dans sa propre fenêtre, pour le
+  jeu en direct.
+  - **Le menu** : vos **favorites**, les **dix dernières** partitions ouvertes, **Open a score...** (MusicXML : .mxl, .musicxml,
+    .xml) et **Open a PDF score...** (11.9.4). **OPEN SCORE...**, dans la fenêtre, ouvre le même menu. Un clic sur SCORE quand la
+    fenêtre est ouverte la ferme. La dernière partition revient toute seule.
+  - **L'étoile** (11.9.4), à côté de OPEN SCORE... : cette partition parmi vos favorites, ou non. PianoToLife retient
+    l'emplacement du fichier, pas une copie : une favorite introuvable est montrée en gris ; cliquez dessus pour la retrouver
+    ou l'enlever.
+  - **Une partition PDF** (11.9.4) : le PDF doit venir d'un logiciel de partition (MuseScore, Sibelius, Finale...). Les notes,
+    le rythme, les reprises et codas, le tempo et les noms d'accords sont lus sur votre ordinateur. À côté du PDF sont écrits
+    **nom.mxl** (la partition, ouverte aussitôt ; vous pouvez l'ouvrir dans un logiciel de partition pour la corriger) et
+    **nom.mid** (le morceau tel qu'il se joue, reprises suivies). Un .mxl du même nom qui ne vient pas de PianoToLife n'est
+    jamais remplacé.
+    Un message dit ensuite combien de mesures ont été lues, **lesquelles vérifier** (leurs durées ne tombent pas juste ;
+    comptées à partir de 1, levée comprise) et ce qui a été réparé. Une mesure non signalée peut quand même contenir une
+    fausse note.
+    Pas lus : les scans, les PDF faits avec LilyPond ou Logic ; les liaisons de phrasé, nuances,
+    accents, doigtés, paroles ; les septolets. D'un système de plus de trois portées, la première et les deux dernières sont
+    lues.
   - La partition est mise en lignes, comme une page imprimée. **- / + bars a line** : un maximum de mesures par ligne
     (une ligne trop serrée pour être lue passe sa dernière mesure à la suivante). **- / + lines** : les lignes de la
     page ; moins de lignes, des portées plus grandes.
@@ -1270,14 +1286,29 @@ Tout ceci fait partie de l'option MEDIA (voir MEDIA plus haut).
     Jouez-la dans ce ton : la page vous suit. Non retenu à la fermeture de PianoToLife.
   - **La partie** : quand le fichier en contient plusieurs (une voix et un piano...), une liste choisit celle qui est
     montrée ; le piano (la partie sur deux portées) par défaut. Une partie sur une portée est dessinée sur une portée.
-  - **Un autre écran** : clic droit sur .MXL, fenêtre ouverte - cet écran, ou l'écran 1, 2, 3...
+  - **EDIT** (11.9.4) : écrire sur la partition. Une deuxième rangée de boutons s'ouvre ; Échap ou EDIT la ferme, ce que vous
+    avez écrit reste affiché.
+    - **FINGERS** : la note à doigter est entourée en orange. **1 à 5** écrit le doigt et passe à la note suivante (un accord :
+      de sa note la plus basse à la plus haute). **Espace** ou flèche droite : sauter. Flèche gauche : reculer. **Retour
+      arrière** : reculer et effacer. Suppr : effacer. **Haut / Bas** (ou le bouton RIGHT HAND / LEFT HAND) : l'autre main.
+      **Cliquez une note, ou jouez-la sur votre clavier** : vous y êtes. Les doigts de la main droite sont écrits au-dessus,
+      ceux de la main gauche au-dessous. Sur un clavier français, la rangée des chiffres marche sans Maj.
+    - **TEXT** : cliquez une note, tapez quelques mots, Entrée. Cliquez les mots pour les changer ; vides, ils sont effacés.
+    - **COLOUR** : cliquez une mesure : vert, rose, bleu, rien. Glissez sur plusieurs mesures.
+    - **GLASSES** : cliquez une note : une paire de lunettes au-dessus (attention !). Un autre clic l'efface.
+    - **UNDO** (Cmd + Z ; Ctrl + Z sous Windows) : le dernier changement annulé.
+    Tout est enregistré tout seul dans **nom.annotations.json**, à côté de la partition, qui n'est jamais modifiée : gardez les
+    deux fichiers ensemble quand vous les déplacez. Une annotation appartient à sa note : elle la suit quel que soit le nombre
+    de mesures par ligne. Quand la partition est transposée, les doigtés sont en gris (ils conviennent rarement à un autre
+    ton). Les annotations ne sont pas montrées dans SCORE VIDEO, dans le VIEW MIDI ni dans les exports.
+  - **Un autre écran** : clic droit sur SCORE, fenêtre ouverte - cet écran, ou l'écran 1, 2, 3...
   - Il lui faut les notes d'un clavier MIDI (il n'écoute pas un piano acoustique).
   - Pas encore dessinés dans cette fenêtre : les liaisons de phrasé, et les liaisons de tenue, pédales et soufflets qui
     passent d'une ligne à l'autre ; les accords chiffrés ; une seule partie à la fois.
 - **SCORE VIDEO** (deuxième ligne du VIEW MIDI et de MAGIC VIEW) : une vidéo de la partition qui apparaît au fil du jeu.
   - Dans le **VIEW MIDI** : une seule fenêtre - **SCORE (MusicXML)...** ou **NONE**, l'image, la vue, les réglages du
     son (ceux du BOUNCE) - puis **Export...** demande le fichier. Le son est votre MIDI joué par votre piano.
-  - Dans **MAGIC VIEW** : la partition est celle donnée à IMPROVE WITH .MXL ; le son est l'enregistrement tel quel.
+  - Dans **MAGIC VIEW** : la partition est celle donnée à IMPROVE WITH SCORE ; le son est l'enregistrement tel quel.
   - **Sans partition** (VIEW MIDI) : la partition est écrite d'après les notes - sur les mesures du fichier MIDI quand
     il en a ; sinon (une prise jouée librement), sur des temps trouvés d'après les notes, au tempo trouvé, à sa moitié
     ou à son double, avec une mesure à 3 ou 4 temps trouvée (ou choisie) ; ou **as played** : les notes à leur instant,
@@ -1318,8 +1349,10 @@ Tout ceci fait partie de l'option MEDIA (voir MEDIA plus haut).
     avec le morceau ; faites-la glisser à la souris pour vous déplacer. Sans partition, elle est écrite d'après les
     notes, comme pour SCORE VIDEO. Depuis la 11.9.1, elle montre la présentation choisie pour la vidéo (vue, place
     des notes, fond, la page et son nombre de mesures) ; le VIEW garde ses propres notes qui descendent.
-  - **IMPROVE WITH .MXL** : la partition du morceau (MusicXML), calée sur ce que vous avez joué. Elle est refusée quand
+  - **IMPROVE WITH SCORE** (WITH .MXL jusqu'à la 11.9.3) : la partition du morceau (MusicXML, ou une partition PDF), calée sur ce que vous avez joué. Elle est refusée quand
     moins de 40 % de vos notes s'y retrouvent (un autre morceau, un autre arrangement).
+    Les reprises, les fins 1 et 2, D.C., D.S. et la coda écrites dans la partition sont suivies (11.9.4) : elle est essayée avec
+    et sans elles, la meilleure est gardée (« repeats followed »).
     Un clic droit sur le bouton ouvre toujours son menu : une autre partition, ou le retour à la partition écrite d'après les
     notes (11.9.3).
   - **TEMPO** (40 à 150 %, double-clic : 100 %) et **TRANSPOSE** (-12 à +12, double-clic : 0) : le MIDI joué et montré
@@ -1332,7 +1365,7 @@ Tout ceci fait partie de l'option MEDIA (voir MEDIA plus haut).
     un BOUNCE et le son de SCORE VIDEO le suivent. Aussi dans la fenêtre du BOUNCE (par pas de 5) et au clic droit sur
     PLAY ; non retenu à la fermeture de PianoToLife.
 - **MAGIC VIEW (le lecteur média)** :
-  - **IMPROVE WITH .MXL** (piano, ou piano + voix ; visible une fois la première analyse faite) : la partition du
+  - **IMPROVE WITH SCORE** (piano, ou piano + voix ; visible une fois la première analyse faite) : la partition du
     morceau. Le piano est alors dessiné comme il est écrit, gravé sur papier, calé sur l'enregistrement. Une chanson
     écrite une fois et jouée plusieurs fois (reprises, couplets) est suivie aussi : la place de chaque mesure de
     l'enregistrement est trouvée dans la partition d'après les notes, les signes de reprise et les paroles calées ; là
