@@ -1,6 +1,6 @@
 # Sampler de PianoToLife — Manuel d'utilisation
 
-*Version 11.9.4 · [English version](SAMPLER_MANUAL.md) · Manuel général : [Manuel d'utilisation](MANUEL.md)*
+*Version 11.9.5 · [English version](SAMPLER_MANUAL.md) · Manuel général : [Manuel d'utilisation](MANUEL.md)*
 
 Le sampler intégré de PianoToLife joue **vos propres échantillons de piano**, avec tous les moteurs de PianoToLife
 par-dessus. Ce manuel explique comment transformer un dossier d'échantillons en piano jouable, ce que fait chaque
@@ -97,12 +97,18 @@ nom clair rend tout plus sûr :
 | Quoi | À écrire comme un mot séparé | Exemple |
 |---|---|---|
 | La touche | nom de note ou numéro MIDI (seul, ou collé après des lettres) | `Piano_C4_mf.wav`, `Piano_F#7_p.wav`, `Piano_060_mf.wav`, `Piano-NP60-103.wav` |
+| La touche, numérotée de 1 à 88 (11.9.5) | le même numéro dans tous les noms, 1 = A0 .. 88 = C8 ; les prises d'une touche entre parenthèses | `48.wav`, `48(2).wav`, `48(3).wav` |
 | La couche : nuance | `ppp pp p mp mf f ff fff` | `Steinway_C4_mp.wav` |
 | La couche : plage de vélocité | `1-12`, `033-064` | `Steinway_C4_033-064.wav` |
 | La couche : vélocité | `v64`, `vel64` | `Steinway_C4_v64.wav` |
 | La couche : numéro | `layer3`, `L3`, `VL3`, `dyn3` | `Steinway_C4_L3.wav` |
 | La couche : vélocité juste après la touche (10.3.8) | un nombre après la note | `Piano-A2-40.wav`, `Piano-NP60-103.wav` |
 | La couche : n'importe quel nombre qui suit l'intensité (10.3.8) | trouvé en comparant les nombres avec les niveaux mesurés des couches (un numéro de prise ou un temps de marteau, dans un sens ou dans l'autre) | `Piano_B3_M1_138_126.wav` |
+
+**Touches numérotées de 1 à 88** (11.9.5) : reconnues quand on dépose tout le dossier (12 touches différentes au moins, du grave
+à l'aigu), et gardées seulement si le son est d'accord ; sinon les nombres sont lus comme avant. Avec plusieurs prises par
+touche, celles de même niveau sont des round robins (une seule est gardée), celles dont le niveau change par marches sont les
+vélocités. La ligne d'état dit « keys numbered 1 to 88 in the names: 1 = A0 ».
 
 Utilisez **un seul style pour toute la banque**. Un micro (`mic2`) n'est jamais lu comme une couche. Les **round
 robins** (`rr2`, `seq2`, ou un dernier nombre juste après la touche quand le nom porte une couche :
@@ -160,7 +166,7 @@ des micros. **MIX** (11.4.0, à droite de MIC 5) : tous les micros entendus ense
 | Option | Ce qu'elle fait | Par défaut |
 |---|---|---|
 | **Référence** (Grand D / Grand B / Upright) | Le piano dont les courbes d'intensité et de brillance servent à placer les couches et leurs gains | Grand B |
-| **AUTO KEY** | Chaque échantillon va sur la touche de son son (vérifiée avec le nom de fichier). Désactivé : touche du nom de fichier, sinon là où on le dépose | Activé |
+| **AUTO KEY** | Chaque échantillon va sur la touche de son son (vérifiée avec le nom de fichier). Désactivé : touche du nom de fichier, sinon là où on le dépose ; 12 échantillons ou plus dont les noms ne donnent aucune touche sont quand même placés d'après leur son (11.9.5) | Activé |
 | **AUTO LAYERS** | Plages de vélocité et gains placés sur la référence. Désactivé : les couches d'une touche se partagent les vélocités à parts égales (ou prennent les plages écrites dans les noms) | Activé |
 | **Samples** (auto / Normalised / Not normalised, 10.3.8 ; à côté d'AUTO LAYERS depuis la 10.4.6) | Comment AUTO LAYERS et AUTO DYN rangent et placent les couches d'une touche. **Not normalised** (la banque garde sa dynamique) : selon leurs niveaux, sur la courbe d'intensité de la référence. **Normalised** (chaque couche remontée au même niveau) : selon leur brillance. **Auto** : selon les niveaux quand les couches de la touche ont plus de 12 dB d'écart. En auto, AUTO DYN traite aussi le A4 comme normalisé quand ses couches culminent au même niveau. Un changement replace toutes les touches (les touches réglées à la main sont gardées). **Depuis la 10.9.1, AUTO DYN vous dit lequel convient** (voir AUTO DYN1 / AUTO DYN2) | Auto |
 | **AUTO NAME** | Les nuances, vélocités ou numéros de couche des noms de fichier fixent l'ordre des couches (plus sûr quand deux couches se ressemblent). Depuis la 11.3.4 aussi une nuance collée à un numéro de couche (*1pp*, *2mp*, *pp1*) | Activé |

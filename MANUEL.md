@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.9.4 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.9.5 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -904,6 +904,9 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     démarrage. Double-clic : 0.
   - **LEVEL** aussi à **-20 / -21 / -22 LUFS** et **CEIL.** jusqu'à **-7 dB** (11.2.0) ; le gain de LEVEL reste alors
     sous le CEIL. choisi. Le **Normalise** du BOUNCE a les mêmes trois niveaux, et son plafond true peak descend à -7 dBTP.
+  - **-12 LUFS** (11.9.5, pour TikTok) : dans LEVEL, et dans **Normalise** du BOUNCE et de SCORE VIDEO. Un seul gain, jamais de
+    limiteur : quand les crêtes ne le permettent pas, le son reste sous le plafond, et le BOUNCE dit le niveau atteint. Dans
+    le lecteur, mettez CEIL. à -1 dB : à -7 dB, -12 LUFS est rarement atteint.
   - **LYRICS** (11.2.0) : PianoToLife écoute la **voix séparée** du morceau (séparée d'abord si besoin) et écrit ses
     paroles en place — whisper.cpp avec le modèle Whisper *large-v3-turbo* (MIT), sur votre ordinateur. Le modèle (1,6 Go) est
     téléchargé une fois, la première fois (barre de progression, CANCEL). **LANG** : AUTO ou la langue chantée (aide

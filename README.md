@@ -105,7 +105,7 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
 
 - **In tune and in your key**: *Play at A4* plays the recording at the A4 of your piano (432 to 448 Hz), and **TRANSP.**
   moves it up to 6 semitones higher or lower, its tempo kept. Both are remembered for each piece.
-- **LEVEL and CEIL.**: every file at the same loudness (-14 to -23 LUFS), its own true-peak ceiling (-1 to -7 dB).
+- **LEVEL and CEIL.**: every file at the same loudness (-12 to -23 LUFS), its own true-peak ceiling (-1 to -7 dB).
 - **REC and PLAY with the MIDI**: your take and the recording start together; BOUNCE can put the recording in the file.
 - **FOLDERS** and **SEARCH**: your folders of pieces as playlists, **virtual folders** (PLAYED, STEMS READY and your own
   lists), and a search that ignores case, accents and punctuation; the pieces already separated show a green dot.
@@ -153,7 +153,28 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
 
 ---
 
-## 🎆 What's new in 11.9.4
+## 🎆 What's new in 11.9.5
+
+**11.9.5: drop a folder of piano samples whose keys are numbered from 1 to 88, and play it: PianoToLife finds the keys, the velocities and the round robins by itself. AUTO KEY hears the lowest notes better, and your sound can be exported at -12 LUFS for TikTok.**
+
+- **SAMPLER - keys numbered from 1 to 88** in the file names (1 = A0, 88 = C8, as a piano tuner counts): recognised when you
+  drop the folder, and checked against the sound. Before, these numbers were read as MIDI notes: the whole piano was 20
+  semitones too low.
+  - Several takes of each key (`48.wav`, `48(2).wav`, `48(3).wav`...): PianoToLife compares their levels, finds which ones are
+    **velocities** and which ones are **round robins**, and keeps one take for each velocity (REP gives every strike its own
+    variation). When it is not sure, it keeps them all, from the softest to the loudest.
+  - Tried on a free piano of 1894, 1,320 recordings: 88 keys, 5 velocities, 3 round robins, found from the files alone.
+- **SAMPLER - AUTO KEY, the lowest notes**: on a piano, the fundamental of A0 is often weaker than its harmonics, and A0 could be
+  heard as E2. PianoToLife now looks for the real note below, even on a piano whose bass is out of tune. On the same piano,
+  1,317 samples of 1,320 are placed on their key by their sound alone (1,264 before).
+- **SAMPLER - samples without a note in their names**: when you drop 12 samples or more and their names give no key, they are
+  placed by their sound, even with AUTO KEY off. Before, they all fell on one key.
+- **-12 LUFS (TikTok)**: a new level in **Normalise** of BOUNCE and SCORE VIDEO, and in **LEVEL** of the MEDIA player. It is one
+  gain on the whole sound, never a limiter: the dynamics of your piano are kept. When the peaks do not allow -12 LUFS, the
+  sound stays under the true-peak ceiling and BOUNCE tells you the level reached: a piano alone is often far below, a full
+  arrangement comes close.
+
+### Also in 11.9.4
 
 **11.9.4: open your sheet music as a PDF, write your fingerings on it, play it - PianoToLife reads the PDF scores made with a notation program, lets you annotate them, and keeps your favorites at hand.**
 

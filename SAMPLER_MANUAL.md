@@ -1,6 +1,6 @@
 # PianoToLife Sampler — User Manual
 
-*Version 11.9.4 · [Version française](MANUEL_SAMPLER.md) · General manual: [User Manual](USER_MANUAL.md)*
+*Version 11.9.5 · [Version française](MANUEL_SAMPLER.md) · General manual: [User Manual](USER_MANUAL.md)*
 
 PianoToLife's built-in sampler plays **your own piano samples** with all of PianoToLife's engines on top of
 them. This manual explains how to turn a folder of samples into a playable piano, what every button does, and
@@ -91,12 +91,18 @@ makes everything safer:
 | What | Write it as a separate word | Example |
 |---|---|---|
 | The key | note name or MIDI number (alone, or glued after letters) | `Piano_C4_mf.wav`, `Piano_F#7_p.wav`, `Piano_060_mf.wav`, `Piano-NP60-103.wav` |
+| The key, numbered from 1 to 88 (11.9.5) | the same number in every name, 1 = A0 .. 88 = C8; the takes of a key in brackets | `48.wav`, `48(2).wav`, `48(3).wav` |
 | The layer: dynamics | `ppp pp p mp mf f ff fff` | `Steinway_C4_mp.wav` |
 | The layer: velocity range | `1-12`, `033-064` | `Steinway_C4_033-064.wav` |
 | The layer: velocity | `v64`, `vel64` | `Steinway_C4_v64.wav` |
 | The layer: number | `layer3`, `L3`, `VL3`, `dyn3` | `Steinway_C4_L3.wav` |
 | The layer: velocity right after the key (10.3.8) | a number after the note | `Piano-A2-40.wav`, `Piano-NP60-103.wav` |
 | The layer: any number that follows the loudness (10.3.8) | found by comparing the numbers with the measured levels of the layers (a take or hammer-time number, in either direction) | `Piano_B3_M1_138_126.wav` |
+
+**Keys numbered from 1 to 88** (11.9.5): recognised when the whole folder is dropped (12 different keys at least, from the low
+notes to the high ones), and kept only if the sound agrees; else the numbers are read as before. With several takes a key,
+those of the same level are round robins (one is kept), those whose level steps are the velocities. The status line says
+"keys numbered 1 to 88 in the names: 1 = A0".
 
 Use **one style for the whole library**. A microphone (`mic2`) is never read as a layer. **Round robins** (`rr2`,
 `seq2`, or a last number right after the key when the name has a layer: `Piano_Dyn1_21_02`) are left out after the
@@ -151,7 +157,7 @@ settings), while you go on editing the one shown. Off by default.
 | Option | What it does | Default |
 |---|---|---|
 | **Reference** (Grand D / Grand B / Upright) | The piano whose loudness and brightness curves are used to place the layers and their gains | Grand B |
-| **AUTO KEY** | Each sample goes to the key of its sound (checked against its file name). Off: key from the file name, else where you drop it | On |
+| **AUTO KEY** | Each sample goes to the key of its sound (checked against its file name). Off: key from the file name, else where you drop it; 12 samples or more whose names give no key are placed by their sound all the same (11.9.5) | On |
 | **AUTO LAYERS** | Velocity ranges and gains placed on the reference. Off: the layers of a key share the velocities equally (or take the ranges written in the names) | On |
 | **Samples** (auto / Normalised / Not normalised, 10.3.8; next to AUTO LAYERS since 10.4.6) | How AUTO LAYERS and AUTO DYN order and place the layers of a key. **Not normalised** (the library keeps its dynamics): by their levels, on the reference's loudness curve. **Normalised** (every layer raised to the same level): by their brightness. **Auto**: by the levels when the layers of the key are more than 12 dB apart. AUTO DYN in auto also treats A4 as normalised when its layers peak at the same level. A change places every key again (keys set by hand kept). **Since 10.9.1, AUTO DYN tells you which one suits** (see AUTO DYN1 / AUTO DYN2) | Auto |
 | **AUTO NAME** | The dynamics, velocities or layer numbers in the file names set the order of the layers (safer when two layers sound alike). Since 11.3.4 also a dynamic with a layer number attached (*1pp*, *2mp*, *pp1*) | On |

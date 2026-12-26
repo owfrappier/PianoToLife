@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.9.4 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.9.5 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -831,6 +831,9 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     back to 0 at each piece and at each start. Double-click: 0.
   - **LEVEL** also at **-20 / -21 / -22 LUFS** and **CEIL.** down to **-7 dB** (11.2.0); LEVEL's gain then stays under
     the CEIL. chosen. BOUNCE's **Normalise** has the same three levels, and its true-peak ceiling goes down to -7 dBTP.
+  - **-12 LUFS** (11.9.5, for TikTok): in LEVEL, and in **Normalise** of BOUNCE and SCORE VIDEO. One gain, never a limiter: when
+    the peaks do not allow it, the sound stays under the ceiling, and BOUNCE tells you the level reached. In the player, put
+    CEIL. at -1 dB: at -7 dB, -12 LUFS is seldom reached.
   - **LYRICS** (11.2.0): PianoToLife listens to the **separated voice** of the piece (separated first if needed) and
     writes its lyrics in time — whisper.cpp with the Whisper *large-v3-turbo* model (MIT), on your computer. The model (1.6 GB) is
     downloaded once, the first time (a progress bar, CANCEL). **LANG**: AUTO or the language sung (helps short or
