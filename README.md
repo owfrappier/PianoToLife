@@ -11,7 +11,8 @@
   🎤 <b>A media player for the stage</b> — play any recording without its piano and without its voice, with the lyrics<br>
   in karaoke: made for piano bars, concerts, live shows and productions.<br><br>
   🎼 <b>Scores that follow the pianist</b> — your score, <b>a PDF</b> or a MusicXML (.mxl), scrolls with your playing: the bar you are in is found<br>
-  from the notes you play and the page moves on by itself, in any key. Write your fingerings on it as fast as you type. Recordings and MIDI takes are shown as<br>
+  from the notes you play and the page moves on by itself, in any key. Write your fingerings on it as fast as you type. <b>Any other PDF, even a scan</b>, opens<br>
+  page by page, turned with a Bluetooth page turner or a MIDI pedal. Recordings and MIDI takes are shown as<br>
   engraved scores too, made exact with the score of the piece, and exported as a video of the score playing.<br><br>
   💡 <b>Lights in time with the music</b> — the piece playing drives your lights program (SoundSwitch…) by MIDI:<br>
   its tempo, its bars and even its chord changes, divided by 2 or 4 from a pad.<br><br>
@@ -153,7 +154,40 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
 
 ---
 
-## 🎆 What's new in 11.9.5
+## 🎆 What's new in 11.9.6
+
+**11.9.6: any PDF on your piano, even a scan - up to 8 pages at a time, turned with a Bluetooth page turner, a MIDI pedal or the piano's left pedal, with your fingerings written on them. And the PDF scores PianoToLife reads now have their dynamics, trills and pedal, and the voice above the piano.**
+
+- **SCORE - any PDF, page by page**: a scan, or a PDF whose notes cannot be read, opens as its own pages. PianoToLife does not follow
+  your playing there: you turn the pages.
+  - **1, 2, 3, 4, 6 or 8 pages** at a time (8 on a wide screen: two rows of four), or **half a page** across the whole window, with notes
+    about twice as large. The white margins are left out. A cover can stay alone, so that 2-3, 4-5... are side by side.
+  - **Turn the pages** with a Bluetooth page turner (in its Page up / Page down mode, from any window of PianoToLife), a button or a
+    pedal of your MIDI controller, the left pedal of your piano, the keyboard, the wheel or a click. **One page at a time**: the page
+    already played changes, the others stay.
+  - **Write on the pages** (EDIT): fingerings, words, colours, glasses. The PDF itself is never changed.
+  - For a score PianoToLife has read, the **PDF** button goes from the score to the pages of the PDF and back.
+  - A PDF opens again at the page where you left it.
+- **SCREEN**, in the score's window: full screen (Esc: back), or another screen.
+- **PDF scores: much more is read.** Dynamics, hairpins, cresc. and dim., trills, mordents, turns and the pedal are read and drawn.
+  - Of 1,263 PDF scores that 11.9.5 refused, 1,237 are now read: PianoToLife knows the signs of music by their shape, even in a font it
+    has never seen.
+  - Triplets written without their 3, and bars where a rest is missing, are set the likeliest way. About 6 % of the bars are still
+    listed to check; a bar that is not listed can still hold a wrong note.
+  - A score already made from a PDF by an older version is made again by itself when you open it (its PDF beside it, and the score not
+    changed in another program). Your annotations are kept.
+- **The voice, or an instrument, above the piano** in the score's window: the staves are set together, note under note.
+- **NAMES**: the names of the notes far from the staff (C, D, E...), from the second ledger line on.
+- **Standalone - your sound card is remembered** (fix, after a user's report): the card chosen in Options was saved only at the very end of
+  the closing, and could be lost when Windows restarted. It is now saved at once, and a card that takes its place (yours
+  switched off or busy) is never kept instead of yours.
+- **Sampler Manual**: no need to rename your samples first. Drop the folder as it is; rename only what is not where it should be.
+
+**Credits (11.9.6)**: the shapes of the signs of music come from the fonts Bravura (Steinberg), Finale Maestro (MakeMusic), Leland
+(MuseScore), Leipzig (RISM), Gootville (Grzegorz Pruchniakowski) and Sebastian (Florian Kretlow and Ben Byram-Wigfield), all under the
+SIL Open Font License 1.1: [Score-fonts-OFL.txt](https://github.com/owfrappier/PianoToLife/blob/main/Score-fonts-OFL.txt).
+
+### Also in 11.9.5
 
 **11.9.5: drop a folder of piano samples whose keys are numbered from 1 to 88, and play it: PianoToLife finds the keys, the velocities and the round robins by itself. AUTO KEY hears the lowest notes better, and your sound can be exported at -12 LUFS for TikTok.**
 
@@ -1900,7 +1934,7 @@ PianoToLife settings.
 PianoToLife is developed by **Olivier Frappier**, pianist.
 The code was designed and written with the help of **Claude** (Anthropic) and other AI
 assistants, guided by many hours of listening tests and comparisons with real pianos.
-Built with the JUCE framework. Scores (11.9.0): drawn with the Bravura music font (Steinberg, SIL Open Font License 1.1). PDF scores (11.9.4): opened with PDFium (BSD). Stems on the Mac (11.8.2): run by ONNX Runtime (MIT) with CoreML. Note reading (11.8.0): the piano transcription model of Q. Kong et al. (CC BY 4.0,
+Built with the JUCE framework. Scores (11.9.0): drawn with the Bravura music font (Steinberg, SIL Open Font License 1.1). PDF scores (11.9.4): opened with PDFium (BSD); their signs known by the shapes of six music fonts (11.9.6, SIL Open Font License 1.1: Score-fonts-OFL.txt). Stems on the Mac (11.8.2): run by ONNX Runtime (MIT) with CoreML. Note reading (11.8.0): the piano transcription model of Q. Kong et al. (CC BY 4.0,
 with permission) and the singing transcription model of S. Yong, L. Su and J. Nam (MIT), run by ONNX Runtime (MIT).
 Photo in the Resonance drawer: Pexels, "Inside of a piano"
 (Pexels licence).

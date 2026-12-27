@@ -1,6 +1,6 @@
 # Sampler de PianoToLife — Manuel d'utilisation
 
-*Version 11.9.5 · [English version](SAMPLER_MANUAL.md) · Manuel général : [Manuel d'utilisation](MANUEL.md)*
+*Version 11.9.6 · [English version](SAMPLER_MANUAL.md) · Manuel général : [Manuel d'utilisation](MANUEL.md)*
 
 Le sampler intégré de PianoToLife joue **vos propres échantillons de piano**, avec tous les moteurs de PianoToLife
 par-dessus. Ce manuel explique comment transformer un dossier d'échantillons en piano jouable, ce que fait chaque
@@ -91,8 +91,8 @@ n'utilisez que des banques dont la licence le permet (depuis la 10.9.2, un popup
 déposés : ils gardent l'extension mais ne sont pas du NCW). Toutes les analyses (touche, niveau, brillance) se font **en
 stéréo**, canal par canal : une touche en opposition de phase entre deux micros espacés est mesurée comme on l'entend.
 
-**Nommer vos fichiers** (facultatif mais conseillé). PianoToLife trouve la touche d'après le son lui-même, mais un
-nom clair rend tout plus sûr :
+**Nommer vos fichiers** : rien à renommer d'abord. Déposez le dossier tel quel : PianoToLife lit les noms qu'il comprend, et trouve
+la touche et le niveau d'après le son. Ne renommez que si des échantillons ne sont pas à leur place ; voici les noms qu'il lit :
 
 | Quoi | À écrire comme un mot séparé | Exemple |
 |---|---|---|

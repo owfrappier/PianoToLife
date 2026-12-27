@@ -1,6 +1,6 @@
 # PianoToLife Sampler — User Manual
 
-*Version 11.9.5 · [Version française](MANUEL_SAMPLER.md) · General manual: [User Manual](USER_MANUAL.md)*
+*Version 11.9.6 · [Version française](MANUEL_SAMPLER.md) · General manual: [User Manual](USER_MANUAL.md)*
 
 PianoToLife's built-in sampler plays **your own piano samples** with all of PianoToLife's engines on top of
 them. This manual explains how to turn a folder of samples into a playable piano, what every button does, and
@@ -85,8 +85,8 @@ rewritten as WAV or FLAC in the set. Encrypted libraries are not read: use only 
 Every analysis (key, level, brightness) is made **in stereo**, channel by channel: a key out of phase between two
 spaced microphones is measured as you hear it.
 
-**Naming your files** (optional but recommended). PianoToLife finds the key from the sound itself, but a clear name
-makes everything safer:
+**Naming your files**: nothing to rename first. Drop the folder as it is: PianoToLife reads the names it understands, and finds the
+key and the loudness from the sound. Rename only if some samples are not where they should be; these are the names it reads:
 
 | What | Write it as a separate word | Example |
 |---|---|---|

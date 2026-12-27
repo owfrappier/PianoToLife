@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.9.5 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.9.6 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -1265,7 +1265,8 @@ Tout ceci fait partie de l'option MEDIA (voir MEDIA plus haut).
   - **L'étoile** (11.9.4), à côté de OPEN SCORE... : cette partition parmi vos favorites, ou non. PianoToLife retient
     l'emplacement du fichier, pas une copie : une favorite introuvable est montrée en gris ; cliquez dessus pour la retrouver
     ou l'enlever.
-  - **Une partition PDF** (11.9.4) : le PDF doit venir d'un logiciel de partition (MuseScore, Sibelius, Finale...). Les notes,
+  - **Une partition PDF** (11.9.4) : elle est lue quand elle vient d'un logiciel de partition (MuseScore, Sibelius, Finale...) ;
+    un scan est montré page par page (plus bas). Les notes,
     le rythme, les reprises et codas, le tempo et les noms d'accords sont lus sur votre ordinateur. À côté du PDF sont écrits
     **nom.mxl** (la partition, ouverte aussitôt ; vous pouvez l'ouvrir dans un logiciel de partition pour la corriger) et
     **nom.mid** (le morceau tel qu'il se joue, reprises suivies). Un .mxl du même nom qui ne vient pas de PianoToLife n'est
@@ -1273,9 +1274,32 @@ Tout ceci fait partie de l'option MEDIA (voir MEDIA plus haut).
     Un message dit ensuite combien de mesures ont été lues, **lesquelles vérifier** (leurs durées ne tombent pas juste ;
     comptées à partir de 1, levée comprise) et ce qui a été réparé. Une mesure non signalée peut quand même contenir une
     fausse note.
-    Pas lus : les scans, les PDF faits avec LilyPond ou Logic ; les liaisons de phrasé, nuances,
-    accents, doigtés, paroles ; les septolets. D'un système de plus de trois portées, la première et les deux dernières sont
-    lues.
+    Lus depuis la 11.9.6 : les nuances (pp à ff, sf...), les soufflets, cresc. et dim., les trilles, mordants et gruppettos, la
+    pédale (Ped. et crochets), les triolets écrits sans leur 3, et beaucoup de PDF refusés avant. Un .mxl fait par une version
+    plus ancienne est refait tout seul à l'ouverture, si son PDF est à côté et si vous ne l'avez pas modifié dans un autre
+    logiciel.
+    Pas lus : les liaisons de phrasé, accents, doigtés, paroles ; les trémolos, quartolets et septolets. D'un système de plus
+    de trois portées, la première et les deux dernières sont lues.
+  - **Un PDF page par page** (11.9.6) : un scan, ou un PDF qui ne peut pas être lu, s'ouvre avec ses propres pages, deux à la fois.
+    Leurs marges blanches sont enlevées. Là, PianoToLife ne suit pas votre jeu : c'est vous qui tournez les pages.
+    - **- / +** : une page, ou 2, 3, 4, 6 ou 8 pages à la fois (pour un écran large : PianoToLife les range dans les rangées qui donnent
+      les plus grandes notes, deux rangées de quatre sur un écran 21:9) ; ou une **demi-page** (half page) : le haut d'une page sur toute la largeur de la fenêtre, puis le
+      bas - les notes sont environ deux fois plus grandes qu'avec deux pages. La page est coupée entre deux lignes de musique.
+    - **La première page seule** (dans TURN... ; 2, 4, 6 ou 8 pages) : pour un PDF qui commence par une couverture ou une
+      image, une place vide est laissée avant la page 1, et 2-3, 4-5... sont côte à côte. C'est retenu pour chaque PDF.
+    - **PDF** : pour une partition lue, ce bouton passe de la partition aux pages du PDF, et retour (pour comparer une mesure).
+      PianoToLife retient votre choix pour chaque partition, et rouvre un PDF à la page où vous l'avez laissé.
+    - **Tourner les pages** : un clic à droite ou à gauche, la molette, **Page haut / Page bas**, les flèches, Espace.
+    - **Un pédalier Bluetooth** est un petit clavier : choisissez son réglage **Page haut / Page bas** (Page up / Page down), et
+      associez-le dans les réglages Bluetooth de l'ordinateur. Ces deux touches tournent les pages depuis toutes les fenêtres
+      de PianoToLife (PianoToLife doit être le programme au premier plan).
+    - **TURN...** : un bouton ou une pédale de votre contrôleur **MIDI** pour la page suivante et la précédente (LEARN), ou la
+      pédale de gauche de votre piano : elle tourne les pages tant qu'elles sont affichées, et redevient l'una corda le reste
+      du temps. **Une page à la fois** (one page at a time) : la page déjà jouée change, les autres restent ; un trait bleu marque
+      la page à jouer.
+    - **EDIT** : FINGERS (cliquez un endroit, tapez 1 à 5), TEXT, COLOUR (tirez un cadre ; cliquez-le : une autre couleur, puis
+      rien) et GLASSES s'écrivent sur la page. Glissez une annotation pour la déplacer ; Retour arrière efface le doigt choisi.
+      Le PDF n'est jamais modifié. Les annotations des pages et celles de la partition sont séparées.
   - La partition est mise en lignes, comme une page imprimée. **- / + bars a line** : un maximum de mesures par ligne
     (une ligne trop serrée pour être lue passe sa dernière mesure à la suivante). **- / + lines** : les lignes de la
     page ; moins de lignes, des portées plus grandes.
@@ -1287,8 +1311,11 @@ Tout ceci fait partie de l'option MEDIA (voir MEDIA plus haut).
     **La molette** : regarder ailleurs dans le morceau ; la prochaine mesure jouée ramène la page.
   - **- / + transpose** (-12 à +12) : la partition réécrite dans un autre ton, avec son armure et ses altérations.
     Jouez-la dans ce ton : la page vous suit. Non retenu à la fermeture de PianoToLife.
-  - **La partie** : quand le fichier en contient plusieurs (une voix et un piano...), une liste choisit celle qui est
-    montrée ; le piano (la partie sur deux portées) par défaut. Une partie sur une portée est dessinée sur une portée.
+  - **La partie** : quand le fichier contient une voix ou un instrument et un piano, les deux sont montrés, la voix au-dessus du
+    piano (11.9.6) ; une liste choisit l'un ou l'autre. La page suit le piano. Une partie sur une portée est dessinée sur une
+    portée.
+  - **NAMES** (11.9.6) : le nom des notes loin de la portée (C, D, E...), à partir de la deuxième ligne supplémentaire ; un seul nom
+    par accord.
   - **EDIT** (11.9.4) : écrire sur la partition. Une deuxième rangée de boutons s'ouvre ; Échap ou EDIT la ferme, ce que vous
     avez écrit reste affiché.
     - **FINGERS** : la note à doigter est entourée en orange. **1 à 5** écrit le doigt et passe à la note suivante (un accord :
@@ -1304,10 +1331,11 @@ Tout ceci fait partie de l'option MEDIA (voir MEDIA plus haut).
     deux fichiers ensemble quand vous les déplacez. Une annotation appartient à sa note : elle la suit quel que soit le nombre
     de mesures par ligne. Quand la partition est transposée, les doigtés sont en gris (ils conviennent rarement à un autre
     ton). Les annotations ne sont pas montrées dans SCORE VIDEO, dans le VIEW MIDI ni dans les exports.
-  - **Un autre écran** : clic droit sur SCORE, fenêtre ouverte - cet écran, ou l'écran 1, 2, 3...
+  - **SCREEN** (11.9.6) : plein écran (Échap : retour à la fenêtre), l'écran de la fenêtre principale de PianoToLife, l'écran principal, ou
+    l'écran 1, 2, 3... Le même menu : clic droit dans la fenêtre, ou sur SCORE quand elle est ouverte.
   - Il lui faut les notes d'un clavier MIDI (il n'écoute pas un piano acoustique).
-  - Pas encore dessinés dans cette fenêtre : les liaisons de phrasé, et les liaisons de tenue, pédales et soufflets qui
-    passent d'une ligne à l'autre ; les accords chiffrés ; une seule partie à la fois.
+  - Pas encore dessinés dans cette fenêtre : les liaisons de phrasé, et les liaisons de tenue qui passent d'une ligne à l'autre ;
+    les accords chiffrés.
 - **SCORE VIDEO** (deuxième ligne du VIEW MIDI et de MAGIC VIEW) : une vidéo de la partition qui apparaît au fil du jeu.
   - Dans le **VIEW MIDI** : une seule fenêtre - **SCORE (MusicXML)...** ou **NONE**, l'image, la vue, les réglages du
     son (ceux du BOUNCE) - puis **Export...** demande le fichier. Le son est votre MIDI joué par votre piano.

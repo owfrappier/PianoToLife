@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.9.5 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.9.6 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -1159,14 +1159,37 @@ All of this is part of the MEDIA option (see MEDIA above).
     open closes it. The last score comes back by itself.
   - **The star** (11.9.4), beside OPEN SCORE...: this score among your favorites, or not. PianoToLife keeps the place of the
     file, not a copy: a favorite that is not found is shown in grey; click it to find it again or to remove it.
-  - **A PDF score** (11.9.4): the PDF must come from a notation program (MuseScore, Sibelius, Finale...). Its notes, rhythm,
+  - **A PDF score** (11.9.4): it is read when it comes from a notation program (MuseScore, Sibelius, Finale...); a scan is
+    shown page by page (below). Its notes, rhythm,
     repeats and codas, tempo and chord names are read on your computer. Beside the PDF are written **name.mxl** (the score,
     opened at once; you can open it in a notation program to correct it) and **name.mid** (the piece as it is played, repeats
     followed). A .mxl of the same name that does not come from PianoToLife is never replaced.
     A message then says how many bars were read, **which ones to check** (their durations do not add up; counted from 1, a
     pickup bar included) and what was repaired. A bar that is not listed can still hold a wrong note.
-    Not read: scans, PDFs made with LilyPond or Logic; slurs, dynamics, accents, fingerings, words;
-    septuplets. Of a system of more than three staves, the first and the last two are read.
+    Read since 11.9.6: the dynamics (pp to ff, sf...), hairpins, cresc. and dim., trills, mordents and turns, the pedal
+    (Ped. and brackets), triplets written without their 3, and many PDFs refused before. A .mxl made by an older version is
+    made again by itself when you open it, if its PDF is beside it and you have not changed it in another program.
+    Not read: slurs, accents, fingerings, lyrics; tremolos, quadruplets, septuplets. Of a system of more than three staves,
+    the first and the last two are read.
+  - **A PDF page by page** (11.9.6): a scan, or a PDF that cannot be read, opens as its own pages, two at a time. Their white margins are left
+    out. There, PianoToLife does not follow your playing: you turn the pages.
+    - **- / +**: one page, or 2, 3, 4, 6 or 8 pages at a time (for a wide screen: PianoToLife sets them in the rows that give the largest
+      notes, two rows of four on a 21:9 screen); or **half page**: the top of a page across the whole window, then the bottom - the notes are about
+      twice as large as with two pages. The page is cut between two lines of music.
+    - **The first page alone** (in TURN...; 2, 4, 6 or 8 pages): for a PDF that starts with a cover or a picture, an empty place
+      is left before page 1, and 2-3, 4-5... are side by side. It is remembered for each PDF.
+    - **PDF**: for a score that was read, this button goes from the score to the pages of the PDF and back (to compare a bar).
+      PianoToLife remembers your choice for each score, and opens a PDF at the page where you left it.
+    - **Turning the pages**: a click at the right or at the left, the wheel, **Page up / Page down**, the arrows, Space.
+    - **A Bluetooth page turner** is a small keyboard: choose its **Page up / Page down** mode, and pair it in the Bluetooth
+      settings of your computer. These two keys turn the pages from any window of PianoToLife (PianoToLife must be the
+      program in front).
+    - **TURN...**: a button or a pedal of your **MIDI** controller for the next and the previous page (LEARN), or the left pedal
+      of your piano: it turns the pages while they are shown, and is the una corda again the rest of the time. **One page
+      at a time**: the page already played changes, the others stay; a blue line marks the page to play.
+    - **EDIT**: FINGERS (click a place, type 1 to 5), TEXT, COLOUR (drag a box; click it: another colour, then nothing) and
+      GLASSES are written on the page. Drag a mark to move it; Backspace erases the finger chosen. The PDF is never
+      changed. The marks of the pages and those of the score are separate.
   - The score is laid out in lines, like a printed page. **- / + bars a line**: a maximum (a line too tight to read
     gives its last bar to the next one). **- / + lines**: the lines on the page; fewer lines, larger staves.
   - **Following**: play, and the bar you are in is found from your notes and highlighted. The line you play stays second
@@ -1176,8 +1199,9 @@ All of this is part of the MEDIA option (see MEDIA above).
     the piece; the next bar you play brings the page back.
   - **- / + transpose** (-12 to +12): the score rewritten in another key, with its key signature and accidentals. Play
     it in that key: the page follows you. Not kept when PianoToLife is closed.
-  - **The part**: when the file has several (a voice and a piano...), a list chooses the one shown; the piano (the part
-    on two staves) by default. A part on one staff is drawn on one staff.
+  - **The part**: when the file has a voice or an instrument and a piano, both are shown, the voice above the piano (11.9.6); a
+    list chooses one or the other. The page follows the piano. A part on one staff is drawn on one staff.
+  - **NAMES** (11.9.6): the names of the notes far from the staff (C, D, E...), from the second ledger line on; one name a chord.
   - **EDIT** (11.9.4): write on the score. A second row of buttons opens; Esc or EDIT closes it, what you wrote stays shown.
     - **FINGERS**: the note to finger is circled in orange. **1 to 5** writes the finger and goes to the next note (a chord:
       from its lowest note to its highest). **Space** or Right: skip. Left: go back. **Backspace**: go back and erase.
@@ -1192,10 +1216,10 @@ All of this is part of the MEDIA option (see MEDIA above).
     together when you move them. A mark belongs to its note: it follows it whatever the bars a line. When the score is
     transposed, the fingerings are shown in grey (they seldom suit another key). The marks are not shown in SCORE VIDEO,
     in the MIDI view nor in the exports.
-  - **Another screen**: right-click SCORE while the window is open - this screen, or screen 1, 2, 3...
+  - **SCREEN** (11.9.6): full screen (Esc: back to a window), the screen of PianoToLife's main window, the main screen, or screen 1, 2, 3...
+    The same menu: a right-click in the window, or on SCORE while it is open.
   - It needs the notes of a MIDI keyboard (it does not listen to an acoustic piano).
-  - Not drawn yet in this window: slurs, and the ties, pedal lines and hairpins that run from one line to the next;
-    chord symbols; one part at a time.
+  - Not drawn yet in this window: slurs, and the ties that run from one line to the next; chord symbols.
 - **SCORE VIDEO** (second line of the MIDI view and of MAGIC VIEW): a video of the score appearing as it is played.
   - In the **MIDI view**: one window - **SCORE (MusicXML)...** or **NONE**, the picture, the view, the sound's settings
     (those of BOUNCE) - then **Export...** asks the file. The sound is your MIDI bounced through your piano.
