@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.9.6 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.9.7 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -602,7 +602,10 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
   *P2L-date-time.mid* in the LOAD MIDI folder, with no window; since 11.1.6 the save window of a take proposes the same
   name. Right-click on REC (11.1.6) also switches **REC and PLAY with the audio of the MEDIA player (SYNC)**, the same
   setting as in the MEDIA window.
-  **Recent** (11.1.2): LOAD MIDI and the media player's LOAD... list the 5 pieces played last.
+  **Recent** (11.1.2): LOAD MIDI and the media player's LOAD... list the 5 pieces played last, and since 11.9.7 the 5 **playlists**
+  opened last (an .m3u or a folder). At the bottom of both menus, **Clear the recent files and playlists** empties these lists; no
+  file is touched. **Clear the playlist (unload)** takes the piece or the playlist out of the player: nothing comes back at the
+  next start.
   **METRO** (10.4.2): click = metronome on / off (the button shows the tempo); right-click = tempo (30–360 BPM, TAP),
   bar (none, 1/1, 2/2, 2/4, 3/4, 4/4, 5/4, 8/4, 3/8, 6/8, 7/8, 8/8, 9/8, 12/8 — first beat accented, the groups lighter), sound (wood or beep), volume and **count-in**. It is heard only — never in a
   bounce nor in the MIDI take. With the metronome on, REC starts on a bar (after one bar of count-in when ticked) and
@@ -724,6 +727,11 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     bass was doubled in the stems (two heads of the model giving the same bass) - BASS was too loud and SOLO OTHER held an
     inverted bass; pieces already separated are corrected without a new separation. The high part of the cymbals is not
     always all taken: what stays is heard in OTHER.
+  - **KEEP BACKING** (11.9.7, at the right of the singers' line; also in the right-click menu of MUTE VOICE; off by default, your
+    choice remembered): with MUTE VOICE or the singers' buttons, the lead singer goes and the **backing vocals stay**. PianoToLife finds
+    them at the left and right of the stereo picture, the lead being in the middle: nothing is separated again, and pieces
+    already separated have it at once. It depends on the mix: no effect on a mono recording; backing vocals placed in the
+    middle go with the lead; a lead doubled left and right stays in part; a little of the lead's reverb or "s" can be heard.
   - **In the player too** (11.1.1): **NO VOICE / NO PIANO / CLEAN** under REC and PLAY, with the progress and
     **CANCEL** — the same switches as in CHORDS.
   - **FAST / QUALITY** (11.1.4, in the player and in CHORDS): **QUALITY** = the best separation (11.8.2: on the Mac's
@@ -791,6 +799,13 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     voice, the piano's right hand, OTHER's upper notes; below: the bass, the left hand, OTHER's lower notes (notes that
     start together on a staff make a chord). EXPORT from ALL 4: one part on two staves (the MIDI keeps a track a part).
     When the key is found from the notes (a MIDI file), E-flat minor is written in flats, as CHORDS writes it.
+  - **NAMES** (11.9.7, right of EXPORT when STAFF or ALL is shown; also in the MIDI player's VIEW, second line): the names of the
+    notes far from the staff (C, D, E...), from the second ledger line on, as in SCORE. The staves are a little smaller to make
+    room; the PDF of EXPORT has the names too. Not on the engraved score (IMPROVE WITH SCORE).
+  - **VOICE with a lot of reverb** (11.9.7): when the voice goes on ringing after its phrases (a hall, a church, an old recording),
+    PianoToLife reads it a second time with its echo lowered, to find where the notes start; their pitch is still measured on the
+    voice itself. More right notes, and a few more extra ones. The first reading of such a piece takes about twice as long. Each
+    piece already read is read again once.
   - **EXPORT** (11.7.2, right of PLAY; "ANALYSING..." until CHORDS and the view's notes are ready): the system's Save
     window - the folder's name (the piece's by default) and where; in it, named as the folder: **.pdf** (the view's staves
     on white paper, A4, 4 bars a line, ready to print - drawn by PianoToLife, no other program), **.musicxml** (for a
@@ -1159,6 +1174,15 @@ All of this is part of the MEDIA option (see MEDIA above).
     open closes it. The last score comes back by itself.
   - **The star** (11.9.4), beside OPEN SCORE...: this score among your favorites, or not. PianoToLife keeps the place of the
     file, not a copy: a favorite that is not found is shown in grey; click it to find it again or to remove it.
+  - **LIST** (11.9.7, right of the star): the scores of a concert, in their order (.mxl and PDF together). **ADD...** (this score,
+    favorites, recent ones, files), **UP / DOWN / REMOVE / CLEAR**, then **START FROM THIS PIECE**. Turning past the last page
+    opens the next piece at its first page; going back from the first page opens the piece before at its last page. The top of the
+    window shows where you are and what comes next. A file that is not found is skipped, and PianoToLife says so.
+    - The name at the top of the panel opens the menu of **your lists**: a new one, rename, copy, delete.
+    - The pages turn with the same pedals and keys as a PDF (**PEDAL...** opens the same menu as TURN...). The left pedal of your
+      piano turns only PDF pages: on a score that follows you it stays the una corda.
+    - For 0.7 second after a piece has opened, a second press does nothing. The wheel and EDIT never change the piece. Opening a
+      score from the SCORE menu leaves the list.
   - **A PDF score** (11.9.4): it is read when it comes from a notation program (MuseScore, Sibelius, Finale...); a scan is
     shown page by page (below). Its notes, rhythm,
     repeats and codas, tempo and chord names are read on your computer. Beside the PDF are written **name.mxl** (the score,
@@ -1179,6 +1203,8 @@ All of this is part of the MEDIA option (see MEDIA above).
     - **The first page alone** (in TURN...; 2, 4, 6 or 8 pages): for a PDF that starts with a cover or a picture, an empty place
       is left before page 1, and 2-3, 4-5... are side by side. It is remembered for each PDF.
     - **PDF**: for a score that was read, this button goes from the score to the pages of the PDF and back (to compare a bar).
+      Since 11.9.7 it opens the page of the bar you are at and lights that bar for two seconds; the same bar is there when you
+      come back (a score that does not come from this PDF: about the same place).
       PianoToLife remembers your choice for each score, and opens a PDF at the page where you left it.
     - **Turning the pages**: a click at the right or at the left, the wheel, **Page up / Page down**, the arrows, Space.
     - **A Bluetooth page turner** is a small keyboard: choose its **Page up / Page down** mode, and pair it in the Bluetooth

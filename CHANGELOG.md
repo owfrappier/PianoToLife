@@ -2,6 +2,28 @@
 
 Every version, the newest first. The [README](README.md) shows what PianoToLife does today.
 
+## 11.9.7
+
+**11.9.7: mute the lead singer and keep the backing vocals; the scores of your concert in one list, the last page turned opens the next piece; and your recent playlists in one click.**
+
+- **KEEP BACKING** (MEDIA, at the right of the singers' line, or right-click on MUTE VOICE): the lead singer goes, **the backing vocals stay**.
+  - Nothing is separated again: the pieces you have already separated have it at once.
+  - PianoToLife finds the backing vocals at the left and right of the stereo picture, so it depends on the mix: no effect on a mono
+    recording, and backing vocals placed in the middle go with the lead. A little of the lead's reverb can be heard.
+- **SCORE - LIST: the scores of a concert, in their order** (.mxl and PDF together). Turn past the last page: the next piece opens. Go back
+  from the first page: the piece before opens at its last page. The window shows what comes next.
+  - Several lists, each with its name. The same pedals and page turners as for the PDF pages.
+- **SCORE - from the score to its PDF, at the same bar**: the PDF button opens the page of the bar you are at, and lights that bar for two
+  seconds. The same bar is there when you come back.
+- **MAGIC VIEW - NAMES**: the names of the notes far from the staff (C, D, E...), from the second ledger line on, as in SCORE. Also in the
+  MIDI player's VIEW, and in the PDF of EXPORT.
+- **MAGIC VIEW - VOICE reads voices with a lot of reverb better** (a hall, a church, an old recording): more right notes, with a few more
+  extra ones. The other voices are read as before. Each piece already read is read again once.
+- **Recent playlists** (after a user's request): the last five playlists or folders opened are in the LOAD menus of MEDIA and of the MIDI
+  player.
+  - **Clear the recent files and playlists** empties the lists in one click (SCORE has it too; your favorites stay). No file is touched.
+  - **Clear the playlist (unload)**, now in LOAD MIDI too: nothing comes back at the next start.
+
 ## 11.9.6
 
 **11.9.6: any PDF on your piano, even a scan - up to 8 pages at a time, turned with a Bluetooth page turner, a MIDI pedal or the piano's left pedal, with your fingerings written on them. And the PDF scores PianoToLife reads now have their dynamics, trills and pedal, and the voice above the piano.**

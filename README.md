@@ -8,11 +8,11 @@
   (most virtual pianos ignore them). Your piano, as you know it, but alive.<br><br>
   🎚️ <b>A complete sampler made for the piano</b> — load any sampled piano or your own recordings: fast mapping tools<br>
   made only for pianos (layers, attacks, hammer colour and strike, several microphones), everything general-purpose samplers lack.<br><br>
-  🎤 <b>A media player for the stage</b> — play any recording without its piano and without its voice, with the lyrics<br>
-  in karaoke: made for piano bars, concerts, live shows and productions.<br><br>
+  🎤 <b>A media player for the stage</b> — play any recording without its piano and without its voice (<b>the backing vocals<br>
+  can stay</b>), with the lyrics in karaoke: made for piano bars, concerts, live shows and productions.<br><br>
   🎼 <b>Scores that follow the pianist</b> — your score, <b>a PDF</b> or a MusicXML (.mxl), scrolls with your playing: the bar you are in is found<br>
   from the notes you play and the page moves on by itself, in any key. Write your fingerings on it as fast as you type. <b>Any other PDF, even a scan</b>, opens<br>
-  page by page, turned with a Bluetooth page turner or a MIDI pedal. Recordings and MIDI takes are shown as<br>
+  page by page, turned with a Bluetooth page turner or a MIDI pedal, and a whole concert follows in one list. Recordings and MIDI takes are shown as<br>
   engraved scores too, made exact with the score of the piece, and exported as a video of the score playing.<br><br>
   💡 <b>Lights in time with the music</b> — the piece playing drives your lights program (SoundSwitch…) by MIDI:<br>
   its tempo, its bars and even its chord changes, divided by 2 or 4 from a pad.<br><br>
@@ -154,7 +154,29 @@ Load a song, a playlist, a folder or a video, and play your piano with it. The M
 
 ---
 
-## 🎆 What's new in 11.9.6
+## 🎆 What's new in 11.9.7
+
+**11.9.7: mute the lead singer and keep the backing vocals; the scores of your concert in one list, the last page turned opens the next piece; and your recent playlists in one click.**
+
+- **KEEP BACKING** (MEDIA, at the right of the singers' line, or right-click on MUTE VOICE): the lead singer goes, **the backing vocals stay**.
+  - Nothing is separated again: the pieces you have already separated have it at once.
+  - PianoToLife finds the backing vocals at the left and right of the stereo picture, so it depends on the mix: no effect on a mono
+    recording, and backing vocals placed in the middle go with the lead. A little of the lead's reverb can be heard.
+- **SCORE - LIST: the scores of a concert, in their order** (.mxl and PDF together). Turn past the last page: the next piece opens. Go back
+  from the first page: the piece before opens at its last page. The window shows what comes next.
+  - Several lists, each with its name. The same pedals and page turners as for the PDF pages.
+- **SCORE - from the score to its PDF, at the same bar**: the PDF button opens the page of the bar you are at, and lights that bar for two
+  seconds. The same bar is there when you come back.
+- **MAGIC VIEW - NAMES**: the names of the notes far from the staff (C, D, E...), from the second ledger line on, as in SCORE. Also in the
+  MIDI player's VIEW, and in the PDF of EXPORT.
+- **MAGIC VIEW - VOICE reads voices with a lot of reverb better** (a hall, a church, an old recording): more right notes, with a few more
+  extra ones. The other voices are read as before. Each piece already read is read again once.
+- **Recent playlists** (after a user's request): the last five playlists or folders opened are in the LOAD menus of MEDIA and of the MIDI
+  player.
+  - **Clear the recent files and playlists** empties the lists in one click (SCORE has it too; your favorites stay). No file is touched.
+  - **Clear the playlist (unload)**, now in LOAD MIDI too: nothing comes back at the next start.
+
+### Also in 11.9.6
 
 **11.9.6: any PDF on your piano, even a scan - up to 8 pages at a time, turned with a Bluetooth page turner, a MIDI pedal or the piano's left pedal, with your fingerings written on them. And the PDF scores PianoToLife reads now have their dynamics, trills and pedal, and the voice above the piano.**
 

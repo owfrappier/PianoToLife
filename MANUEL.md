@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.9.6 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.9.7 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -649,7 +649,10 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
   prise aussitôt sous *P2L-date-heure.mid* dans le dossier de LOAD MIDI, sans fenêtre ; depuis la 11.1.6, la fenêtre
   d'enregistrement d'une prise propose le même nom. Le clic droit sur REC (11.1.6) active aussi **REC and PLAY with the
   audio of the MEDIA player (SYNC)**, le même réglage que dans la fenêtre MEDIA.
-  **Recent** (11.1.2) : LOAD MIDI et le LOAD... du lecteur média listent les 5 derniers morceaux joués.
+  **Recent** (11.1.2) : LOAD MIDI et le LOAD... du lecteur média listent les 5 derniers morceaux joués et, depuis la 11.9.7, les 5
+  dernières **listes de lecture** ouvertes (un .m3u ou un dossier). En bas des deux menus, **Clear the recent files and playlists**
+  vide ces listes ; aucun fichier n'est touché. **Clear the playlist (unload)** retire le morceau ou la liste du lecteur : rien ne
+  revient au démarrage suivant.
   **METRO** (10.4.2) : clic = métronome marche / arrêt (le bouton affiche le tempo) ; clic droit = tempo (30–360 BPM,
   TAP), mesure (aucune, 1/1, 2/2, 2/4, 3/4, 4/4, 5/4, 8/4, 3/8, 6/8, 7/8, 8/8, 9/8, 12/8 — premier temps accentué, les groupes plus légèrement), son (bois ou bip), volume et **décompte**. On l'entend seulement — jamais
   dans un bounce ni dans la prise MIDI. Métronome en marche, REC démarre sur une mesure (après une mesure de décompte
@@ -782,6 +785,12 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     Corrigé aussi en 11.7.6 : la basse était doublée dans les stems (deux têtes du modèle donnant la même basse) - BASS
     était trop fort et SOLO OTHER contenait une basse inversée ; les morceaux déjà séparés sont corrigés sans nouvelle
     séparation. Le haut des cymbales n'est pas toujours pris en entier : ce qui reste s'entend dans OTHER.
+  - **KEEP BACKING** (11.9.7, à droite de la ligne des chanteurs ; aussi dans le menu du clic droit sur MUTE VOICE ; éteint par
+    défaut, votre choix est retenu) : avec MUTE VOICE ou les boutons des chanteurs, le chanteur principal part et les **chœurs
+    restent**. PianoToLife les trouve à gauche et à droite de l'image stéréo, le chanteur étant au milieu : rien n'est séparé de
+    nouveau, et les morceaux déjà séparés en profitent tout de suite. Cela dépend du mixage : aucun effet sur un enregistrement
+    mono ; des chœurs placés au milieu partent avec le chanteur ; un chanteur doublé à gauche et à droite reste en partie ; un
+    peu de la réverbération ou des « s » du chanteur peut s'entendre.
   - **Aussi dans le lecteur** (11.1.1) : **NO VOICE / NO PIANO / CLEAN** sous REC and PLAY, avec la progression et
     **CANCEL** — les mêmes interrupteurs que dans CHORDS.
   - **FAST / QUALITY** (11.1.4, dans le lecteur et dans CHORDS) : **QUALITY** = la meilleure séparation (11.8.2 : sur la
@@ -859,6 +868,13 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     les notes graves d'OTHER (les notes qui commencent ensemble sur une portée forment un accord). EXPORT depuis ALL 4 :
     une partie sur deux portées (le MIDI garde une piste par partie). Quand la tonalité est trouvée à partir des notes
     (un fichier MIDI), mi bémol mineur s'écrit en bémols, comme dans CHORDS.
+  - **NAMES** (11.9.7, à droite d'EXPORT quand STAFF ou ALL est affiché ; aussi dans le VIEW du lecteur MIDI, deuxième ligne) : le nom
+    des notes loin de la portée (C, D, E...), à partir de la deuxième ligne supplémentaire, comme dans SCORE. Les portées sont un
+    peu plus petites pour faire la place ; le PDF d'EXPORT a les noms aussi. Pas sur la partition gravée (IMPROVE WITH SCORE).
+  - **VOICE avec beaucoup de réverbération** (11.9.7) : quand la voix continue de résonner après ses phrases (une salle, une église,
+    un enregistrement ancien), PianoToLife la lit une deuxième fois avec son écho atténué, pour trouver où commencent les notes ;
+    leur hauteur est toujours mesurée sur la voix elle-même. Plus de notes justes, et quelques notes en trop de plus. La première
+    lecture d'un tel morceau est environ deux fois plus longue. Chaque morceau déjà lu est relu une fois.
   - **EXPORT** (11.7.2, à droite de PLAY ; « ANALYSING... » tant que CHORDS et les notes de la vue ne sont pas prêts) : la
     fenêtre Enregistrer du système - le nom du dossier (celui du morceau par défaut) et l'endroit ; dedans, au nom du
     dossier : **.pdf** (les portées de la vue sur fond blanc, A4, 4 mesures par ligne, prêt à imprimer - dessiné par
@@ -1265,6 +1281,16 @@ Tout ceci fait partie de l'option MEDIA (voir MEDIA plus haut).
   - **L'étoile** (11.9.4), à côté de OPEN SCORE... : cette partition parmi vos favorites, ou non. PianoToLife retient
     l'emplacement du fichier, pas une copie : une favorite introuvable est montrée en gris ; cliquez dessus pour la retrouver
     ou l'enlever.
+  - **LIST** (11.9.7, à droite de l'étoile) : les partitions d'un concert, dans l'ordre (.mxl et PDF ensemble). **ADD...** (cette
+    partition, les favorites, les récentes, des fichiers), **UP / DOWN / REMOVE / CLEAR**, puis **START FROM THIS PIECE**. Tourner
+    après la dernière page ouvre le morceau suivant à sa première page ; reculer depuis la première page ouvre le morceau d'avant à
+    sa dernière page. Le haut de la fenêtre montre où vous en êtes et ce qui vient ensuite. Un fichier introuvable est sauté, et
+    PianoToLife le dit.
+    - Le nom en haut du panneau ouvre le menu de **vos listes** : une nouvelle, renommer, copier, supprimer.
+    - Les pages tournent avec les mêmes pédales et touches qu'un PDF (**PEDAL...** ouvre le même menu que TURN...). La pédale de gauche
+      de votre piano ne tourne que les pages d'un PDF : sur une partition qui vous suit, elle reste l'una corda.
+    - Pendant 0,7 seconde après l'ouverture d'un morceau, un second appui ne fait rien. La molette et EDIT ne changent jamais de
+      morceau. Ouvrir une partition par le menu SCORE fait sortir de la liste.
   - **Une partition PDF** (11.9.4) : elle est lue quand elle vient d'un logiciel de partition (MuseScore, Sibelius, Finale...) ;
     un scan est montré page par page (plus bas). Les notes,
     le rythme, les reprises et codas, le tempo et les noms d'accords sont lus sur votre ordinateur. À côté du PDF sont écrits
@@ -1288,6 +1314,8 @@ Tout ceci fait partie de l'option MEDIA (voir MEDIA plus haut).
     - **La première page seule** (dans TURN... ; 2, 4, 6 ou 8 pages) : pour un PDF qui commence par une couverture ou une
       image, une place vide est laissée avant la page 1, et 2-3, 4-5... sont côte à côte. C'est retenu pour chaque PDF.
     - **PDF** : pour une partition lue, ce bouton passe de la partition aux pages du PDF, et retour (pour comparer une mesure).
+      Depuis la 11.9.7, il ouvre la page de la mesure où vous êtes et éclaire cette mesure pendant deux secondes ; vous retrouvez la
+      même mesure au retour (une partition qui ne vient pas de ce PDF : à peu près au même endroit).
       PianoToLife retient votre choix pour chaque partition, et rouvre un PDF à la page où vous l'avez laissé.
     - **Tourner les pages** : un clic à droite ou à gauche, la molette, **Page haut / Page bas**, les flèches, Espace.
     - **Un pédalier Bluetooth** est un petit clavier : choisissez son réglage **Page haut / Page bas** (Page up / Page down), et
