@@ -2,6 +2,38 @@
 
 Every version, the newest first. The [README](README.md) shows what PianoToLife does today.
 
+## 11.9.8
+
+**11.9.8: MAGIC VIEW writes a recording as a real engraved score, with its bars found by listening; with the score of the piece, every part is on the same bars; and what has been read is kept when you close PianoToLife.**
+
+- **MAGIC VIEW - an engraved score, even without the .mxl**: PIANO, VOICE, OTHER, BASS and the ALL views are now drawn like a printed score.
+  - Triplets, sextuplets, thirty-second notes and short grace notes are written as such.
+  - It is a reading of the sound: some notes and some bars can still be wrong. With the score of the piece (IMPROVE WITH SCORE), the piano is
+    written as in the score.
+- **The bars are found by listening to the recording**, with a new model, even when the playing is free.
+  - The bar button opens a menu: AUTO, 4/4, 3/4, 2/4, 2/2, 6/4, 3/8, 6/8, 9/8, 12/8, or **No bars** (the notes as they are played). Your
+    choice is kept for each piece. When AUTO is wrong (a slow 6/8 is often heard as 3/4), choose the bar there.
+- **IMPROVE WITH SCORE follows the pianist better**: chords repeated several times, long trills, a repeat played but not written in the score,
+  an orchestra playing alone before the piano. A piano written as two instruments (one for each hand) is read too.
+  - **In the ALL views, all the parts are on the bars of the score**, with its bar numbers.
+  - The score is kept for each piece: change piece, come back, it is still there.
+- **The MIDI player's VIEW uses the same bars**: a take played without a metronome is written in better bars.
+- **SCORE VIDEO of a take played over a recording**: mute the piano of a concerto, record yours with REC, and the video can have your piano
+  **and the orchestra**, with the score following your playing.
+- **What has been read is kept on the disk**: chords, notes and bars are no longer read again each time you start PianoToLife. The first time a
+  piece is opened in this version, some of it is read once more.
+  - **Read the piece again** (right-click on IMPROVE WITH SCORE) starts the notes and the bars afresh.
+- **A bar to move in the piece**, right of the time, in MAGIC VIEW and in VIEW: click or drag.
+- **Fixes**:
+  - MAGIC VIEW could go on showing the reading of the whole recording once the stems were there: it now looks for them again when it opens, at
+    PLAY and at STOP.
+  - Scores with repeats lost some 8va signs, pedal marks and hairpins in IMPROVE WITH SCORE and in SCORE VIDEO; 15ma was drawn as 8va.
+  - In the SCORE window, many ties at the start and at the end of a line were missing.
+
+**Credits (11.9.8)**: the beats and the bars are found with the model "Beat This!" of Francesco Foscarin, Jan Schlüter and Gerhard Widmer
+(ISMIR 2024, Institute of Computational Perception, JKU Linz, MIT License), converted to the ONNX format. Full text:
+Stems/THIRD_PARTY_LICENSES.txt, installed with PianoToLife.
+
 ## 11.9.7
 
 **11.9.7: mute the lead singer and keep the backing vocals; the scores of your concert in one list, the last page turned opens the next piece; and your recent playlists in one click.**

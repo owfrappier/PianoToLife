@@ -1,6 +1,6 @@
 # PianoToLife — Manuel d'utilisation
 
-*Version 11.9.7 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
+*Version 11.9.8 · [English version](USER_MANUAL.md) · Mapping du sampler : [Manuel du sampler](MANUEL_SAMPLER.md)*
 
 PianoToLife fait **se comporter un piano virtuel comme un vrai** : les cordes qui résonnent par sympathie, la pédale
 de sustain et la demi-pédale, les étouffoirs, le relâchement, l'una corda, les bruits de la mécanique. Ce manuel
@@ -804,6 +804,28 @@ s'entend souvent tout de suite : la salle du piano se révèle, au lieu d'être 
     comme séparé, jusqu'à 200 % = plus profond (les restes du piano retirés aussi là où il domine moins ; peut amincir
     les instruments qui jouent les mêmes notes). Une nouvelle force est calculée une fois à partir des pistes séparées
     (quelques secondes ; la ligne d'état l'indique). Double-clic : 100 %.
+  - **MAGIC VIEW : la partition gravée** (11.9.8). **PIANO**, **VOICE**, **OTHER**, **BASS** avec STAFF, et les vues **ALL**, sont dessinés comme
+    une partition imprimée, sur des mesures trouvées en écoutant l'enregistrement. Ce qui suit sur la portée en figures (11.7.2) vaut
+    toujours pour EXPORT, qui garde son écriture.
+    - **Le bouton de mesure** (à droite de STAFF) ouvre un menu : **AUTO**, 4/4, 3/4, 2/4, 2/2, 6/4, 3/8, 6/8, 9/8, 12/8, ou **No bars** : chaque
+      note à son instant, sans mesures ni valeurs. Gardé pour chaque morceau. AUTO écrit toujours des mesures ; il peut se tromper, surtout
+      dans un mouvement lent (un 6/8 entendu à 3/4) : choisissez la mesure dans le menu. Pas de 5/4 ni de 7/8. EXPORT et la grille de
+      CHORDS ne connaissent que 4/4, 3/4 et 6/8.
+    - Pendant la recherche des mesures (« listening for the bars... »), PIANO et les vues ALL montrent les notes comme elles sont jouées.
+    - Triolets, sextolets et triples croches sont choisis temps par temps et main par main. Une ou deux notes très courtes juste avant une
+      autre, à un ou deux demi-tons, sont écrites en **petites notes** (piano) ; une appoggiature lente est écrite comme une note ordinaire.
+    - ALL et ALL 2 : une portée par partie, sur les mêmes mesures. ALL 3 et ALL 4 : une double portée, une couleur par partie. Une voix grave
+      ou une basse très grave est écrite plus haut, « (8vb) » ou « (15mb) » à côté de son nom. Une même note lue dans PIANO, OTHER et BASS
+      n'est écrite qu'une fois.
+    - Les portées comme avant : clic droit sur IMPROVE WITH SCORE, puis décochez **The staves engraved, written from the notes read**.
+  - **Se déplacer dans le morceau** (11.9.8, MAGIC VIEW et VIEW du lecteur MIDI) : la barre à droite du temps ; cliquez ou faites glisser. Les
+    notes et la partition suivent la souris, le lecteur y va quand vous lâchez. Absente si la fenêtre est étroite.
+  - **Ce qui a été lu est gardé** (11.9.8) : les accords, les notes, l'accord de l'enregistrement et les mesures d'un morceau sont gardés dans
+    Samples/Stems/_readings (600 Mo au plus, les moins utilisés partent d'abord) et sont là tout de suite au démarrage suivant. Le dossier
+    peut être supprimé : tout est alors relu. **Read the piece again (notes and bars)**, dans le menu du clic droit sur IMPROVE WITH SCORE,
+    relit ce morceau à neuf ; les stems, les paroles et vos réglages restent.
+  - **Avec ou sans les stems** (11.9.8) : MAGIC VIEW cherche les stems du morceau à son ouverture et à PLAY, PAUSE et STOP. Une séparation qui
+    finit pendant qu'il est ouvert est prise au PLAY ou au STOP suivant.
   - **MAGIC VIEW : la partition** (11.7.2). **STAFF** et **ALL** écrivent les notes en **figures** - noires, croches,
     doubles croches, triolets, points, liaisons par-dessus les barres, ligatures, silences - sur les temps de CHORDS
     (chaque temps découpé en doubles croches ou en triolets, selon les notes). Les **accords** sont écrits au-dessus de la
@@ -1367,11 +1389,17 @@ Tout ceci fait partie de l'option MEDIA (voir MEDIA plus haut).
 - **SCORE VIDEO** (deuxième ligne du VIEW MIDI et de MAGIC VIEW) : une vidéo de la partition qui apparaît au fil du jeu.
   - Dans le **VIEW MIDI** : une seule fenêtre - **SCORE (MusicXML)...** ou **NONE**, l'image, la vue, les réglages du
     son (ceux du BOUNCE) - puis **Export...** demande le fichier. Le son est votre MIDI joué par votre piano.
+  - **Une prise jouée sur un enregistrement** (11.9.8, VIEW MIDI) : pour une prise faite avec REC pendant que le lecteur média jouait (REC and
+    PLAY with the MIDI), la liste **Sound** propose le piano **et le média, comme joués**, avec MUTE, SOLO et niveau tels qu'ils sont
+    maintenant, ou le piano seul. Coupez le piano d'un concerto, enregistrez le vôtre : la vidéo a votre piano, l'orchestre, et la partition
+    qui suit votre jeu.
   - Dans **MAGIC VIEW** : la partition est celle donnée à IMPROVE WITH SCORE ; le son est l'enregistrement tel quel.
   - **Sans partition** (VIEW MIDI) : la partition est écrite d'après les notes - sur les mesures du fichier MIDI quand
     il en a ; sinon (une prise jouée librement), sur des temps trouvés d'après les notes, au tempo trouvé, à sa moitié
     ou à son double, avec une mesure à 3 ou 4 temps trouvée (ou choisie) ; ou **as played** : les notes à leur instant,
     sans mesures ni valeurs.
+    Depuis la 11.9.8, les mesures d'une prise jouée librement sont trouvées par le même modèle que dans MAGIC VIEW ; celles d'un fichier MIDI
+    ne servent que si les notes tombent dessus. Les lignes sur les notes qui descendent et GO TO BAR suivent toujours le fichier.
   - **View** : la partition ; la partition au-dessus des notes qui descendent et du clavier ; les notes et le clavier
     seuls ; **la page** (11.9.1), seule ou au-dessus des notes qui descendent et du clavier. De nombreuses
     présentations, de la plus classique à la plus artistique.
@@ -1428,8 +1456,13 @@ Tout ceci fait partie de l'option MEDIA (voir MEDIA plus haut).
     morceau. Le piano est alors dessiné comme il est écrit, gravé sur papier, calé sur l'enregistrement. Une chanson
     écrite une fois et jouée plusieurs fois (reprises, couplets) est suivie aussi : la place de chaque mesure de
     l'enregistrement est trouvée dans la partition d'après les notes, les signes de reprise et les paroles calées ; là
-    où rien n'est sûr, la mesure reste vide. Dans les vues **ALL**, le piano gravé est montré sous les autres portées.
-    Il suit TRANSPOSE, se déplace à la souris, et est oublié dès que le morceau change. L'arrangement d'un recueil
+    où rien n'est sûr, la mesure reste vide. Depuis la 11.9.8, dans les vues **ALL**, toutes les
+    parties sont écrites sur les mesures de la partition, avec ses numéros de mesure au-dessus ; la mesure choisie dans le menu ne compte
+    alors pas. Les numéros reviennent en arrière quand le pianiste joue une reprise. Le piano suit TRANSPOSE et se déplace à la souris. La
+    partition est gardée pour chaque morceau (11.9.8) ; **Back to the notes read**, dans le menu du bouton, la retire.
+    Aussi dans la 11.9.8 : les accords répétés plusieurs fois et les longs trilles ne décalent plus la partition ; une reprise jouée mais
+    pas écrite est trouvée ; les mesures d'orchestre seul avant le piano défilent ; un piano écrit en deux instruments, un par main, est lu.
+    Une cadence ou des ornements ajoutés peuvent encore décaler quelques mesures. L'arrangement d'un recueil
     diffère souvent du disque : l'harmonie et la forme sont celles de la partition, pas chaque note.
   - **PIANO SOLO** : cliquez PIANO quand le morceau n'est pas séparé - un enregistrement de piano seul est lu tel quel.
   - **Les paroles sous la voix** (11.9.2) : quand le morceau a ses paroles (LYRICS), chaque mot est montré à l'instant où il

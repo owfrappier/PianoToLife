@@ -1,6 +1,6 @@
 # PianoToLife — User Manual
 
-*Version 11.9.7 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
+*Version 11.9.8 · [Version française](MANUEL.md) · Sampler mapping: [Sampler Manual](SAMPLER_MANUAL.md)*
 
 PianoToLife makes a virtual piano **behave like a real one**: the strings that ring in sympathy, the sustain pedal
 and half pedal, the dampers, the release, the una corda, the noises of the mechanism. This manual explains how it
@@ -744,6 +744,26 @@ saved beside it, then the BOUNCE options open); PLAY plays the take at once. LOA
     separated, up to 200 % = deeper (the piano's remains taken out also where it dominates less; may thin out
     instruments playing the same notes). A new strength is computed once from the separated tracks (a few seconds;
     the state line says so). Double-click: 100 %.
+  - **MAGIC VIEW: the engraved score** (11.9.8). **PIANO**, **VOICE**, **OTHER**, **BASS** with STAFF, and the **ALL** views, are drawn like a
+    printed score, on bars found by listening to the recording. What follows on the staff in note values (11.7.2) still holds for EXPORT,
+    which keeps its own writing.
+    - **The bar button** (right of STAFF) opens a menu: **AUTO**, 4/4, 3/4, 2/4, 2/2, 6/4, 3/8, 6/8, 9/8, 12/8, or **No bars**: each note at its
+      instant, without bars or values. Kept for each piece. AUTO always writes bars; it can be wrong, above all in a slow movement (a 6/8
+      heard as 3/4): choose the bar in the menu. No 5/4 nor 7/8. EXPORT and the grid of CHORDS know 4/4, 3/4 and 6/8 only.
+    - While the bars are being looked for ("listening for the bars..."), PIANO and the ALL views show the notes as they are played.
+    - Triplets, sextuplets and thirty-second notes are chosen beat by beat and hand by hand. One or two very short notes just before
+      another, a step away, are written as **grace notes** (piano); a slow appoggiatura is written as an ordinary note.
+    - ALL and ALL 2: one staff a part, on the same bars. ALL 3 and ALL 4: one grand staff, a colour for each part. A low voice or a very low
+      bass is written higher, "(8vb)" or "(15mb)" beside its name. The same note read in PIANO, OTHER and BASS is written once.
+    - The staves as before: right-click IMPROVE WITH SCORE and untick **The staves engraved, written from the notes read**.
+  - **Move in the piece** (11.9.8, MAGIC VIEW and the MIDI player's VIEW): the bar right of the time; click or drag. The notes and the score
+    follow the mouse, the player goes there when you let go. Not shown in a narrow window.
+  - **What has been read is kept** (11.9.8): the chords, the notes, the tuning and the bars of a piece are kept in Samples/Stems/_readings
+    (600 MB at most, the least used go first) and are there at once at the next start. The folder can be deleted: everything is then read
+    again. **Read the piece again (notes and bars)**, in the menu of a right-click on IMPROVE WITH SCORE, reads this piece afresh; the
+    stems, the lyrics and your settings stay.
+  - **With or without the stems** (11.9.8): MAGIC VIEW looks for the stems of the piece when it opens and at PLAY, PAUSE and STOP. A separation
+    that ends while it is open is taken at the next PLAY or STOP.
   - **MAGIC VIEW: the score** (11.7.2). **STAFF** and **ALL** write the notes in **note values** - quarters, eighths,
     sixteenths, triplets, dots, ties across the bars, beams, rests - on CHORDS' beats (each beat cut in sixteenths or in
     triplets, whichever the notes fit). The **chords** are written above the staff (and at the left of the falling notes);
@@ -1249,10 +1269,15 @@ All of this is part of the MEDIA option (see MEDIA above).
 - **SCORE VIDEO** (second line of the MIDI view and of MAGIC VIEW): a video of the score appearing as it is played.
   - In the **MIDI view**: one window - **SCORE (MusicXML)...** or **NONE**, the picture, the view, the sound's settings
     (those of BOUNCE) - then **Export...** asks the file. The sound is your MIDI bounced through your piano.
+  - **A take played over a recording** (11.9.8, MIDI view): for a take made with REC while the media player was playing (REC and PLAY with
+    the MIDI), the list **Sound** offers the piano **and the media, as played**, with its MUTE, SOLO and level as they are now, or the piano
+    alone. Mute the piano of a concerto, record yours: the video has your piano, the orchestra, and the score following your playing.
   - In **MAGIC VIEW**: the score is the one given to IMPROVE WITH SCORE; the sound is the recording as it is.
   - **Without a score** (MIDI view): the score is written from the notes - on the bars of the MIDI file when it has
     some; if not (a take played freely), on beats found from the notes, at the tempo found, half or double, with a bar
     of 3 or 4 found (or chosen); or **as played**: the notes at their instants, without bars or values.
+    Since 11.9.8 the bars of a take played freely are found by the same model as in MAGIC VIEW; the bars of a MIDI file are used only when the
+    notes fall on them. The lines on the falling notes and GO TO BAR still follow the file.
   - **View**: the score; the score over the falling notes and the keyboard; the falling notes and the keyboard alone;
     **the page** (11.9.1), alone or over the falling notes and the keyboard. Many presentations, from the most classic
     to the most artistic.
@@ -1304,9 +1329,13 @@ All of this is part of the MEDIA option (see MEDIA above).
   - **IMPROVE WITH SCORE** (piano, or piano + voice; shown once the first analysis is done): the score of the piece. The
     piano is then drawn as it is written, engraved on paper, set on the recording. A song written once and played
     several times (repeats, verses) is followed too: the place of each bar of the recording is found in the score from
-    the notes, the repeat signs and the lyrics in time; where nothing is sure the bar stays empty. In the **ALL** views
-    the engraved piano is shown under the other staves. It follows TRANSPOSE, can be dragged with the mouse, and is
-    dropped as soon as the piece changes. The arrangement of a songbook often differs from the record: the harmony and
+    the notes, the repeat signs and the lyrics in time; where nothing is sure the bar stays empty. Since 11.9.8, in the
+    **ALL** views all the parts are written on the bars of the score, with its bar numbers above; the bar chosen in the menu does not
+    count then. The numbers go back when the pianist plays a repeat. It follows TRANSPOSE and can be dragged with the mouse. The score is
+    kept for each piece (11.9.8); **Back to the notes read**, in the menu of the button, takes it away.
+    Also in 11.9.8: chords repeated several times and long trills no longer shift the score; a repeat that is played but not written in the
+    score is found; the bars of an orchestra alone before the piano go by; a piano written as two instruments, one for each hand, is read.
+    A cadenza or added ornaments can still shift a few bars. The arrangement of a songbook often differs from the record: the harmony and
     the form are the score's, not every note.
   - **PIANO SOLO**: click PIANO when the piece is not separated - a recording of a piano alone is read as it is.
   - **The lyrics under the voice** (11.9.2): when the piece has its lyrics (LYRICS), each word is shown at the time it is
