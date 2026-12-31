@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="screenshots/Screenshot-A.png?v=1194" alt="PianoToLife 11.9.4: the main window (SAMPLER mode, a sampled Steinway B; the line of the MIDI player; the SCORE button right of MIX)" width="900">
+  <img src="screenshots/Screenshot-A.png?v=1198" alt="PianoToLife 11.9.8: the main window (SAMPLER mode, a sampled Steinway B; the line of the MIDI player; the SCORE button right of MIX)" width="900">
 </p>
 
 <p align="center">
